@@ -33,8 +33,8 @@ page geometry. Add further steps there, and keep steps that can damage content o
 
 ## Apache OpenOffice
 
-`OpenOffice/build_extension.py` translates these sources to Python 2.7. Avoid `nonlocal`, `:=`, `async` and
-new libraries, guard LibreOffice-only properties with `has_property`, and run `OpenOffice/tests` after changes.
+`OpenOffice/Python27Version/` is a separate Python 2.7 port. Changes made here must be ported there by hand; see
+its README and run its parity check.
 
 ## Rules
 

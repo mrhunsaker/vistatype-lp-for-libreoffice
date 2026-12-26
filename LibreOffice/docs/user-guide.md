@@ -399,7 +399,7 @@ Commands are listed by the toolbar dialog that holds them. Paragraph commands ac
 
 # Apache OpenOffice
 
-An experimental build for Apache OpenOffice 4.1 is in the OpenOffice folder of the source code. It has the same commands but has not been tried inside Apache OpenOffice. See its README before using it.
+An experimental port for Apache OpenOffice 4.1 is in the OpenOffice/Python27Version folder of the source code. It has the same commands but has not been tried inside Apache OpenOffice. See its README before using it.
 
 # Problems and answers
 
