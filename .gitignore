@@ -15,4 +15,4 @@ word/reference/vba-src/
 .vscode/
 
 # Built extensions (regenerate with build_extension.py).
-*/built-extension/*.oxt
+**/built-extension/*.oxt
