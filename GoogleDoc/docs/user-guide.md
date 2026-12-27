@@ -54,7 +54,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
 - **Format table headers:** formats the first row as a colored, bold header.
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
-- **Convert tables to accessible text:** converts top-level tables into labeled paragraphs using first-row cell text as labels. The original table is removed. Use only on a copy and inspect the result.
+- **Convert tables to accessible text:** converts rectangular top-level tables into labeled paragraphs. It emits the first row as a `Headers:` line, retains every data-row cell (including explicit blank values), and leaves empty, zero-column, or ragged tables unchanged. The original rectangular table is removed. Use only on a copy and inspect the result; nested tables and merged-cell semantics are not reconstructed.
 - **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
 - **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs and retains each item's exposed indentation. This removes native list semantics and glyph choices; use only when materialized text is required.
 
