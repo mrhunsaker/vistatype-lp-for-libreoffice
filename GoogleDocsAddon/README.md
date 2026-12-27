@@ -4,7 +4,7 @@ Native Google Apps Script implementation for Google Docs. It is a Google Docs ad
 
 ## Initial feature scope
 
-- VistaType Large Print menu and add-on home card.
+- Google Workspace add-on home card with large-print controls.
 - Body text and heading formatting; body size selectable from 14–42 pt.
 - Basic cleanup of repeated spaces/tabs, punctuation spacing, zero-width spaces, common fractions, ellipses, and double hyphens.
 - Alternating yellow/white table-row backgrounds.
@@ -18,17 +18,19 @@ This first port does not claim command-for-command parity with LibreOffice or Wo
 2. Create a project at [script.google.com](https://script.google.com/).
 3. Copy `Code.gs` into the project. In Project Settings, enable the `appsscript.json` manifest and replace it with the manifest in this folder.
 4. Save, choose **Deploy → Test deployments**, and select **Google Docs** as the editor.
-5. Open a Google Doc with the test deployment installed and authorize the current-document and container-UI scopes.
+5. Open a Google Doc with the test deployment installed. Open the add-on from the Google Workspace side panel and use its card controls.
+6. Authorize the current-document and container-UI scopes when prompted.
 
 The release ZIP contains Apps Script source and a manifest. It is not a Marketplace installation package and does not publish a Google Apps Script project automatically. Marketplace publication requires separate Cloud/OAuth configuration and publisher action.
 
 ## User workflow
 
 1. Make a copy of the original Google Doc.
-2. Choose **Extensions → VistaType Large Print → Prepare document (18 pt)**, or choose **Convert to large print…**.
-3. Use **Clean text**, **Apply table bands**, and **Insert print-page marker…** as needed.
-4. Use Atkinson Hyperlegible Next if available in the Google Docs font picker; otherwise choose a supported readable sans-serif.
-5. Review headings, tables, images, lists, headers/footers, page breaks, and page count. Export and inspect a PDF when exact pagination matters.
+2. Open VistaType from the Google Workspace side panel.
+3. Enter a body size from 14 through 42 points and select **Apply large-print formatting**, or select **Prepare document (18 pt)**.
+4. Use **Clean text**, **Apply table bands**, and **Append print-page marker** as needed.
+5. Use Atkinson Hyperlegible Next if available in the Google Docs font picker; otherwise choose a supported readable sans-serif.
+6. Review headings, tables, images, lists, headers/footers, page breaks, and page count. Export and inspect a PDF when exact pagination matters.
 
 ## Build
 
