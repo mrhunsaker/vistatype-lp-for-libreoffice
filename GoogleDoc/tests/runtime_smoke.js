@@ -134,3 +134,13 @@ run("transpose swaps rows and columns while preserving cell text", () => {
     ["Name", "Ada", "Linus"], ["Age", "36", "55"]
   ]);
 });
+
+run("transpose rejects ragged tables without replacing the source", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["A", "B"], ["C"]]);
+  assert.equal(context.vtTransposeFirstTable_(), "table is not rectangular; transpose skipped");
+  assert.equal(activeBody.children.length, 1);
+  assert.deepEqual(activeBody.children[0].rows.map(row => row.cells.map(cell => cell.getText())), [
+    ["A", "B"], ["C"]
+  ]);
+});
