@@ -39,13 +39,24 @@ class ListItem {
   getIndentFirstLine() { return this.indentFirstLine; }
 }
 class TableCell {
-  constructor(value) { this.value = value; }
+  constructor(value) { this.value = value; this.children = []; }
+  getType() { return types.TABLE_CELL; }
   getText() { return this.value; }
+  getNumChildren() { return this.children.length; }
+  getChild(i) { return this.children[i]; }
+  getChildIndex(child) { return this.children.indexOf(child); }
+  insertParagraph(index, text) {
+    const paragraph = new CaptionParagraph(text, this);
+    this.children.splice(index, 0, paragraph);
+    return paragraph;
+  }
 }
 class TableRow {
   constructor(values) { this.cells = values.map(value => new TableCell(value)); }
   getNumCells() { return this.cells.length; }
   getCell(i) { return this.cells[i]; }
+  getNumChildren() { return this.cells.length; }
+  getChild(i) { return this.cells[i]; }
 }
 class Table {
   constructor(rows, parent) { this.rows = rows.map(row => new TableRow(row)); this.parent = parent; }
@@ -54,6 +65,8 @@ class Table {
   getParent() { return this.parent; }
   getNumRows() { return this.rows.length; }
   getRow(i) { return this.rows[i]; }
+  getNumChildren() { return this.rows.length; }
+  getChild(i) { return this.rows[i]; }
 }
 class Body {
   constructor(lines) { this.children = lines.map(line => new Paragraph(line)); }
@@ -318,6 +331,17 @@ run("image captions are inserted in table cells as well as the body", () => {
   activeBody = cell;
   assert.equal(context.vtCaptionImages_(), 1);
   assert.equal(cell.children[1].getText(), "A table-cell image");
+});
+
+run("image caption traversal reaches cells nested inside actual table structure", () => {
+  activeBody = new Body([]);
+  const table = activeBody.addTable([[""]]);
+  const cell = table.getRow(0).getCell(0);
+  const imageParagraph = new CaptionParagraph("", cell);
+  imageParagraph.images = [new CaptionImage("Nested table image", imageParagraph)];
+  cell.children.push(imageParagraph);
+  assert.equal(context.vtCaptionImages_(), 1);
+  assert.equal(cell.children[1].getText(), "Nested table image");
 });
 
 run("show hyperlink addresses expands one URL across styled text segments once", () => {
