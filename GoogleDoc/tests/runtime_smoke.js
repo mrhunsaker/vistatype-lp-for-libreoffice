@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", LIST_ITEM: "LIST_ITEM", INLINE_IMAGE: "INLINE_IMAGE" };
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", LIST_ITEM: "LIST_ITEM", TABLE_OF_CONTENTS: "TABLE_OF_CONTENTS", INLINE_IMAGE: "INLINE_IMAGE" };
 
 class Text {
   constructor(value) { this.value = value; }
@@ -118,6 +118,21 @@ run("TOC cleanup stops at the first ordinary body paragraph and preserves tab le
   assert.equal(activeBody.children[1].getText(), "Chapter 1\t\t1");
   assert.equal(activeBody.children[2].getText(), "Chapter 2 .... 2");
   assert.equal(activeBody.children[3].getText(), "Body  paragraph must remain unchanged");
+});
+
+run("TOC cleanup handles native table-of-contents elements without touching following body text", () => {
+  const tocEntry = new Paragraph("Chapter  1");
+  const toc = {
+    getType: () => types.TABLE_OF_CONTENTS,
+    getNumChildren: () => 1,
+    getChild: () => tocEntry
+  };
+  activeBody = new Body([]);
+  const bodyParagraph = new Paragraph("Body  paragraph");
+  activeBody.children.push(toc, bodyParagraph);
+  assert.equal(context.vtCleanToc_(), 1);
+  assert.equal(tocEntry.getText(), "Chapter 1");
+  assert.equal(bodyParagraph.getText(), "Body  paragraph");
 });
 
 run("typography cleanup converts common fractions, ellipses, and double hyphens", () => {
