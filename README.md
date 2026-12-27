@@ -154,10 +154,10 @@ Unit tests pass under Python 2.7, and the commands match the LibreOffice version
 
 ## Google Docs
 
-A native Google Apps Script add-on for Google Docs is in [`GoogleDocsAddon/`](GoogleDocsAddon/). It provides large-print formatting, basic text cleanup, alternating table bands, and searchable print-page markers through the Google Workspace add-on side panel.
+A native Google Apps Script add-on for Google Docs is in [`GoogleDoc/`](GoogleDoc/). It provides large-print formatting, basic text cleanup, alternating table bands, and searchable print-page markers through the Google Workspace add-on side panel.
 
 - **User guide:** [Google Docs add-on guide](GoogleDoc/docs/user-guide.md)
-- **Developer setup and limitations:** [GoogleDoc/README.md](GoogleDocsAddon/README.md)
+- **Developer setup and limitations:** [GoogleDoc/README.md](GoogleDoc/README.md)
 - **Release assets:** every `v*` tag builds the Apps Script source ZIP, user-guide PDF, and starter-template DOCX alongside the LibreOffice and OpenOffice packages.
 
 The Google Docs edition is a native Apps Script implementation, not a direct execution of the UNO/Python code. It is an initial feature port and does not claim full command parity. The source ZIP must be copied into an Apps Script project and tested/deployed there; Marketplace publication is a separate process.
