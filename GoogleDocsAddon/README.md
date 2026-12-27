@@ -39,7 +39,7 @@ From the repository root:
 ```bash
 python3 -m pip install python-docx
 python3 GoogleDocsAddon/templates/build_assets.py --output-dir /tmp/vistatype-google-docs
-node --check GoogleDocsAddon/Code.gs
+node --check < GoogleDocsAddon/Code.gs
 ```
 
 The release workflow creates a user-guide PDF, a starter-template DOCX, and a ZIP of the Apps Script source for each pushed `v*` tag.
