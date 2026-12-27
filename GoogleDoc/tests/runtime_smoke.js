@@ -144,3 +144,48 @@ run("transpose rejects ragged tables without replacing the source", () => {
     ["A", "B"], ["C"]
   ]);
 });
+
+class LinkedText {
+  constructor(value, url) { this.value = value; this.url = url; this.parent = null; }
+  getType() { return types.TEXT; }
+  asText() { return this; }
+  getText() { return this.value; }
+  getNumChildren() { return 0; }
+  getTextAttributeIndices() { return this.value.length ? [0] : []; }
+  getLinkUrl() { return this.url; }
+  deleteText(start, end) { this.value = this.value.slice(0, start) + this.value.slice(end + 1); return this; }
+  insertText(index, value) { this.value = this.value.slice(0, index) + value + this.value.slice(index); return this; }
+  setLinkUrl(start, end, url) { this.url = url; return this; }
+}
+class LinkedParagraph {
+  constructor(text) { this.text = text; text.parent = this; }
+  getType() { return types.PARAGRAPH; }
+  asParagraph() { return this; }
+  getNumChildren() { return 1; }
+  getChild() { return this.text; }
+  getText() { return this.text.getText(); }
+}
+run("show hyperlink addresses replaces linked text and removes the link", () => {
+  const linked = new LinkedText("Open site", "https://example.test/path");
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 1);
+  assert.equal(linked.getText(), "https://example.test/path");
+  assert.equal(linked.url, null);
+});
+run("remove hyperlink formatting preserves visible text", () => {
+  const linked = new LinkedText("Visible label", "https://example.test/");
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("remove"), 1);
+  assert.equal(linked.getText(), "Visible label");
+  assert.equal(linked.url, null);
+});
