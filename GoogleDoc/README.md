@@ -8,7 +8,7 @@ This directory contains the native Google Apps Script implementation for Google 
 - appsscript.json — Docs add-on manifest and minimum OAuth scopes.
 - docs/user-guide.md — complete end-user guide.
 - tools/build_assets.py — generates the editable user-guide DOCX and starter-template DOCX.
-- tests/ — build-asset tests.
+- tests/ — source-integrity checks, mocked Apps Script runtime smoke tests, and build-asset tests.
 
 ## Feature coverage
 | LibreOffice feature group | Google Docs implementation |
@@ -21,8 +21,8 @@ This directory contains the native Google Apps Script implementation for Google 
 | Graphics | Resize oversized inline images; alt-description captions |
 | Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column headers |
 | Table conversion | Top-level table-to-labeled-paragraph conversion; first-table transpose; fill empty cells |
-| Lists | Materialize top-level list items as visible bullet paragraphs |
-| TOC and publisher page markers | TOC whitespace cleanup, candidate scan, $pg append and validation |
+| Lists | Materialize top-level list items as visible bullet paragraphs while retaining exposed indentation |
+| TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
 | Compatibility | Structural counts and manual-review warnings |
 
 ## Install / test deployment
