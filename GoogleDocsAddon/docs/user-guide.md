@@ -10,17 +10,17 @@ VistaType Large Print helps prepare Google Docs documents for readers who benefi
 - Review the output before distributing or printing.
 
 ## Open VistaType
-Open a Google Doc where the add-on is installed. Choose **Extensions → VistaType Large Print**. The add-on home card also provides quick actions when installed as a Docs editor add-on.
+Open a Google Doc where the add-on is installed. Open VistaType from the Google Workspace side panel. Its card provides the large-print and cleanup actions.
 
 ## Prepare a document
-Choose **Prepare document (18 pt)** and confirm. The add-on sets 0.75-inch body margins, applies Atkinson Hyperlegible Next at 18 pt, enlarges title and heading text, applies VistaType heading colors, sets 120% line spacing, runs basic cleanup, and applies alternating pale-yellow and white table-row backgrounds.
+Choose **Prepare document (18 pt)**. The add-on sets 0.75-inch body margins, applies Atkinson Hyperlegible Next at 18 pt, enlarges title and heading text, applies VistaType heading colors, sets 1.2 line spacing, runs basic cleanup, and applies alternating pale-yellow and white table-row backgrounds.
 
-Choose **Convert to large print…** to enter a body size from 14 through 42 points. Heading sizes increase relative to the selected body size.
+To choose another size, enter a body size from 14 through 42 points and select **Apply large-print formatting**. Heading sizes increase relative to the selected body size.
 
 ## Individual tools
 - **Clean text** normalizes repeated spaces/tabs, removes zero-width spaces, tightens spaces before punctuation, changes double hyphens to an em dash, expands common fractions, and changes three periods to an ellipsis. Review changes in context.
 - **Apply table bands** alternates pale-yellow and white backgrounds. It does not restructure tables or infer header rows.
-- **Insert print-page marker…** appends a centered pink `$pg N` paragraph. Move it to the intended print-page location. Automatic page detection and forced page breaks are not implemented.
+- **Append print-page marker** inserts a centered pink `$pg N` paragraph at the end of the document. Move it to the intended print-page location. Automatic page detection and forced page breaks are not implemented.
 
 ## Starter template
 The release includes an editable DOCX starter template with large-print styles, a title area, section headings, and placeholder text. Upload it to Drive, open with Google Docs, then choose **File → Save as Google Docs**. Make a copy of that Google Doc for each new document.
@@ -36,7 +36,7 @@ Google Docs uses a different document model and pagination engine from LibreOffi
 Review heading hierarchy, tables, lists, images, links, headers/footers, page breaks, and page count. Export a PDF when exact page layout matters and inspect every page.
 
 ## Troubleshooting
-**Menu missing:** reload the document and confirm the test deployment is installed for the same Google account.
+**Add-on missing:** confirm the test deployment is installed for the same account and open it from the Workspace side panel.
 
 **Font unchanged:** choose a font available in the Docs font picker.
 
