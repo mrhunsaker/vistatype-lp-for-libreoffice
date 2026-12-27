@@ -41,7 +41,7 @@ function cleanText(e){cleanText_();return notify_("Text cleanup complete. Review
 function formatTables(e){formatTables_();return notify_("Alternating table bands applied.");}
 function insertPageMarker(e){
   var number=String(formValue_(e,"pageNumber","")).trim();
-  if(!/^\\d{1,4}$/.test(number))return notify_("Enter a print page number containing 1–4 digits.");
+  if(!/^[0-9]{1,4}$/.test(number))return notify_("Enter a print page number containing 1–4 digits.");
   var p=DocumentApp.getActiveDocument().getBody().appendParagraph("$pg "+number);
   p.setAlignment(DocumentApp.HorizontalAlignment.CENTER).setSpacingBefore(8).setSpacingAfter(8);
   p.editAsText().setFontFamily(VT_FONT).setFontSize(14).setBold(true).setBackgroundColor(VT_COLORS.page);
