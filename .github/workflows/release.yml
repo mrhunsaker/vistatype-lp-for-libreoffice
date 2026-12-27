@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+env:
+  VISTATYPE_VERSION: ${{ github.ref_name }}
+  # Ubuntu's system Python is the interpreter linked to python3-uno.
+  PY: /usr/bin/python3
+
 jobs:
   libreoffice:
     name: Build LibreOffice extension
@@ -16,22 +21,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Install LibreOffice, UNO and pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer libreoffice-script-provider-python python3-uno pandoc
 
-      - name: Run LibreOffice unit tests
+      - name: Regenerate the large-print template
+        working-directory: LibreOffice
+        run: $PY -B templates/build_template.py
+
+      - name: Run LibreOffice unit and live tests
         working-directory: LibreOffice
         env:
           PYTHONPATH: python
-        run: python -B -m unittest discover -s tests -v
+        run: timeout 900 $PY -B -m unittest discover -s tests -v
+
+      - name: Regenerate the command reference and user guide
+        working-directory: LibreOffice
+        run: |
+          $PY -B docs/command_reference.py
+          $PY -B docs/build_user_guide.py
 
       - name: Build and package LibreOffice extension
         run: |
-          python -B LibreOffice/extension/build_extension.py
+          $PY -B LibreOffice/extension/build_extension.py
           mkdir -p release
           zip -j "release/VistaType-LargePrint-LibreOffice-${GITHUB_REF_NAME}.zip" \
             LibreOffice/built-extension/vistatype-lp.oxt \
+            LibreOffice/python/vistatype_lp/LargePrintTemplate.ott \
+            LibreOffice/release/README.txt \
             LibreOffice/docs/VistaType-Users-Guide.odt \
             LICENSE
 
@@ -47,17 +65,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # LibreOffice is used only as a headless ODF authoring engine; the
+      # extension itself is tested and packaged from the OpenOffice source tree.
+      - name: Install LibreOffice, UNO and pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer python3-uno pandoc
+
+      - name: Regenerate the OpenOffice-compatible template
+        working-directory: OpenOffice/Python27Version
+        run: $PY -B templates/build_template.py
+
       - name: Run OpenOffice unit tests under Python 2.7
         run: >
           docker run --rm -v "$PWD/OpenOffice/Python27Version:/port" -w /port
           python:2.7-slim python -B -m unittest discover -s tests -v
 
+      - name: Regenerate the command reference and user guide
+        working-directory: OpenOffice/Python27Version
+        run: |
+          $PY -B docs/command_reference.py
+          $PY -B -m unittest tests/test_docs.py
+          $PY -B docs/build_user_guide.py
+
       - name: Build and package OpenOffice extension
         run: |
-          python3 -B OpenOffice/Python27Version/extension/build_extension.py
+          $PY -B OpenOffice/Python27Version/extension/build_extension.py
           mkdir -p release
           zip -j "release/VistaType-LargePrint-OpenOffice-${GITHUB_REF_NAME}.zip" \
             OpenOffice/Python27Version/built-extension/vistatype-lp.oxt \
+            OpenOffice/Python27Version/python/vistatype_lp/LargePrintTemplate.ott \
+            OpenOffice/Python27Version/release/README.txt \
             OpenOffice/OpenOffice-Users-Guide.odt \
             LICENSE
 
@@ -79,6 +117,18 @@ jobs:
           path: release
           merge-multiple: true
 
+      - name: Verify both archives contain their required files
+        working-directory: release
+        run: |
+          for suite in LibreOffice OpenOffice; do
+            zip="VistaType-LargePrint-${suite}-${GITHUB_REF_NAME}.zip"
+            guide="VistaType-Users-Guide.odt"
+            if [ "$suite" = OpenOffice ]; then guide="OpenOffice-Users-Guide.odt"; fi
+            for file in vistatype-lp.oxt LargePrintTemplate.ott README.txt LICENSE "$guide"; do
+              unzip -Z1 "$zip" | grep -Fxq -- "$file" || { echo "$zip lacks $file"; exit 1; }
+            done
+          done
+
       - name: Create release or update its assets
         env:
           GH_TOKEN: ${{ github.token }}
@@ -87,13 +137,13 @@ jobs:
           cd release
           sha256sum -- *.zip > SHA256SUMS.txt
           cat > ../notes.md <<'NOTES'
-          Download the zip for your office suite, unzip it, and add `vistatype-lp.oxt` with
-          Tools > Extension Manager. Keep that file name. The user guide is included.
+          Download the zip for your office suite, unzip it and follow README.txt. It covers the
+          extension, the large-print template and where each goes. The user's guide is included.
 
           - **LibreOffice:** `VistaType-LargePrint-LibreOffice-*.zip`
           - **Apache OpenOffice (experimental):** `VistaType-LargePrint-OpenOffice-*.zip`
 
-          The two extensions are not interchangeable.
+          The two extensions and templates are not interchangeable.
           NOTES
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" ./* --clobber
