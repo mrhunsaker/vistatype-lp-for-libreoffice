@@ -53,6 +53,7 @@ class TableCell {
 }
 class TableRow {
   constructor(values) { this.cells = values.map(value => new TableCell(value)); }
+  getType() { return "TABLE_ROW"; }
   getNumCells() { return this.cells.length; }
   getCell(i) { return this.cells[i]; }
   getNumChildren() { return this.cells.length; }
