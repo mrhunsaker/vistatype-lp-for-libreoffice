@@ -35,6 +35,19 @@ class SourceIntegrityTests(unittest.TestCase):
         for path in ["README.md", "docs/user-guide.md", "docs/porting-matrix.md"]:
             self.assertTrue((ROOT / path).is_file(), path)
 
+    def test_line_spacing_uses_documentapp_multiplier(self):
+        formatting = (ROOT / "modules" / "formatting.gs").read_text(encoding="utf-8")
+        self.assertIn("setLineSpacing(1.2)", formatting)
+        self.assertNotIn("setLineSpacing(120)", formatting)
+
+    def test_whitespace_and_page_marker_regexes_are_valid(self):
+        cleanup = (ROOT / "modules" / "cleanup.gs").read_text(encoding="utf-8")
+        tables = (ROOT / "modules" / "tables.gs").read_text(encoding="utf-8")
+        references = (ROOT / "modules" / "references.gs").read_text(encoding="utf-8")
+        self.assertIn(r"replace(/[\\s\\u200B\\u00A0]/g", cleanup)
+        self.assertIn(r"replace(/[\\s\\u00A0]/g", tables)
+        self.assertIn(r"/\\$pg(?:\\s+", references)
+
     def test_readme_describes_port_as_in_progress(self):
         readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
         self.assertIn("Google Docs port has been **started**", readme)
