@@ -16,7 +16,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Headers, footers, page breaks, tab stops | Deferred | Some operations require Docs API requests or manual review. |
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
 | Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. |
-| Table conversion, transpose, fill cells | Partial | Top-level simple tables only; merged/nested/irregular tables require manual handling. |
+| Table conversion, transpose, fill cells | Partial | Accessible-text conversion retains the first-row labels and all cells in rectangular top-level tables; ragged/empty tables are left unchanged. Nested tables and merged-cell semantics are not reconstructed. Transpose remains limited to rectangular top-level tables. |
 | List materialization | Partial | Top-level body list items become visible bullet paragraphs; indentation is retained where exposed by DocumentApp, but native list semantics and glyph choices are lost. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
 | Publisher $pg references | Partial | Append, candidate scan, and syntax validation; no reliable page mapping or automatic retagging. |
