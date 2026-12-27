@@ -48,3 +48,7 @@ The code has not been run inside a live Google Workspace account. Validate a tes
 
 ## License
 GPL-3.0-or-later; see the repository-root LICENSE.
+
+
+## Porting approach
+The implementation is organized around the LibreOffice feature families while using Google Docs-native APIs. Operations that can damage structure (table conversion, transpose, list materialization, and broad font resets) should only be run on a duplicate. The companion `docs/porting-matrix.md` records the supported, partial, and deferred command families.
