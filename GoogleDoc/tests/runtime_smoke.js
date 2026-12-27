@@ -70,6 +70,7 @@ let activeBody;
 const context = {
   DocumentApp: {
     ElementType: types,
+    HorizontalAlignment: { CENTER: "CENTER" },
     getActiveDocument: () => ({ getBody: () => activeBody })
   },
   console,
@@ -188,4 +189,55 @@ run("remove hyperlink formatting preserves visible text", () => {
   assert.equal(context.vtLinks_("remove"), 1);
   assert.equal(linked.getText(), "Visible label");
   assert.equal(linked.url, null);
+});
+
+class CaptionText {
+  setItalic() { return this; }
+  setFontSize() { return this; }
+  setForegroundColor() { return this; }
+}
+class CaptionParagraph {
+  constructor(text, parent) { this.text = text; this.parent = parent; }
+  getType() { return types.PARAGRAPH; }
+  asParagraph() { return this; }
+  getText() { return this.text; }
+  getNumChildren() { return this.image ? 1 : 0; }
+  getChild() { return this.image; }
+  getParent() { return this.parent; }
+  setSpacingBefore() { return this; }
+  setSpacingAfter() { return this; }
+  setAlignment() { return this; }
+  editAsText() { return new CaptionText(); }
+}
+class CaptionImage {
+  constructor(description, parent) { this.description = description; this.parent = parent; }
+  getType() { return "INLINE_IMAGE"; }
+  asInlineImage() { return this; }
+  getAltDescription() { return this.description; }
+  getParent() { return this.parent; }
+}
+class CaptionContainer {
+  constructor() { this.children = []; }
+  getType() { return "BODY"; }
+  getNumChildren() { return this.children.length; }
+  getChild(i) { return this.children[i]; }
+  getChildIndex(child) { return this.children.indexOf(child); }
+  insertParagraph(index, text) {
+    const paragraph = new CaptionParagraph(text, this);
+    this.children.splice(index, 0, paragraph);
+    return paragraph;
+  }
+}
+run("image captions are inserted after the image paragraph and are idempotent", () => {
+  const parent = new CaptionContainer();
+  const imageParagraph = new CaptionParagraph("", parent);
+  const image = new CaptionImage("A chart showing annual growth", imageParagraph);
+  imageParagraph.image = image;
+  parent.children.push(imageParagraph);
+  activeBody = parent;
+  assert.equal(context.vtCaptionImages_(), 1);
+  assert.equal(parent.children.length, 2);
+  assert.equal(parent.children[1].getText(), "A chart showing annual growth");
+  assert.equal(context.vtCaptionImages_(), 0);
+  assert.equal(parent.children.length, 2);
 });
