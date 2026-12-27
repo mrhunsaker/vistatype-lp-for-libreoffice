@@ -81,21 +81,24 @@ jobs:
           python -m pip install python-docx
           sudo apt-get update
           sudo apt-get install -y libreoffice-writer
-      - name: Check Apps Script and build DOCX assets
-        working-directory: GoogleDocsAddon
+      - name: Check Apps Script and build companion documents
+        working-directory: GoogleDoc
         run: |
-          node --check < Code.gs
+          set -e
+          for source in Code.gs modules/*.gs; do
+            node --check < "$source"
+          done
           python -m unittest discover -s tests -v
-          python templates/build_assets.py --output-dir ../release
+          python tools/build_assets.py --output-dir ../release
       - name: Convert user guide to PDF
         run: |
           mkdir -p release
           soffice --headless --convert-to pdf --outdir release release/VistaType-Google-Docs-User-Guide.docx
           rm release/VistaType-Google-Docs-User-Guide.docx
-      - name: Package Apps Script source
+      - name: Package Google Docs add-on source
         run: |
           mkdir -p release
-          (cd GoogleDocsAddon && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs appsscript.json README.md)
+          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs modules appsscript.json README.md docs/user-guide.md)
       - uses: actions/upload-artifact@v4
         with:
           name: google-docs
@@ -104,7 +107,6 @@ jobs:
             release/*.pdf
             release/*.docx
           if-no-files-found: error
-
   release:
     name: Publish GitHub release
     needs: [libreoffice, openoffice, google_docs]
