@@ -59,7 +59,8 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs. This removes native list semantics and should be used only when materialized text is required.
 
 ### Page layout and graphics
-- **US Letter margin presets:** set all body margins to 1 inch, 0.75 inch, or 0.5 inch. The Apps Script DocumentApp interface used by this add-on cannot reliably change paper size or create mirrored/bound-book margins. Tablet page-size presets are not included.
+- **US Letter margin presets:** set all body margins to 1 inch, 0.75 inch, or 0.5 inch.
+- **Insert page breaks before Heading 1:** inserts a page break before each top-level Heading 1 paragraph. Review the result and remove any unwanted breaks. The Apps Script DocumentApp interface used by this add-on cannot reliably change paper size or create mirrored/bound-book margins. Tablet page-size presets are not included.
 - **Resize oversized images:** scales inline images wider than the preset content width down proportionally. It does not enlarge small images or resize floating drawings.
 - **Insert captions from image descriptions:** adds the image's alt description as a centered caption paragraph. Review placement, especially for images in tables or multi-image paragraphs.
 
