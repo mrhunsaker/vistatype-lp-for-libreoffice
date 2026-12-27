@@ -154,13 +154,36 @@ Unit tests pass under Python 2.7, and the commands match the LibreOffice version
 
 ## Google Docs
 
-A native Google Apps Script add-on for Google Docs is in [`GoogleDoc/`](GoogleDoc/). It provides large-print formatting, basic text cleanup, alternating table bands, and searchable print-page markers through the Google Workspace add-on side panel.
+The Google Docs port has been **started** in [GoogleDoc/](GoogleDoc/). This is an early, actively developed native Google Apps Script implementation of selected VistaType workflows. It is separate from the LibreOffice Python/UNO and OpenOffice Python 2.7 implementations; those codebases cannot be run directly inside Google Docs.
 
-- **User guide:** [Google Docs add-on guide](GoogleDoc/docs/user-guide.md)
-- **Developer setup and limitations:** [GoogleDoc/README.md](GoogleDoc/README.md)
-- **Release assets:** every `v*` tag builds the Apps Script source ZIP, user-guide PDF, and starter-template DOCX alongside the LibreOffice and OpenOffice packages.
+### Initial port scope
 
-The Google Docs edition is a native Apps Script implementation, not a direct execution of the UNO/Python code. It is an initial feature port and does not claim full command parity. The source ZIP must be copied into an Apps Script project and tested/deployed there; Marketplace publication is a separate process.
+The first implementation pass establishes the Apps Script add-on structure and begins porting these feature groups:
+
+- Large-print body sizing and semantic heading styles.
+- Basic text cleanup, including whitespace, common fractions, dashes, and link handling.
+- Table banding and basic header formatting, with limited table/list transformations.
+- Inline image resizing and captions based on image descriptions.
+- Basic page-margin controls, page-break insertion, and publisher `$pg` marker helpers.
+- A compatibility report and local developer/user documentation.
+
+These are initial equivalents, not confirmed one-for-one replacements for the LibreOffice commands. Some operations are intentionally limited to simple document structures; complex tables, nested lists, floating images, headers/footers, and exact print pagination need additional implementation and testing.
+
+### Google Docs resources
+
+- **Port folder overview:** [GoogleDoc/README.md](GoogleDoc/README.md)
+- **User guide:** [Google Docs user guide](GoogleDoc/docs/user-guide.md)
+- **Feature coverage:** [Google Docs porting matrix](GoogleDoc/docs/porting-matrix.md)
+- **Apps Script source:** [GoogleDoc/Code.gs](GoogleDoc/Code.gs) and [GoogleDoc/modules/](GoogleDoc/modules/)
+- **Automated checks:** [Google Docs CI workflow](.github/workflows/google-docs-ci.yml)
+
+The CI workflow checks Apps Script JavaScript syntax, validates the Apps Script manifest, runs documentation/source-integrity tests, and builds editable DOCX guide/template artifacts. These checks do not substitute for testing in a live Google Workspace account.
+
+### Current status and installation boundary
+
+The Google Docs port is **in progress**. It has not yet achieved full LibreOffice feature parity, and live behavior against representative Google Docs still requires validation. Work on a copy of each document and manually inspect the result, particularly after table/list conversions and formatting operations.
+
+The repository contains Apps Script source, not a one-click installer. To try it, create a script project bound to a Google Doc, copy in the files from `GoogleDoc/`, enable the supplied manifest, and test with a non-production document. Google Workspace deployment and Marketplace publication are separate steps.
 
 ## Microsoft Word: original implementation
 
