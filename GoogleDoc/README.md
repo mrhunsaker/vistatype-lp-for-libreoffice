@@ -15,7 +15,7 @@ This directory contains the native Google Apps Script implementation for Google 
 |---|---|
 | Large-print conversion and style sizes | Body size 14–42 pt; heading hierarchy and VistaType colors |
 | Cleanup spaces, tabs, punctuation, dashes, fractions | Conservative regex cleanup |
-| Hyperlinks | Remove hyperlink formatting; display-address conversion not included |
+| Hyperlinks | Replace link text with URL; remove hyperlink formatting; white-text cleanup |
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, margin presets |
 | Page layout | Letter margin presets only; page dimensions and mirrored margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
