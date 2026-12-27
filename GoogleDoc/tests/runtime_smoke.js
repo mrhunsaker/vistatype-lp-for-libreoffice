@@ -181,6 +181,32 @@ run("first-column header formatting skips zero-cell rows", () => {
   assert.equal(context.vtFormatFirstColumnHeaders_(), 1);
 });
 
+run("accessible table conversion preserves header labels and every cell value", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Name", "Age"], ["Ada", "36"], ["Linus", ""]]);
+  assert.equal(context.vtTablesToAccessibleText_(), 1);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), [
+    "Headers: Name; Age",
+    "Name: Ada; Age: 36",
+    "Name: Linus; Age: (blank)"
+  ]);
+});
+
+run("accessible table conversion leaves ragged tables untouched", () => {
+  activeBody = new Body([]);
+  const table = activeBody.addTable([["Name", "Age"], ["Ada"]]);
+  assert.equal(context.vtTablesToAccessibleText_(), 0);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], table);
+});
+
+run("accessible table conversion preserves a one-row header-only table", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Category", "Description"]]);
+  assert.equal(context.vtTablesToAccessibleText_(), 1);
+  assert.equal(activeBody.children[0].getText(), "Headers: Category; Description");
+});
+
 run("transpose skips an empty table without throwing", () => {
   activeBody = new Body([]);
   activeBody.addTable([]);
