@@ -152,7 +152,7 @@ class LinkedText {
   asText() { return this; }
   getText() { return this.value; }
   getNumChildren() { return 0; }
-  getTextAttributeIndices() { return this.value.length ? [0] : []; }
+  getTextAttributeIndices() { return this.indices || (this.value.length ? [0] : []); }
   getLinkUrl() { return this.url; }
   deleteText(start, end) { this.value = this.value.slice(0, start) + this.value.slice(end + 1); return this; }
   insertText(index, value) { this.value = this.value.slice(0, index) + value + this.value.slice(index); return this; }
@@ -240,4 +240,18 @@ run("image captions are inserted after the image paragraph and are idempotent", 
   assert.equal(parent.children[1].getText(), "A chart showing annual growth");
   assert.equal(context.vtCaptionImages_(), 0);
   assert.equal(parent.children.length, 2);
+});
+
+run("show hyperlink addresses expands one URL across styled text segments once", () => {
+  const linked = new LinkedText("Open site", "https://example.test/styled");
+  linked.indices = [0, 4];
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 1);
+  assert.equal(linked.getText(), "https://example.test/styled");
+  assert.equal(linked.url, null);
 });
