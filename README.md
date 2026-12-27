@@ -205,7 +205,3 @@ The `.dotm` can only be compiled by Word, so `make build` and `make installer` d
 ### LibreOffice and OpenOffice scripts and implementation
 
 [GNU General Public License v3.0](LICENSE) · © 2026 Michael Ryan Hunsaker, M.Ed., Ph.D.
-
-
-## Google Docs add-on
-The native Apps Script port and its local user documentation are in [`GoogleDoc/`](GoogleDoc/README.md). See the [Google Docs user guide](GoogleDoc/docs/user-guide.md) and [porting matrix](GoogleDoc/docs/porting-matrix.md). It is source for an Apps Script project, not a Marketplace installer.
