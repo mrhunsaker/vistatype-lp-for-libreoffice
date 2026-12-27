@@ -13,7 +13,7 @@ function onHomepage(e){
  var tables=CardService.newCardSection().setHeader("Tables and lists")
   .addWidget(vtButton_("Yellow-on-white table bands","tableColorYellowOnWhite")).addWidget(vtButton_("Grayscale table bands","tableColorGrayScale"))
   .addWidget(vtButton_("High-contrast table bands","tableColorYellowOnBlack")).addWidget(vtButton_("Fill empty table cells","tableFillEmptyCells"))
-  .addWidget(vtButton_("Format table headers","tableHeaderSetup")).addWidget(vtButton_("Convert tables to accessible text","tableToAccessibleList"))
+  .addWidget(vtButton_("Format table headers","tableHeaderSetup")).addWidget(vtButton_("Format first-column row headers","tableFirstColumnHeaders")).addWidget(vtButton_("Convert tables to accessible text","tableToAccessibleList"))
   .addWidget(vtButton_("Transpose first table","tableTranspose")).addWidget(vtButton_("Convert list items to plain text","listsToText"));
  var layout=CardService.newCardSection().setHeader("Page layout and graphics")
   .addWidget(vtButton_("US Letter · 1 inch margins","pageLetter1Inch")).addWidget(vtButton_("US Letter · 0.75 inch margins","pageLetter075Inch"))
@@ -39,7 +39,8 @@ function linksShowAddresses(e){return vtRun_("Show link addresses",function(){re
 function linksRemove(e){return vtRun_("Link formatting removal",function(){return vtLinks_("remove");});}
 function cleanupWhiteText(e){return vtRun_("White-text cleanup",vtMakeWhiteTextVisible_);}
 function tableColorYellowOnWhite(e){return vtRun_("Yellow table bands",function(){return vtBandTables_("yellow");});}function tableColorGrayScale(e){return vtRun_("Gray table bands",function(){return vtBandTables_("gray");});}function tableColorYellowOnBlack(e){return vtRun_("High-contrast bands",function(){return vtBandTables_("contrast");});}
-function tableFillEmptyCells(e){return vtRun_("Fill empty cells",vtFillEmptyCells_);}function tableHeaderSetup(e){return vtRun_("Table headers",vtFormatTableHeaders_);}function tableToAccessibleList(e){return vtRun_("Table conversion",vtTablesToAccessibleText_);}function tableTranspose(e){return vtRun_("Table transpose",vtTransposeFirstTable_);}
+function tableFillEmptyCells(e){return vtRun_("Fill empty cells",vtFillEmptyCells_);}function tableHeaderSetup(e){return vtRun_("Table headers",vtFormatTableHeaders_);}
+function tableFirstColumnHeaders(e){return vtRun_("First-column row headers",vtFormatFirstColumnHeaders_);}function tableToAccessibleList(e){return vtRun_("Table conversion",vtTablesToAccessibleText_);}function tableTranspose(e){return vtRun_("Table transpose",vtTransposeFirstTable_);}
 function pageLetter1Inch(e){return vtRun_("Page margins",function(){return vtSetMargins_(72);});}function pageLetter075Inch(e){return vtRun_("Page margins",function(){return vtSetMargins_(54);});}function pageLetterHalfInch(e){return vtRun_("Page margins",function(){return vtSetMargins_(36);});}
 function graphicsResize(e){return vtRun_("Image resizing",vtResizeImages_);}function graphicsShowDescriptions(e){return vtRun_("Image captions",vtCaptionImages_);}function listsToText(e){return vtRun_("List conversion",vtListsToText_);}
 function refPagesTagParagraph(e){var n=String(vtInput_(e,"pageNumber","")).trim();if(!/^[0-9]{1,4}$/.test(n))return vtNotify_("Enter a page number with 1–4 digits.");return vtRun_("Page marker",function(){return vtAppendPageMarker_(n);});}
