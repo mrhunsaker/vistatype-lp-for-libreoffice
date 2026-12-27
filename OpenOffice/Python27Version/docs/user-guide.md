@@ -53,6 +53,10 @@ python3 extension/build_extension.py
 
 The second uses the Python that comes with OpenOffice. The file appears in the built-extension folder.
 
+## The template
+
+The release zip includes `LargePrintTemplate.ott`, made for OpenOffice. To keep your own copy, put it in your template folder: on Linux `~/.openoffice/4/user/template/`, on Windows `%APPDATA%\\OpenOffice\\4\\user\\template\\`, or macOS `~/Library/Application Support/OpenOffice/4/user/template/`. Check the active folder in Tools > Options > OpenOffice > Paths > Templates. **Attach the large-print template** uses your copy; otherwise the extension uses its bundled copy.
+
 # Start using it
 
 ## The toolbar
