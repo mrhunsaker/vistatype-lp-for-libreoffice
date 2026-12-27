@@ -254,7 +254,7 @@ run("image captions are inserted after the image paragraph and are idempotent", 
   const parent = new CaptionContainer();
   const imageParagraph = new CaptionParagraph("", parent);
   const image = new CaptionImage("A chart showing annual growth", imageParagraph);
-  imageParagraph.image = image;
+  imageParagraph.images = [image];
   parent.children.push(imageParagraph);
   activeBody = parent;
   assert.equal(context.vtCaptionImages_(), 1);
