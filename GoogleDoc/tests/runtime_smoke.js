@@ -252,6 +252,41 @@ class LinkedText {
   insertText(index, value) { this.value = this.value.slice(0, index) + value + this.value.slice(index); return this; }
   setLinkUrl(start, end, url) { this.url = url; return this; }
 }
+class SegmentedLinkedText {
+  constructor(value, segments) {
+    this.value = value;
+    this.attributes = Array.from(value, (_, i) => {
+      const segment = segments.find(s => i >= s.start && i < s.end);
+      return { url: segment ? segment.url : null };
+    });
+  }
+  getType() { return types.TEXT; }
+  asText() { return this; }
+  getText() { return this.value; }
+  getNumChildren() { return 0; }
+  getTextAttributeIndices() {
+    const out = [];
+    for (let i = 0; i < this.attributes.length; i++) {
+      if (i === 0 || this.attributes[i].url !== this.attributes[i - 1].url) out.push(i);
+    }
+    return out;
+  }
+  getLinkUrl(index) { return this.attributes[index]?.url || null; }
+  deleteText(start, end) {
+    this.value = this.value.slice(0, start) + this.value.slice(end + 1);
+    this.attributes.splice(start, end - start + 1);
+    return this;
+  }
+  insertText(index, value) {
+    this.value = this.value.slice(0, index) + value + this.value.slice(index);
+    this.attributes.splice(index, 0, ...Array.from(value, () => ({ url: null })));
+    return this;
+  }
+  setLinkUrl(start, end, url) {
+    for (let i = start; i <= end; i++) if (this.attributes[i]) this.attributes[i].url = url;
+    return this;
+  }
+}
 class LinkedParagraph {
   constructor(text) { this.text = text; text.parent = this; }
   getType() { return types.PARAGRAPH; }
@@ -369,6 +404,54 @@ run("image caption traversal reaches cells nested inside actual table structure"
   cell.children.push(imageParagraph);
   assert.equal(context.vtCaptionImages_(), 1);
   assert.equal(cell.children[1].getText(), "Nested table image");
+});
+
+run("multiple hyperlink URLs separated by plain text expand independently", () => {
+  const value = "First and second";
+  const linked = new SegmentedLinkedText(value, [
+    { start: 0, end: 5, url: "https://first.example/" },
+    { start: 10, end: 16, url: "https://second.example/" }
+  ]);
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 2);
+  assert.equal(linked.getText(), "https://first.example/ and https://second.example/");
+  assert.deepEqual(linked.attributes.map(a => a.url), Array.from(linked.getText(), () => null));
+});
+
+run("adjacent hyperlinks with different URLs remain separate", () => {
+  const linked = new SegmentedLinkedText("AB", [
+    { start: 0, end: 1, url: "https://a.example/" },
+    { start: 1, end: 2, url: "https://b.example/" }
+  ]);
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 2);
+  assert.equal(linked.getText(), "https://a.example/https://b.example/");
+});
+
+run("remove mode clears multiple links without changing intervening text", () => {
+  const linked = new SegmentedLinkedText("First and second", [
+    { start: 0, end: 5, url: "https://first.example/" },
+    { start: 10, end: 16, url: "https://second.example/" }
+  ]);
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("remove"), 2);
+  assert.equal(linked.getText(), "First and second");
+  assert.deepEqual(linked.attributes.map(a => a.url), Array.from(linked.getText(), () => null));
 });
 
 run("show hyperlink addresses expands one URL across styled text segments once", () => {
