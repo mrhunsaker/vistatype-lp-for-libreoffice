@@ -12,6 +12,15 @@ VistaType Large Print helps prepare Google Docs documents for readers who benefi
 ## Open VistaType
 Open a Google Doc where the add-on is installed. Open VistaType from the Google Workspace side panel. Its card provides the large-print and cleanup actions.
 
+## Install the add-on source
+1. Create an Apps Script project at [script.google.com](https://script.google.com/).
+2. Copy `Code.gs` into the project and enable/replace the `appsscript.json` manifest.
+3. Save and choose **Deploy → Test deployments**, selecting **Google Docs** as the editor.
+4. Open a Google Doc with the test deployment installed, then open VistaType from the Google Workspace side panel.
+5. Authorize the current-document and container-UI scopes when prompted.
+
+The release ZIP contains source and a manifest; it is not a Marketplace installation package. Marketplace publication requires separate Cloud/OAuth configuration and publisher review.
+
 ## Prepare a document
 Choose **Prepare document (18 pt)**. The add-on sets 0.75-inch body margins, applies Atkinson Hyperlegible Next at 18 pt, enlarges title and heading text, applies VistaType heading colors, sets 1.2 line spacing, runs basic cleanup, and applies alternating pale-yellow and white table-row backgrounds.
 
