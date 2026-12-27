@@ -1,0 +1,18 @@
+{
+  "timeZone": "America/Denver",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/documents.currentonly",
+    "https://www.googleapis.com/auth/script.container.ui"
+  ],
+  "addOns": {
+    "common": {
+      "name": "VistaType Large Print",
+      "logoUrl": "https://www.gstatic.com/images/branding/product/2x/docs_2020q4_48dp.png",
+      "layoutProperties": {"primaryColor": "#674EA7", "secondaryColor": "#FFF2CC"}
+    },
+    "docs": {"homepageTrigger": {"runFunction": "onHomepage"}}
+  }
+}

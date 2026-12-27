@@ -67,9 +67,47 @@ jobs:
           path: release/*.zip
           if-no-files-found: error
 
+  google_docs:
+    name: Build Google Docs add-on and companion assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install document build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install python-docx
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer
+      - name: Check Apps Script and build DOCX assets
+        working-directory: GoogleDocsAddon
+        run: |
+          node --check Code.gs
+          python -m unittest discover -s tests -v
+          python templates/build_assets.py --output-dir ../release
+      - name: Convert user guide to PDF
+        run: |
+          mkdir -p release
+          soffice --headless --convert-to pdf --outdir release release/VistaType-Google-Docs-User-Guide.docx
+          rm release/VistaType-Google-Docs-User-Guide.docx
+      - name: Package Apps Script source
+        run: |
+          mkdir -p release
+          (cd GoogleDocsAddon && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs appsscript.json README.md)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-docs
+          path: |
+            release/*.zip
+            release/*.pdf
+            release/*.docx
+          if-no-files-found: error
+
   release:
     name: Publish GitHub release
-    needs: [libreoffice, openoffice]
+    needs: [libreoffice, openoffice, google_docs]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -85,7 +123,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cd release
-          sha256sum -- *.zip > SHA256SUMS.txt
+          sha256sum -- *.zip *.pdf *.docx > SHA256SUMS.txt
           cat > ../notes.md <<'NOTES'
           Download the zip for your office suite, unzip it, and add `vistatype-lp.oxt` with
           Tools > Extension Manager. Keep that file name. The user guide is included.
@@ -94,6 +132,13 @@ jobs:
           - **Apache OpenOffice (experimental):** `VistaType-LargePrint-OpenOffice-*.zip`
 
           The two extensions are not interchangeable.
+
+          - **Google Docs add-on source:** `VistaType-LargePrint-Google-Docs-Addon-*.zip`
+          - **Google Docs user guide:** `VistaType-Google-Docs-User-Guide.pdf`
+          - **Google Docs starter template:** `VistaType-Google-Docs-Template.docx`
+
+          The Google Docs ZIP contains Apps Script source and a manifest. Copy these into an Apps Script
+          project and use a Google Docs test deployment; Marketplace publication is a separate process.
           NOTES
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" ./* --clobber
