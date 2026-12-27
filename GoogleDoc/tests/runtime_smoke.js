@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", INLINE_IMAGE: "INLINE_IMAGE" };
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", INLINE_IMAGE: "INLINE_IMAGE" };
 
 class Text {
   constructor(value) { this.value = value; }
@@ -201,8 +201,8 @@ class CaptionParagraph {
   getType() { return types.PARAGRAPH; }
   asParagraph() { return this; }
   getText() { return this.text; }
-  getNumChildren() { return this.image ? 1 : 0; }
-  getChild() { return this.image; }
+  getNumChildren() { return (this.images || []).length; }
+  getChild(i) { return (this.images || [])[i]; }
   getParent() { return this.parent; }
   setSpacingBefore() { return this; }
   setSpacingAfter() { return this; }
@@ -217,8 +217,8 @@ class CaptionImage {
   getParent() { return this.parent; }
 }
 class CaptionContainer {
-  constructor() { this.children = []; }
-  getType() { return "BODY"; }
+  constructor(type = types.BODY) { this.children = []; this.type = type; }
+  getType() { return this.type; }
   getNumChildren() { return this.children.length; }
   getChild(i) { return this.children[i]; }
   getChildIndex(child) { return this.children.indexOf(child); }
@@ -240,6 +240,30 @@ run("image captions are inserted after the image paragraph and are idempotent", 
   assert.equal(parent.children[1].getText(), "A chart showing annual growth");
   assert.equal(context.vtCaptionImages_(), 0);
   assert.equal(parent.children.length, 2);
+});
+
+run("multiple images in one paragraph receive captions in image order exactly once", () => {
+  const parent = new CaptionContainer();
+  const imageParagraph = new CaptionParagraph("", parent);
+  const first = new CaptionImage("First image", imageParagraph);
+  const second = new CaptionImage("Second image", imageParagraph);
+  imageParagraph.images = [first, second];
+  parent.children.push(imageParagraph);
+  activeBody = parent;
+  assert.equal(context.vtCaptionImages_(), 2);
+  assert.deepEqual(parent.children.slice(1).map(p => p.getText()), ["First image", "Second image"]);
+  assert.equal(context.vtCaptionImages_(), 0);
+  assert.deepEqual(parent.children.slice(1).map(p => p.getText()), ["First image", "Second image"]);
+});
+
+run("image captions are inserted in table cells as well as the body", () => {
+  const cell = new CaptionContainer(types.TABLE_CELL);
+  const imageParagraph = new CaptionParagraph("", cell);
+  imageParagraph.images = [new CaptionImage("A table-cell image", imageParagraph)];
+  cell.children.push(imageParagraph);
+  activeBody = cell;
+  assert.equal(context.vtCaptionImages_(), 1);
+  assert.equal(cell.children[1].getText(), "A table-cell image");
 });
 
 run("show hyperlink addresses expands one URL across styled text segments once", () => {
