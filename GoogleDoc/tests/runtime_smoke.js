@@ -10,6 +10,7 @@ const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT" };
 class Text {
   constructor(value) { this.value = value; }
   getType() { return types.TEXT; }
+  asText() { return this; }
   getText() { return this.value; }
   replaceText(pattern, replacement) {
     this.value = this.value.replace(new RegExp(pattern, "g"), replacement);
