@@ -146,6 +146,12 @@ run("page marker validation counts markers and flags missing numeric values", ()
   assert.equal(context.vtValidatePageTags_(), "3 markers; 1 missing numeric values");
 });
 
+run("first-column header formatting skips zero-cell rows", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([[]]);
+  assert.equal(context.vtFormatFirstColumnHeaders_(), 1);
+});
+
 run("transpose skips an empty table without throwing", () => {
   activeBody = new Body([]);
   activeBody.addTable([]);
