@@ -56,7 +56,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
 - **Convert tables to accessible text:** converts top-level tables into labeled paragraphs using first-row cell text as labels. The original table is removed. Use only on a copy and inspect the result.
 - **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
-- **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs. This removes native list semantics and should be used only when materialized text is required.
+- **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs and retains each item's exposed indentation. This removes native list semantics and glyph choices; use only when materialized text is required.
 
 ### Page layout and graphics
 - **US Letter margin presets:** set all body margins to 1 inch, 0.75 inch, or 0.5 inch.
@@ -65,7 +65,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Insert captions from image descriptions:** adds the image's alt description as a centered caption paragraph. Review placement, especially for images in tables or multi-image paragraphs.
 
 ### Contents and print-page references
-- **Clean table of contents:** normalizes whitespace and paragraph spacing in a detected TOC block. It does not regenerate a live table of contents.
+- **Clean table of contents:** normalizes repeated spaces and paragraph spacing only in detected entries with dotted leaders or tab-separated page numbers. It preserves tab leaders and stops at the first non-entry paragraph; it does not regenerate a live table of contents.
 - **Append $pg marker:** appends a red/pink $pg N marker to the end of the document. Move it manually to the intended location.
 - **Find likely page references:** lists paragraphs that resemble numeric or Roman-numeral page references. This is a candidate scan, not automatic page detection.
 - **Validate $pg markers:** counts markers and identifies markers without a numeric value.
