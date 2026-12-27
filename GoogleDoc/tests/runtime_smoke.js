@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", INLINE_IMAGE: "INLINE_IMAGE" };
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", LIST_ITEM: "LIST_ITEM", INLINE_IMAGE: "INLINE_IMAGE" };
 
 class Text {
   constructor(value) { this.value = value; }
@@ -18,12 +18,23 @@ class Text {
   }
 }
 class Paragraph {
-  constructor(value) { this.text = new Text(value); }
+  constructor(value) { this.text = new Text(value); this.indentStart = 0; this.indentFirstLine = 0; }
   getType() { return types.PARAGRAPH; }
   getText() { return this.text.getText(); }
   getNumChildren() { return 1; }
   getChild() { return this.text; }
   asParagraph() { return this; }
+  setIndentStart(value) { this.indentStart = value; return this; }
+  setIndentFirstLine(value) { this.indentFirstLine = value; return this; }
+  setSpacingAfter() { return this; }
+}
+class ListItem {
+  constructor(text, indentStart, indentFirstLine) { this.text = text; this.indentStart = indentStart; this.indentFirstLine = indentFirstLine; }
+  getType() { return types.LIST_ITEM; }
+  asListItem() { return this; }
+  getText() { return this.text; }
+  getIndentStart() { return this.indentStart; }
+  getIndentFirstLine() { return this.indentFirstLine; }
 }
 class TableCell {
   constructor(value) { this.value = value; }
@@ -46,6 +57,8 @@ class Body {
   constructor(lines) { this.children = lines.map(line => new Paragraph(line)); }
   getType() { return types.BODY; }
   addTable(rows) { const table = new Table(rows, this); this.children.push(table); return table; }
+  addListItem(text, indentStart, indentFirstLine) { const item = new ListItem(text, indentStart, indentFirstLine); this.children.push(item); return item; }
+  insertParagraph(index, text) { const paragraph = new Paragraph(text); this.children.splice(index, 0, paragraph); return paragraph; }
   getChildIndex(child) { return this.children.indexOf(child); }
   insertTable(index, rows) {
     const table = new Table(rows, this);
@@ -101,6 +114,15 @@ run("typography cleanup converts common fractions, ellipses, and double hyphens"
   context.vtCleanupTypography_();
   assert.equal(activeBody.getText(), "½, ¼, ¾ … — done");
 });
+run("list materialization preserves distinct nesting indentation", () => {
+  activeBody = new Body([]);
+  activeBody.addListItem("Parent item", 18, 0);
+  activeBody.addListItem("Nested item", 36, 18);
+  assert.equal(context.vtListsToText_(), 2);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["• Parent item", "• Nested item"]);
+  assert.deepEqual(activeBody.children.map(p => [p.indentStart, p.indentFirstLine]), [[18, 0], [36, 18]]);
+});
+
 run("empty paragraph cleanup preserves nonempty content and one remaining paragraph", () => {
   activeBody = new Body(["Keep", "   ", "Also keep"]);
   assert.equal(context.vtRemoveEmptyParagraphs_(), 1);
