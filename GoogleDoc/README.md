@@ -19,7 +19,7 @@ This directory contains the native Google Apps Script implementation for Google 
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, margin presets |
 | Page layout | Letter margin presets only; page dimensions and mirrored margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
-| Table colors and headers | Yellow, grayscale, high-contrast bands; first-row headers |
+| Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column headers |
 | Table conversion | Top-level table-to-labeled-paragraph conversion; first-table transpose; fill empty cells |
 | Lists | Materialize top-level list items as visible bullet paragraphs |
 | TOC and publisher page markers | TOC whitespace cleanup, candidate scan, $pg append and validation |
