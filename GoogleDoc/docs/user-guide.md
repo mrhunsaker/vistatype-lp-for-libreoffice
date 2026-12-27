@@ -36,7 +36,9 @@ The preparation action:
 - **Run all safe cleanup:** removes repeated spaces/tabs, leading/trailing paragraph whitespace, zero-width spaces, and nonbreaking spaces; normalizes punctuation spacing; changes common fractions, ellipses, double hyphens, and bullet glyphs.
 - **Clean spacing and tabs:** focuses on repeated spaces, tabs, and whitespace artifacts.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, double hyphens, and spaced hyphens.
+- **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
 - **Remove hyperlink formatting:** removes hyperlink targets while preserving visible text.
+- **Make white text visible:** changes pure white text runs to black for print visibility.
 
 Review cleanup results in context. Some replacements are intentionally conservative; they do not attempt to infer every publisher-specific convention.
 
