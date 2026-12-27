@@ -39,7 +39,7 @@ The release ZIP is source code, not a Marketplace installation. Marketplace publ
 python3 -m pip install python-docx
 python3 GoogleDoc/tools/build_assets.py --output-dir /tmp/vistatype-google-docs
 ~~~
-The script creates VistaType-Google-Docs-User-Guide.docx and VistaType-Google-Docs-Template.docx. The release workflow converts the guide DOCX to PDF.
+The script creates VistaType-Google-Docs-User-Guide.docx and VistaType-Google-Docs-Template.docx. The Google Docs CI workflow also publishes these generated DOCX files as a downloadable workflow artifact when its checks run. The release workflow converts the guide DOCX to PDF.
 
 ## Important API boundaries
 The add-on uses the Apps Script DocumentApp API and works on the whole document body, not the current selection. Some operations replace structures (table-to-text, transpose, list materialization); use a copy first. DocumentApp does not expose dependable paper-size, mirrored-margin, pagination, floating drawing, text-box, or all paragraph-keep controls. These are documented as limitations rather than silently approximated.
