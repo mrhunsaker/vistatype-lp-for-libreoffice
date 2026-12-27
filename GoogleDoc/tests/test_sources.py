@@ -46,7 +46,7 @@ class SourceIntegrityTests(unittest.TestCase):
         references = (ROOT / "modules" / "references.gs").read_text(encoding="utf-8")
         self.assertIn(r"replace(/[\s\u200B\u00A0]/g", cleanup)
         self.assertIn(r"replace(/[\s\u00A0]/g", tables)
-        self.assertIn(r"/\$pg(?:\s+, references)
+        self.assertIn(r"/\$pg(?:\s+", references)
 
     def test_readme_describes_port_as_in_progress(self):
         readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
