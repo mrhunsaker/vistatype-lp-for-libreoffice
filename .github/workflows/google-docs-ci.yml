@@ -37,6 +37,8 @@ jobs:
             node --check < "$source"
           done
           python -m json.tool appsscript.json >/dev/null
+      - name: Run mocked Apps Script runtime smoke tests
+        run: node tests/runtime_smoke.js
       - name: Run documentation asset tests
         run: python -m unittest discover -s tests -v
       - name: Build guide and starter template
