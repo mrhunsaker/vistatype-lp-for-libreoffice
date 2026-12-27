@@ -7,6 +7,7 @@ import io
 import os
 import re
 import unittest
+import zipfile
 
 import py2support  # noqa: F401
 from vistatype_lp.compat import compat_round
@@ -16,6 +17,16 @@ PACKAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "python
 
 
 class PortRuleTests(unittest.TestCase):
+    def test_template_is_strict_odf_12(self):
+        path = os.path.join(str(PACKAGE), str("LargePrintTemplate.ott"))
+        with zipfile.ZipFile(path) as package:
+            self.assertEqual(package.namelist()[0], "mimetype")
+            self.assertEqual(package.getinfo("mimetype").compress_type, zipfile.ZIP_STORED)
+            for part in ("content.xml", "styles.xml", "meta.xml"):
+                xml = package.read(str(part)).decode("utf-8")
+                self.assertIn('office:version="1.2"', xml)
+                self.assertIsNone(re.search(r"<(loext|calcext|officeooo|drawooo|tableooo|css3t|field|formx):|\s(loext|calcext|officeooo|drawooo|tableooo|css3t|field|formx):", xml))
+
     def test_uno_type_names_are_wrapped_in_str(self):
         for path in glob.glob(os.path.join(str(PACKAGE), str("*.py"))):
             with io.open(path, encoding="utf-8") as handle:
