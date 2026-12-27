@@ -1,6 +1,6 @@
 # VistaType Large Print for LibreOffice and Apache OpenOffice
 
-VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and ports for LibreOffice Writer and Apache OpenOffice.
+VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and ports for LibreOffice Writer, Apache OpenOffice, and Google Docs.
 
 **For most users of this repository, the LibreOffice Writer extension is the primary starting point.** It provides a native toolbar, a one-step large-print conversion workflow, individual cleanup and formatting commands, page-layout presets, and a substantial user and developer documentation set.
 
@@ -16,6 +16,7 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
 | [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
 | [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice version (Python 2.7), with its own [user guide](OpenOffice/OpenOffice-Users-Guide.odt). |
+| [`GoogleDocsAddon/`](GoogleDocsAddon/) | Native Google Apps Script add-on, Google Docs user guide, starter-template generator, and release assets. |
 
 The LibreOffice port is based closely on Jerry Whittaker's original VistaType LP implementation for Microsoft Word. The Word routines, page sizes, colors, and formatting rules remain an important behavioral reference. The Word product has been in production use since 2015 ([vistatypelp.org](https://vistatypelp.org/)); the LibreOffice port is newer and should be evaluated against the validation notes below.
 
@@ -150,6 +151,16 @@ Add `built-extension/vistatype-lp.oxt` with **Tools > Extension Manager**, then 
 ### Status
 
 Unit tests pass under Python 2.7, and the commands match the LibreOffice version when the Python 2.7 code drives LibreOffice through a test bridge. It has not been thoroughly tried inside Apache OpenOffice. Changes to the LibreOffice code are ported by hand.
+
+## Google Docs
+
+A native Google Apps Script add-on for Google Docs is in [`GoogleDocsAddon/`](GoogleDocsAddon/). It provides large-print formatting, basic text cleanup, alternating table bands, and searchable print-page markers through the Google Workspace add-on side panel.
+
+- **User guide:** [Google Docs add-on guide](GoogleDocsAddon/docs/user-guide.md)
+- **Developer setup and limitations:** [GoogleDocsAddon/README.md](GoogleDocsAddon/README.md)
+- **Release assets:** every `v*` tag builds the Apps Script source ZIP, user-guide PDF, and starter-template DOCX alongside the LibreOffice and OpenOffice packages.
+
+The Google Docs edition is a native Apps Script implementation, not a direct execution of the UNO/Python code. It is an initial feature port and does not claim full command parity. The source ZIP must be copied into an Apps Script project and tested/deployed there; Marketplace publication is a separate process.
 
 ## Microsoft Word: original implementation
 
