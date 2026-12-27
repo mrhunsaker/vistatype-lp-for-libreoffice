@@ -11,10 +11,11 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import office  # noqa: E402
 import server  # noqa: E402
 import uno  # noqa: E402
 
-P, ROOT, LO = server.P, server.ROOT, server.LO
+ROOT, LO = server.ROOT, server.LO
 PORT = 2231
 
 
@@ -52,13 +53,8 @@ def fingerprint(doc):
 
 def main():
     python2 = os.environ.get("PYTHON2", "python2.7")
-    process, profile = P.start_soffice(PORT)
+    process, profile, context, desktop = office.start(PORT)
     try:
-        P.Ctx.desktop = P.connect(PORT)
-        local = uno.getComponentContext()
-        context = local.ServiceManager.createInstanceWithContext(
-            "com.sun.star.bridge.UnoUrlResolver", local).resolve(
-            "uno:socket,host=localhost,port=%d;urp;StarOffice.ComponentContext" % PORT)
         shutil.copytree(os.path.join(LO, "python", "vistatype_lp"),
                         os.path.join(profile, "user/Scripts/python/vistatype_lp"))
         factory = context.ServiceManager.createInstanceWithContext(
@@ -71,7 +67,7 @@ def main():
         last = int(sys.argv[2]) if len(sys.argv) > 2 else len(names)
 
         def open_document(name):
-            doc = P.Ctx.desktop.loadComponentFromURL(url, "_blank", 0, ())
+            doc = desktop.loadComponentFromURL(url, "_blank", 0, ())
             doc.getCurrentController().getFrame().activate()
             if name.startswith("Table"):
                 cell = doc.getTextTables().getByIndex(0).getCellByName("B2")
@@ -112,7 +108,7 @@ def main():
               % (len(names[first:last]), len(failed), len(different)))
         return 1 if failed or different else 0
     finally:
-        P.stop_soffice(process, profile)
+        office.stop(process, profile)
 
 
 if __name__ == "__main__":

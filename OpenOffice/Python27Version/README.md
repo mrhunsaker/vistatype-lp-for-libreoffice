@@ -6,22 +6,39 @@ building.
 
 **Not yet verified in Apache OpenOffice itself.** See “What has been checked”.
 
+Users want the [OpenOffice User's Guide](../OpenOffice-Users-Guide.odt). This page is for building and editing.
+
 ## Build and install
 
-```bash
-cd OpenOffice/Python27Version
-python3 extension/build_extension.py        # Python 3 only packages the files
-```
-
-Close OpenOffice completely, including the Quickstarter, then:
+From this folder:
 
 ```bash
-/opt/openoffice4/program/unopkg remove org.vistatype.largeprint   # if an earlier build is installed
-/opt/openoffice4/program/unopkg add built-extension/vistatype-lp.oxt
+make build                                   # or: python3 extension/build_extension.py
+make build PYTHON=/opt/openoffice4/program/python    # only OpenOffice installed
+make install                                 # close OpenOffice and the Quickstarter first
 ```
 
-Keep the file name `vistatype-lp.oxt`; the toolbar buttons depend on it. Install the Atkinson Hyperlegible Next
-font too. If the toolbar is not shown, look under View > Toolbars > VistaType Large Print.
+The result is `built-extension/vistatype-lp.oxt`; keep that name. `make install` uses
+`/opt/openoffice4/program/unopkg` (override with `UNOPKG=`). Without `make` (Windows), run the build script and
+add the file with Tools > Extension Manager.
+
+## All make targets
+
+| Target | Does | Needs |
+|---|---|---|
+| `build` | package the extension | Python 3 or 2.7 |
+| `install`, `remove` | manage it in OpenOffice | OpenOffice |
+| `test` | unit tests and guide check | Python 2.7 and 3 |
+| `parity` | compare every command with LibreOffice | LibreOffice, Python 2.7 and 3 |
+| `icons` | redraw toolbar icons | Pillow |
+| `template` | rebuild the bundled `.ott` | LibreOffice with Python 3 `uno` |
+| `testdoc` | rebuild `tests/fixtures/macro-test.odt` | LibreOffice with Python 3 `uno` |
+| `commands` | refresh the command reference | Python 3 |
+| `guide` | rebuild the User's Guide | pandoc, LibreOffice |
+| `clean` | remove build output | - |
+
+The asset targets use LibreOffice because its Python 3 bridge can be scripted; only `parity` needs the
+`LibreOffice/` folder of this repository.
 
 ## Layout
 
@@ -29,10 +46,12 @@ font too. If the toolbar is not shown, look under View > Toolbars > VistaType La
 |---|---|
 | `python/vistatype_lp/` | The package, module for module like the LibreOffice one, plus `compat.py` |
 | `extension/` | Toolbar, dialogs, icons, OpenOffice's `Addons.xcu`, build script |
-| `tests/` | Unit tests for Python 2.7; `bridge/` compares every command with the LibreOffice version |
+| `templates/` | Builds the bundled template |
+| `docs/` | User guide source and its build scripts |
+| `tests/` | Unit tests; `bridge/` compares every command with the LibreOffice version |
+| `Makefile` | All of the above tasks |
 
-Commands are described in the [command reference](../../LibreOffice/docs/macros.md) and
-[user guide](../../LibreOffice/docs/user-guide.md).
+Commands are described in the [user guide](docs/user-guide.md).
 
 ## Editing rules
 
@@ -59,7 +78,7 @@ The parity run can take several minutes. `run_parity.py FIRST LAST` runs a slice
 
 ## What has been checked
 
-- 87 unit tests pass under Python 2.7.15.
+- 88 unit tests (one, the guide check, needs Python 3) pass under Python 2.7.15.
 - All 191 commands, run by Python 2.7 against **LibreOffice** 24.2 through the test bridge, give the same errors
   and the same resulting text, styles, character formatting, table colors and page setup as the LibreOffice
   version on the test document. Table borders, tab stops, frames and picture anchoring are not compared.

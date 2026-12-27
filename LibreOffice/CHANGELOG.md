@@ -8,6 +8,11 @@ field must point at the entry below that records the fix.
 Rules for entries: say what changed, why, how it was verified, and what is still unverified.
 Work happens on branch `feature/libreoffice-port`; only files under `LibreOffice/` are edited.
 
+## 2026-12-27 — Apache OpenOffice documentation
+
+- Documentation pages gained a separate Apache OpenOffice heading and page. OpenOffice has its own user guide
+  in `OpenOffice/`.
+
 ## 2026-12-26 — OpenOffice port moved to its own sources
 
 - The build-time translator is replaced by `OpenOffice/Python27Version/`, which has its own changelog. This

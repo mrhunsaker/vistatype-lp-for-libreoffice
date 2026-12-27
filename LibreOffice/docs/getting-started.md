@@ -5,3 +5,7 @@
 3. [Use the toolbar](toolbar.md), or read the [user guide](user-guide.md).
 
 Developers: see the [developer guide](developer.md) and [tests](testing.md).
+
+## Apache OpenOffice
+
+The steps above are for LibreOffice. For OpenOffice, see [Apache OpenOffice](openoffice.md).

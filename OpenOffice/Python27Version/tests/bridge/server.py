@@ -4,7 +4,6 @@
 It opens a fresh copy of a document, then serves requests from the Python 2.7
 process that runs the port, one JSON object per line.
 """
-import importlib.util
 import json
 import os
 import subprocess
@@ -15,10 +14,6 @@ import uno
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LO = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "LibreOffice")
-spec = importlib.util.spec_from_file_location("probe", os.path.join(LO, "audit", "live_probe.py"))
-P = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(P)
-
 OBJECTS = {}
 
 

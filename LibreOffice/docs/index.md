@@ -29,3 +29,7 @@ The conversion library is under active development. A Python function existing i
 - Preserve source files by default in future file-level workflows.
 - Prefer pure transformation helpers where they can be tested without UNO.
 - Mark UNO behavior as unverified until tested against real Writer documents.
+
+## Apache OpenOffice
+
+See [Apache OpenOffice](openoffice.md) for the separate OpenOffice build and its user guide.

@@ -1,5 +1,18 @@
 # Changelog: Apache OpenOffice (Python 2.7)
 
+## Unreleased
+
+### Added
+- `Makefile`; icon, template and test-document generators; the folder no longer borrows files from
+  `LibreOffice/` except for the parity comparison.
+- The build script runs under Python 2.7 as well as Python 3.
+- A separate OpenOffice User's Guide (`../OpenOffice-Users-Guide.odt`) with every command, and its build.
+- A GitHub workflow that tests under Python 2.7 and uploads the built extension.
+
+### Verified / unverified
+- Build run with Python 2.7 and 3; guide proofed as rendered pages, not opened in Apache OpenOffice. The
+  workflow has not run yet.
+
 ## 0.9.0 (2026-12-26)
 
 ### Fixed

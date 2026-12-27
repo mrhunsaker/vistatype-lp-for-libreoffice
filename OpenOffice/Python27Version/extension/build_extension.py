@@ -1,7 +1,11 @@
+# -*- coding: utf-8 -*-
 # VistaType Large Print for Apache OpenOffice (Python 2.7 port)
 # Copyright (C) 2015-2026 Jerry Whittaker
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build built-extension/vistatype-lp.oxt for Apache OpenOffice. Uses Python 3 to run. Run from anywhere: python3 extension/build_extension.py"""
+"""Build built-extension/vistatype-lp.oxt for Apache OpenOffice. Runs with Python 3 or Python 2.7,
+including the Python shipped with Apache OpenOffice. Run from anywhere: python3 extension/build_extension.py"""
+from __future__ import print_function
+
 import glob
 import os
 import zipfile
@@ -15,7 +19,9 @@ FILES = ("description.xml", "META-INF/manifest.xml", "Addons.xcu", "WriterWindow
 
 
 def build(target=TARGET):
-    os.makedirs(os.path.dirname(target), exist_ok=True)
+    folder = os.path.dirname(target)
+    if folder and not os.path.isdir(folder):
+        os.makedirs(folder)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as package:
         for name in FILES:
             package.write(os.path.join(HERE, name), name)
