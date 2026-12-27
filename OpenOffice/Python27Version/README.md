@@ -10,9 +10,10 @@ Users want the [OpenOffice User's Guide](../OpenOffice-Users-Guide.odt). This pa
 
 ## Build and install
 
-From this folder:
+From this folder. Refresh the bundled template first so the extension contains the OpenOffice-compatible ODF 1.2 version:
 
 ```bash
+make template                               # needs LibreOffice and its Python 3 uno module
 make build                                   # or: python3 extension/build_extension.py
 make build PYTHON=/opt/openoffice4/program/python    # only OpenOffice installed
 make install                                 # close OpenOffice and the Quickstarter first
@@ -28,7 +29,7 @@ add the file with Tools > Extension Manager.
 |---|---|---|
 | `build` | package the extension | Python 3 or 2.7 |
 | `install`, `remove` | manage it in OpenOffice | OpenOffice |
-| `test` | unit tests and guide check | Python 2.7 and 3 |
+| `test` | regenerate the template, then run unit tests and guide check | Python 2.7, 3, LibreOffice with Python 3 `uno` |
 | `parity` | compare every command with LibreOffice | LibreOffice, Python 2.7 and 3 |
 | `icons` | redraw toolbar icons | Pillow |
 | `template` | rebuild the bundled `.ott` | LibreOffice with Python 3 `uno` |
