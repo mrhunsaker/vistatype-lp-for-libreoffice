@@ -27,6 +27,8 @@ class Paragraph {
   setIndentStart(value) { this.indentStart = value; return this; }
   setIndentFirstLine(value) { this.indentFirstLine = value; return this; }
   setSpacingAfter() { return this; }
+  getHeading() { return this.heading || "NORMAL"; }
+  editAsText() { return this.text; }
 }
 class ListItem {
   constructor(text, indentStart, indentFirstLine) { this.text = text; this.indentStart = indentStart; this.indentFirstLine = indentFirstLine; }
@@ -84,6 +86,7 @@ const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
+    ParagraphHeading: { NORMAL: "NORMAL" },
     getActiveDocument: () => ({ getBody: () => activeBody })
   },
   console,
@@ -109,6 +112,14 @@ run("spacing cleanup collapses tabs, repeated spaces, and nonbreaking spaces", (
   context.vtCleanupSpacing_();
   assert.deepEqual(activeBody.children.map(p => p.getText()), ["Alpha Beta", "Gamma Delta"]);
 });
+run("TOC cleanup stops at the first ordinary body paragraph and preserves tab leaders", () => {
+  activeBody = new Body(["Contents", "Chapter  1\t\t1", "Chapter 2 .... 2", "Body  paragraph must remain unchanged"]);
+  assert.equal(context.vtCleanToc_(), 2);
+  assert.equal(activeBody.children[1].getText(), "Chapter 1\t\t1");
+  assert.equal(activeBody.children[2].getText(), "Chapter 2 .... 2");
+  assert.equal(activeBody.children[3].getText(), "Body  paragraph must remain unchanged");
+});
+
 run("typography cleanup converts common fractions, ellipses, and double hyphens", () => {
   activeBody = new Body(["1/2, 1/4, 3/4 ... -- done"]);
   context.vtCleanupTypography_();
