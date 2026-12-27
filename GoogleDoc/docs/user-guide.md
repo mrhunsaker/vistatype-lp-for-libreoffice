@@ -65,7 +65,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Insert captions from image descriptions:** adds the image's alt description as a centered caption paragraph. Review placement, especially for images in tables or multi-image paragraphs.
 
 ### Contents and print-page references
-- **Clean table of contents:** normalizes repeated spaces and paragraph spacing only in detected entries with dotted leaders or tab-separated page numbers. It preserves tab leaders and stops at the first non-entry paragraph; it does not regenerate a live table of contents.
+- **Clean table of contents:** normalizes repeated spaces and paragraph spacing in native Google Docs table-of-contents elements. For manually typed contents, it limits cleanup to detected entries with dotted leaders or tab-separated page numbers, preserves tab leaders, and stops at the first non-entry paragraph. It does not regenerate a live table of contents.
 - **Append $pg marker:** appends a red/pink $pg N marker to the end of the document. Move it manually to the intended location.
 - **Find likely page references:** lists paragraphs that resemble numeric or Roman-numeral page references. This is a candidate scan, not automatic page detection.
 - **Validate $pg markers:** counts markers and identifies markers without a numeric value.
