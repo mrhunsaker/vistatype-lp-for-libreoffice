@@ -53,6 +53,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **High-contrast table bands:** alternates black/yellow and yellow/black rows.
 - **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
 - **Format table headers:** formats the first row as a colored, bold header.
+- **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
 - **Convert tables to accessible text:** converts top-level tables into labeled paragraphs using first-row cell text as labels. The original table is removed. Use only on a copy and inspect the result.
 - **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
 - **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs. This removes native list semantics and should be used only when materialized text is required.
