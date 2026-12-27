@@ -17,7 +17,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
 | Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. |
 | Table conversion, transpose, fill cells | Partial | Top-level simple tables only; merged/nested/irregular tables require manual handling. |
-| List materialization | Partial | Top-level body list items become visible bullet paragraphs; nested list semantics may be lost. |
+| List materialization | Partial | Top-level body list items become visible bullet paragraphs; indentation is retained where exposed by DocumentApp, but native list semantics and glyph choices are lost. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
 | Publisher $pg references | Partial | Append, candidate scan, and syntax validation; no reliable page mapping or automatic retagging. |
 | Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |
