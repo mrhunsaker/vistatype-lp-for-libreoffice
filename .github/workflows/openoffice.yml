@@ -1,0 +1,39 @@
+name: OpenOffice extension (Python 2.7)
+
+on:
+  push:
+    paths:
+      - "OpenOffice/**"
+      - ".github/workflows/openoffice.yml"
+  pull_request:
+    paths:
+      - "OpenOffice/**"
+      - ".github/workflows/openoffice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Unit tests under Python 2.7
+        run: >
+          docker run --rm -v "$PWD/OpenOffice/Python27Version:/port" -w /port python:2.7-slim
+          python -B -m unittest discover -s tests -v
+
+      - name: Build the extension
+        working-directory: OpenOffice/Python27Version
+        run: |
+          python3 extension/build_extension.py
+          python3 -B -m unittest tests/test_docs.py
+
+      - name: Keep the built extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: vistatype-lp-openoffice
+          path: OpenOffice/Python27Version/built-extension/vistatype-lp.oxt

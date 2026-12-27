@@ -13,6 +13,7 @@ nav = [
   { "Installing" = "installing.md" },
   { "Toolbar extension" = "toolbar.md" },
   { "Macro reference" = "macros.md" },
+  { "Apache OpenOffice" = "openoffice.md" },
   { "Guides" = [
     { "Table conversions" = "guides/table-conversions.md" }
   ] },

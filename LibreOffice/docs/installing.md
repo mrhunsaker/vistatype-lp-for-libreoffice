@@ -32,3 +32,7 @@ If you earlier copied `vistatype_lp` into the profile's `Scripts/python` folder,
 | `KeyError: 'vistatype-lp.oxt'` | Installed from a renamed file. Remove, restore the name, add again. |
 | Old version still listed | An older download was installed, or LibreOffice was still open. |
 | No toolbar | View > Toolbars > VistaType Large Print. |
+
+## Apache OpenOffice
+
+The steps above are for LibreOffice. OpenOffice uses a different build: see [Apache OpenOffice](openoffice.md).

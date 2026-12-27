@@ -7,6 +7,7 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 - **Documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
 - **LibreOffice user guide:** [HTML/Markdown guide](LibreOffice/docs/user-guide.md) · [ODT guide](LibreOffice/docs/VistaType-Users-Guide.odt)
 - **LibreOffice project overview:** [LibreOffice/README.md](LibreOffice/README.md)
+- **Apache OpenOffice users:** see [Apache OpenOffice](#apache-openoffice) below
 
 ## What is included
 
@@ -14,7 +15,7 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 |---|---|
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
 | [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
-| [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice build of the shared code. |
+| [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice version (Python 2.7), with its own [user guide](OpenOffice/OpenOffice-Users-Guide.odt). |
 
 The LibreOffice port is based closely on Jerry Whittaker's original VistaType LP implementation for Microsoft Word. The Word routines, page sizes, colors, and formatting rules remain an important behavioral reference. The Word product has been in production use since 2015 ([vistatypelp.org](https://vistatypelp.org/)); the LibreOffice port is newer and should be evaluated against the validation notes below.
 
@@ -132,7 +133,23 @@ The LibreOffice port is not a line-for-line copy of the Word product. Among the 
 
 ## Apache OpenOffice
 
-The `OpenOffice/` folder contains an experimental build of the shared code. Its build translates the sources for the Apache OpenOffice Python 2.7 environment. It is not the primary supported user path; see [LibreOffice developer notes](LibreOffice/docs/developer.md) for compatibility constraints and the OpenOffice folder for its own build and test instructions.
+A separate, **experimental** build for Apache OpenOffice Writer, ported to the Python 2.7 that OpenOffice runs. It has its own user guide, build steps and tests.
+
+- **Users:** [OpenOffice User's Guide](OpenOffice/OpenOffice-Users-Guide.odt) ([text version](OpenOffice/Python27Version/docs/user-guide.md))
+- **Start here:** [OpenOffice/README.md](OpenOffice/README.md)
+
+### Build and install
+
+```bash
+cd OpenOffice/Python27Version
+python3 extension/build_extension.py     # or /opt/openoffice4/program/python
+```
+
+Add `built-extension/vistatype-lp.oxt` with **Tools > Extension Manager**, then restart OpenOffice completely. Do not use the LibreOffice `.oxt`, which has the same name.
+
+### Status
+
+Unit tests pass under Python 2.7, and the commands match the LibreOffice version when the Python 2.7 code drives LibreOffice through a test bridge. It has not been thoroughly tried inside Apache OpenOffice. Changes to the LibreOffice code are ported by hand.
 
 ## Microsoft Word: original implementation
 

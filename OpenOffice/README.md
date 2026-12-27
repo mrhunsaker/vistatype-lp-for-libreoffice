@@ -1,55 +1,30 @@
 # VistaType Large Print for Apache OpenOffice
 
-**Experimental. It has not been run inside Apache OpenOffice.**
+Large-print tools for Apache OpenOffice Writer. **Experimental:** work on copies of your documents.
 
-The same commands, toolbar and dialogs as the [LibreOffice version](../LibreOffice/), which is based closely on
-the original Word/VBA [VistaType LP](../word/).
+## I want to use it
 
-Apache OpenOffice 4.1 runs Python 2.7, while the sources are Python 3. So this folder does not hold a second
-copy of the code: `build_extension.py` translates the LibreOffice sources while building.
+**Read the [OpenOffice User's Guide](OpenOffice-Users-Guide.odt)** (opens in Writer;
+[text version](Python27Version/docs/user-guide.md)). It covers installing, the toolbar, every command and
+problems.
 
-## Build
+In short: get `vistatype-lp.oxt` for OpenOffice, add it with **Tools > Extension Manager**, restart OpenOffice
+completely, and use the pink toolbar. The LibreOffice extension has the same file name but does not work here.
 
-With Python 3.9 or later, from the repository root:
-
-```bash
-python3 OpenOffice/build_extension.py      # writes OpenOffice/built-extension/vistatype-lp.oxt
-```
-
-## Install
-
-Close OpenOffice, including the Quickstarter. Then use Tools > Extension Manager > Add, or:
+## I want to build it
 
 ```bash
-/opt/openoffice4/program/unopkg add --force OpenOffice/built-extension/vistatype-lp.oxt
+cd OpenOffice/Python27Version
+python3 extension/build_extension.py
+# or, with only OpenOffice installed:
+/opt/openoffice4/program/python extension/build_extension.py
 ```
 
-(Windows: `"C:\Program Files (x86)\OpenOffice 4\program\unopkg.com"`.) Keep the file name
-`vistatype-lp.oxt`; the toolbar buttons depend on it. Install the Atkinson Hyperlegible Next font too.
+The result is `Python27Version/built-extension/vistatype-lp.oxt`. Everything needed is in this folder; see its
+[developer README](Python27Version/README.md).
 
-## Use
+| Folder | Approach |
+|---|---|
+| [`Python27Version/`](Python27Version/) | The LibreOffice Python code ported to Python 2.7, which Apache OpenOffice 4.1 runs |
 
-As in LibreOffice: see the [user guide](../LibreOffice/docs/user-guide.md) and
-[command reference](../LibreOffice/docs/macros.md). Work on a copy of your document.
-
-## Known differences
-
-- OpenOffice has no binding-margin setting, so bound layouts add it to the inside (left) margin of mirrored
-  pages.
-- Borders use the older border type, which has no line style.
-- Anything else OpenOffice does not support will show as an error message when a command runs.
-
-## What has been checked
-
-- The translated code compiles with Python 2.7.15, and 81 unit tests that need no office pass under it.
-- The translated code, run under Python 3 against **LibreOffice** 24.2, passes the LibreOffice test suite.
-- Not checked: installation, toolbar, dialogs or any command in Apache OpenOffice itself. Please report the
-  full text of any error.
-
-## Tests
-
-```bash
-PYTHON2=/path/to/python2.7 python3 -m unittest discover -s OpenOffice/tests -v
-```
-
-Without `PYTHON2` (or `python2.7` on the path) the Python 2 run is skipped.
+An OpenOffice Basic version is being developed on a separate branch, to compare the two.

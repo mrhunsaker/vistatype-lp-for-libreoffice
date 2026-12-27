@@ -42,3 +42,7 @@ that file name, and a renamed install gives `KeyError: 'vistatype-lp.oxt'`.
 2. `python3 -m unittest discover -s tests -v` and check how many tests were skipped.
 3. Add a `CHANGELOG.md` entry; regenerate the command reference and guide.
 4. Build, install and click through the toolbar.
+
+## Apache OpenOffice
+
+The steps above build the LibreOffice extension. For OpenOffice, see [Apache OpenOffice](openoffice.md).
