@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE" };
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", INLINE_IMAGE: "INLINE_IMAGE" };
 
 class Text {
   constructor(value) { this.value = value; }
@@ -131,9 +131,9 @@ run("transpose swaps rows and columns while preserving cell text", () => {
   assert.equal(context.vtTransposeFirstTable_(), "one table transposed");
   assert.equal(activeBody.children.length, 1);
   const result = activeBody.children[0];
-  assert.deepEqual(result.rows.map(row => row.cells.map(cell => cell.getText())), [
+  assert.equal(JSON.stringify(result.rows.map(row => row.cells.map(cell => cell.getText()))), JSON.stringify([
     ["Name", "Ada", "Linus"], ["Age", "36", "55"]
-  ]);
+  ]));
 });
 
 run("transpose rejects ragged tables without replacing the source", () => {
@@ -141,9 +141,9 @@ run("transpose rejects ragged tables without replacing the source", () => {
   activeBody.addTable([["A", "B"], ["C"]]);
   assert.equal(context.vtTransposeFirstTable_(), "table is not rectangular; transpose skipped");
   assert.equal(activeBody.children.length, 1);
-  assert.deepEqual(activeBody.children[0].rows.map(row => row.cells.map(cell => cell.getText())), [
+  assert.equal(JSON.stringify(activeBody.children[0].rows.map(row => row.cells.map(cell => cell.getText()))), JSON.stringify([
     ["A", "B"], ["C"]
-  ]);
+  ]));
 });
 
 class LinkedText {
