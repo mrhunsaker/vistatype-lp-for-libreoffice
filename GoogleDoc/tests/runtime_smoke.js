@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT" };
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE" };
 
 class Text {
   constructor(value) { this.value = value; }
@@ -25,9 +25,33 @@ class Paragraph {
   getChild() { return this.text; }
   asParagraph() { return this; }
 }
+class TableCell {
+  constructor(value) { this.value = value; }
+  getText() { return this.value; }
+}
+class TableRow {
+  constructor(values) { this.cells = values.map(value => new TableCell(value)); }
+  getNumCells() { return this.cells.length; }
+  getCell(i) { return this.cells[i]; }
+}
+class Table {
+  constructor(rows, parent) { this.rows = rows.map(row => new TableRow(row)); this.parent = parent; }
+  getType() { return types.TABLE; }
+  asTable() { return this; }
+  getParent() { return this.parent; }
+  getNumRows() { return this.rows.length; }
+  getRow(i) { return this.rows[i]; }
+}
 class Body {
   constructor(lines) { this.children = lines.map(line => new Paragraph(line)); }
   getType() { return types.BODY; }
+  addTable(rows) { const table = new Table(rows, this); this.children.push(table); return table; }
+  getChildIndex(child) { return this.children.indexOf(child); }
+  insertTable(index, rows) {
+    const table = new Table(rows, this);
+    this.children.splice(index, 0, table);
+    return table;
+  }
   getNumChildren() { return this.children.length; }
   getChild(i) { return this.children[i]; }
   removeChild(child) {
@@ -86,4 +110,27 @@ run("empty paragraph cleanup preserves nonempty content and one remaining paragr
 run("page marker validation counts markers and flags missing numeric values", () => {
   activeBody = new Body(["Reference $pg 12", "Missing $pg", "Another $pg 3"]);
   assert.equal(context.vtValidatePageTags_(), "3 markers; 1 missing numeric values");
+});
+
+run("transpose skips an empty table without throwing", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([]);
+  assert.equal(context.vtTransposeFirstTable_(), "table has no rows; transpose skipped");
+  assert.equal(activeBody.children.length, 1);
+});
+run("transpose skips a table with no columns without throwing", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([[]]);
+  assert.equal(context.vtTransposeFirstTable_(), "table has no columns; transpose skipped");
+  assert.equal(activeBody.children.length, 1);
+});
+run("transpose swaps rows and columns while preserving cell text", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Name", "Age"], ["Ada", "36"], ["Linus", "55"]]);
+  assert.equal(context.vtTransposeFirstTable_(), "one table transposed");
+  assert.equal(activeBody.children.length, 1);
+  const result = activeBody.children[0];
+  assert.deepEqual(result.rows.map(row => row.cells.map(cell => cell.getText())), [
+    ["Name", "Ada", "Linus"], ["Age", "36", "55"]
+  ]);
 });
