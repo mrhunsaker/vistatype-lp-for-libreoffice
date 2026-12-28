@@ -20,7 +20,9 @@ class SourceIntegrityTests(unittest.TestCase):
         handlers = set(re.findall(r'function\s+([A-Za-z0-9_]+)\s*\(', source))
         self.assertTrue(actions, "No CardService actions discovered")
         self.assertEqual(sorted(set(actions) - handlers), [])
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_"]:
+        self.assertIn("linksShowAddressesClickable", actions)
+        self.assertIn("tableCheckIntegrity", actions)
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
