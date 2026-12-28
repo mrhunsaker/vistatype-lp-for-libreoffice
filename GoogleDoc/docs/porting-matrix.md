@@ -5,7 +5,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
 | Apply large-print sizes (14–42 pt) | Partial | Body size input accepts 14–42; heading hierarchy and colors are applied. A separate selection-aware action sets the selected text range to a chosen size. |
-| Prepare document | Implemented, conservative | Applies large-print styles, whitespace/typographic cleanup, and yellow table banding. Intentional blank paragraphs are preserved. |
+| Prepare document | Implemented, conservative | Sets all four body margins to 0.75 inch, applies large-print styles, whitespace/typographic cleanup, and yellow table banding. Intentional blank paragraphs and existing tab stops are preserved. The separate Apply large-print styles action preserves existing margins. |
 | Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. Separate commands explicitly convert tabs to spaces, collapse repeated underscores, and remove square bullet glyphs. |
 | Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
 | Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |
