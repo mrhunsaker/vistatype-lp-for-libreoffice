@@ -1,7 +1,7 @@
 # VistaType Large Print for LibreOffice
 # Copyright (C) 2015-2026 Jerry Whittaker
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Rebuild python/vistatype_lp/LargePrintTemplate.ott. Run from LibreOffice/ (needs soffice)."""
+"""Rebuild python/vistatype_lp/LargePrintTemplate_LO.ott. Run from LibreOffice/ (needs soffice)."""
 import importlib.util
 import os
 import sys

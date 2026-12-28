@@ -3,7 +3,7 @@ VistaType Large Print for LibreOffice
 
 In this zip
   vistatype-lp.oxt           the extension (keep this exact file name)
-  LargePrintTemplate.ott     the large-print template
+  LargePrintTemplate_LO.ott     the large-print template
   VistaType-Users-Guide.odt  the user's guide
   LICENSE                    GNU General Public License v3
 
@@ -18,7 +18,7 @@ In this zip
   Close LibreOffice completely and open it again.
 
 3. Put the template in place
-  Copy LargePrintTemplate.ott, keeping its name, into your template folder:
+  Copy LargePrintTemplate_LO.ott, keeping its name, into your template folder:
 
     Linux    ~/.config/libreoffice/4/user/template/
     Windows  %APPDATA%\LibreOffice\4\user\template\

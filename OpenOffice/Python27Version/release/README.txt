@@ -5,7 +5,7 @@ EXPERIMENTAL: not yet thoroughly tried in Apache OpenOffice. Work on copies.
 
 In this zip
   vistatype-lp.oxt            the extension (keep this exact file name)
-  LargePrintTemplate.ott      the large-print template
+  LargePrintTemplate_OO.ott      the large-print template
   OpenOffice-Users-Guide.odt  the user's guide
   LICENSE                     GNU General Public License v3
 
@@ -20,7 +20,7 @@ In this zip
   Close OpenOffice and its Quickstarter, then open it again.
 
 3. Put the template in place
-  Copy LargePrintTemplate.ott, keeping its name, into your template folder:
+  Copy LargePrintTemplate_OO.ott, keeping its name, into your template folder:
 
     Linux    ~/.openoffice/4/user/template/
     Windows  %APPDATA%\OpenOffice\4\user\template\

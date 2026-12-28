@@ -49,7 +49,7 @@ jobs:
           ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
           zip -j "release/VistaType-LargePrint-LibreOffice-${ASSET_VERSION}.zip" \
             LibreOffice/built-extension/vistatype-lp.oxt \
-            LibreOffice/python/vistatype_lp/LargePrintTemplate.ott \
+            LibreOffice/python/vistatype_lp/LargePrintTemplate_LO.ott \
             LibreOffice/release/README.txt \
             LibreOffice/docs/VistaType-Users-Guide.odt \
             LICENSE
@@ -96,7 +96,7 @@ jobs:
           ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
           zip -j "release/VistaType-LargePrint-OpenOffice-${ASSET_VERSION}.zip" \
             OpenOffice/Python27Version/built-extension/vistatype-lp.oxt \
-            OpenOffice/Python27Version/python/vistatype_lp/LargePrintTemplate.ott \
+            OpenOffice/Python27Version/python/vistatype_lp/LargePrintTemplate_OO.ott \
             OpenOffice/Python27Version/release/README.txt \
             OpenOffice/OpenOffice-Users-Guide.odt \
             LICENSE
@@ -177,7 +177,9 @@ jobs:
             zip="VistaType-LargePrint-${suite}-${ASSET_VERSION}.zip"
             guide="VistaType-Users-Guide.odt"
             if [ "$suite" = OpenOffice ]; then guide="OpenOffice-Users-Guide.odt"; fi
-            for file in vistatype-lp.oxt LargePrintTemplate.ott README.txt LICENSE "$guide"; do
+            template="LargePrintTemplate_LO.ott"
+            if [ "$suite" = OpenOffice ]; then template="LargePrintTemplate_OO.ott"; fi
+            for file in vistatype-lp.oxt "$template" README.txt LICENSE "$guide"; do
               unzip -Z1 "$zip" | grep -Fxq -- "$file" || { echo "$zip lacks $file"; exit 1; }
             done
           done

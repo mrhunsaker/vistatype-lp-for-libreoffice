@@ -363,7 +363,7 @@ class LiveWriterTests(unittest.TestCase):
         try:
             text = doc.getText()
             cursor = text.createTextCursor()
-            cursor.setPropertyValue("CharFontName", "Courier New")
+            cursor.setPropertyValue("CharFontName", "Times New Roman")
             text.insertString(cursor, "imported ", False)
             cursor.setPropertyValue("CharFontName", "OpenSymbol")
             text.insertString(cursor, "symbol", False)
@@ -525,6 +525,45 @@ class LiveWriterTests(unittest.TestCase):
             self.assertEqual(next(iter(C.iter_paragraphs(doc))).getString(), "12\tpn12")
             self.assertEqual(table.getCellByName("A1").BackColor, 0xFFFF5B)
             self.assertTrue(table.RepeatHeadline)
+        finally:
+            doc.close(True)
+
+    def test_monospace_and_unknown_styles(self):
+        doc = P.new_doc()
+        try:
+            styles = doc.StyleFamilies.getByName("ParagraphStyles")
+            for name, font in (("Say", "Times New Roman"), ("Listing", "Consolas"), ("My Head", "Arial")):
+                styles.insertByName(name, doc.createInstance("com.sun.star.style.ParagraphStyle"))
+                styles.getByName(name).CharFontName = font
+                styles.getByName(name).CharHeight = 8.0
+            styles.getByName("My Head").OutlineLevel = 2
+            text = doc.getText()
+            text.setString("say\rcode\rhead\rbody text\rplain courier end")
+            paragraphs = list(C.iter_paragraphs(doc))
+            for paragraph, name in zip(paragraphs, ("Say", "Listing", "My Head", "Text body")):
+                paragraph.ParaStyleName = name
+            cursor = text.createTextCursorByRange(paragraphs[4].getStart())
+            cursor.goRight(6, False)
+            cursor.goRight(7, True)
+            cursor.CharFontName = "Courier New"
+
+            C.run_large_print_conversion(doc, base_font_size=24)
+
+            paragraphs = list(C.iter_paragraphs(doc))
+            self.assertEqual([p.ParaStyleName for p in paragraphs],
+                             ["Standard", "Preformatted Text", "Heading 2", "Standard", "Standard"])
+            def runs(paragraph):
+                portions = paragraph.createEnumeration()
+                while portions.hasMoreElements():
+                    run = portions.nextElement()
+                    yield run.getString(), run.CharFontName, run.CharHeight
+            mono, next_ = "Atkinson Hyperlegible Mono", "Atkinson Hyperlegible Next"
+            self.assertEqual([r[1] for r in runs(paragraphs[1])], [mono])
+            self.assertEqual([(r[0], r[1]) for r in runs(paragraphs[4])],
+                             [("plain ", next_), ("courier", mono), (" end", next_)])
+            for paragraph in paragraphs:
+                for run in runs(paragraph):
+                    self.assertGreaterEqual(run[2], 24.0)
         finally:
             doc.close(True)
 

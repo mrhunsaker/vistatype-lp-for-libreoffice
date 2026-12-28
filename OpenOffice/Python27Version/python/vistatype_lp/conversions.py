@@ -664,6 +664,9 @@ def normalize_paragraph_styles(doc, base_font_size=18,
     VistaType styles are preserved. Alias names are matched against the names
     Writer reports (``Body Text`` is ``Text body`` internally).
     """
+    from .fonts import normalize_imported_styles
+
+    made_normal = normalize_imported_styles(doc, LP_STYLE_NAMES)["styles_made_normal"]
     aliases = (
         "Body Text", "Body Text 2", "Body Text 3",
         "Body Text First Indent", "Body Text First Indent 2",
@@ -677,7 +680,7 @@ def normalize_paragraph_styles(doc, base_font_size=18,
     source_names = {canonical_style_name(doc, name) for name in aliases}
     source_names.discard(None)
     source_names.discard(canonical_style_name(doc, default_name))
-    reassigned = 0
+    reassigned = made_normal
     for para in list(iter_paragraphs(doc)):
         try:
             if para.getPropertyValue("ParaStyleName") in source_names:
@@ -1490,21 +1493,26 @@ def apply_large_print_font(doc, font_name=LARGE_PRINT_FONT,
                            reset_direct=True):
     """Give every paragraph style the large-print font.
 
-    "Preformatted" styles keep their fixed-width font. With ``reset_direct``,
+    Preformatted and monospace styles get the fixed-width font. With ``reset_direct``,
     hand-applied fonts in body text and table cells are cleared too, except on
-    symbol fonts, whose characters would otherwise change.
+    symbol fonts and monospace text.
     """
+    from .fonts import MONO_FONT, monospace_style_names, set_monospace_character_styles
+
     styles = doc.getStyleFamilies().getByName("ParagraphStyles")
+    fixed_width = monospace_style_names(styles)
     changed = 0
     for name in styles.getElementNames():
-        if not name.startswith("Preformatted"):
-            styles.getByName(name).setPropertyValue("CharFontName", font_name)
-            changed += 1
+        styles.getByName(name).setPropertyValue("CharFontName", MONO_FONT if name in fixed_width else font_name)
+        changed += 1
+    set_monospace_character_styles(doc)
     reset = _reset_direct_fonts(doc.getText()) if reset_direct else 0
     return {"styles_updated": changed, "direct_fonts_reset": reset}
 
 
 def _reset_direct_fonts(text):
+    from .fonts import is_monospace
+
     count = 0
     elements = text.createEnumeration()
     while elements.hasMoreElements():
@@ -1513,8 +1521,6 @@ def _reset_direct_fonts(text):
             for cell_name in element.getCellNames():
                 count += _reset_direct_fonts(element.getCellByName(cell_name))
             continue
-        if element.getPropertyValue("ParaStyleName").startswith("Preformatted"):
-            continue
         portions = element.createEnumeration()
         runs = []
         while portions.hasMoreElements():
@@ -1522,7 +1528,8 @@ def _reset_direct_fonts(text):
             if portion.getPropertyValue("TextPortionType") == "Text":
                 runs.append(portion)
         symbols = [run for run in runs if any(
-            key in run.getPropertyValue("CharFontName").lower() for key in _SYMBOL_FONTS)]
+            key in run.getPropertyValue("CharFontName").lower() for key in _SYMBOL_FONTS)
+            or is_monospace(run.getPropertyValue("CharFontName"))]
         # Without symbols, reset the whole paragraph (also clears paragraph-level fonts).
         targets = [run for run in runs if run not in symbols] if symbols else [element]
         for target in targets:
@@ -1592,10 +1599,14 @@ def run_large_print_conversion(doc, base_font_size=18,
     unified style sizes) are applied after the generic style pass.
     """
     from .large_print import apply_large_print
+    from .fonts import normalize_imported_styles, raise_small_character_styles
+
+    imported = normalize_imported_styles(doc, LP_STYLE_NAMES)
     result = {"layout": apply_large_print(
         doc, font_size=base_font_size, page_preset=page_preset,
         font_name=font_name, line_spacing_percent=line_spacing_percent,
         paragraph_spacing_pt=paragraph_spacing_pt)}
+    result["imported"] = imported
     result["styles"] = set_large_print_styles(doc, base_font_size, font_name,
                                                line_spacing_percent, paragraph_spacing_pt)
     if colors:  # before the legacy borders, which keep each style's color
@@ -1622,6 +1633,7 @@ def run_large_print_conversion(doc, base_font_size=18,
     if inline_graphics:
         result["graphics_inlined"] = set_images_inline(doc)
     result["styles_enlarged"] = enforce_large_print_size(doc, base_font_size)
+    raise_small_character_styles(doc, base_font_size)
     from .page_layout import apply_page_layout, format_page_number_bars, stored_layout
 
     layout = stored_layout(doc)
