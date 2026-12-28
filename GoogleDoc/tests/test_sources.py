@@ -80,5 +80,20 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("not a one-click installer", readme)
         self.assertIn("These checks do not substitute for a live Google Workspace test deployment", readme)
 
+    def test_large_print_styling_does_not_change_page_geometry(self):
+        formatting = (ROOT / "modules" / "formatting.gs").read_text(encoding="utf-8")
+        code = (ROOT / "Code.gs").read_text(encoding="utf-8")
+        apply_body = formatting.split("function vtApplyLargePrint_(size)", 1)[1].split("\nfunction ", 1)[0]
+        prepare_body = code.split("function prepareDocument(e)", 1)[1].split("\nfunction ", 1)[0]
+        self.assertNotIn("setMargin", apply_body)
+        self.assertIn("vtSetMargins_(54)", prepare_body)
+
+    def test_destructive_table_conversions_preflight_and_rollback(self):
+        tables = (ROOT / "modules" / "tables.gs").read_text(encoding="utf-8")
+        self.assertIn("vtTableTextMatrix_(table)", tables)
+        self.assertIn("Preflight every eligible table before replacing any table", tables)
+        self.assertIn("vtReplaceFirstTableWithParagraphs_(source,lines)", tables)
+        self.assertIn("source.body.removeChild(replacement)", tables)
+
 if __name__ == "__main__":
     unittest.main()
