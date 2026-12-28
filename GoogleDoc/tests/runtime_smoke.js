@@ -919,6 +919,73 @@ run("Docs API appends footer text to an existing footer without creating a dupli
   assert.throws(() => context.vtAppendHeaderFooterText_("firstPageHeader", "Title"), /Choose header or footer/);
 });
 
+
+run("Docs API creates a distinct header for the requested section", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-section-hf" },
+    documentTab: {
+      documentStyle: { defaultHeaderId: "document-header" },
+      body: { content: [
+        { startIndex: 0, endIndex: 1, sectionBreak: { sectionStyle: {} } },
+        { startIndex: 1, endIndex: 10, paragraph: {} },
+        { startIndex: 10, endIndex: 11, sectionBreak: { sectionStyle: {} } },
+        { startIndex: 11, endIndex: 20, paragraph: {} }
+      ] }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  activeDocsApiSegmentCounter = 0;
+  assert.equal(context.vtAppendSectionHeaderFooterText_("header", 2, "Section two"), "text appended to section 2 header");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    createHeader: { type: "DEFAULT", sectionBreakLocation: { index: 10, tabId: "tab-section-hf" } }
+  });
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[1].request.requests[0])), {
+    insertText: { endOfSegmentLocation: { segmentId: "header-1", tabId: "tab-section-hf" }, text: "Section two\\n" }
+  });
+});
+
+run("Docs API appends to an existing section footer without changing the document default", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-section-hf" },
+    documentTab: {
+      documentStyle: { defaultFooterId: "document-footer" },
+      body: { content: [
+        { startIndex: 0, endIndex: 1, sectionBreak: { sectionStyle: {} } },
+        { startIndex: 1, endIndex: 10, paragraph: {} },
+        { startIndex: 10, endIndex: 11, sectionBreak: { sectionStyle: { defaultFooterId: "section-footer" } } },
+        { startIndex: 11, endIndex: 20, paragraph: {} }
+      ] }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtAppendSectionHeaderFooterText_("footer", 2, "Section footer"), "text appended to section 2 footer");
+  assert.equal(activeDocsApiRequests.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    insertText: { endOfSegmentLocation: { segmentId: "section-footer", tabId: "tab-section-hf" }, text: "Section footer\\n" }
+  });
+});
+
+run("Docs API validates section numbers and rejects pageless section headers before mutation", () => {
+  activeDocsApiResource = { body: { content: [
+    { startIndex: 0, endIndex: 1, sectionBreak: { sectionStyle: {} } },
+    { startIndex: 1, endIndex: 20, paragraph: {} }
+  ] } };
+  activeDocsApiRequests = [];
+  assert.throws(() => context.vtAppendSectionHeaderFooterText_("header", 2, "Too far"), /document has 1 section/);
+  assert.throws(() => context.vtAppendSectionHeaderFooterText_("header", 0, "Invalid"), /whole section number/);
+  assert.throws(() => context.vtAppendSectionHeaderFooterText_("header", 1, "   "), /Enter the text/);
+  assert.equal(activeDocsApiRequests.length, 0);
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-pageless" },
+    documentTab: {
+      documentStyle: { documentFormat: { documentMode: "PAGELESS" } },
+      body: { content: [{ startIndex: 0, endIndex: 1, sectionBreak: { sectionStyle: {} } }] }
+    }
+  }] };
+  assert.throws(() => context.vtAppendSectionHeaderFooterText_("footer", 1, "No page footer"), /Pages mode/);
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
 run("Docs API appends next-page and continuous section breaks to the first tab", () => {
   activeDocsApiResource = { tabs: [{
     tabProperties: { tabId: "tab-sections" },
