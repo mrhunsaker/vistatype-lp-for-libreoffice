@@ -39,6 +39,8 @@ function onHomepage(e){
   .addWidget(CardService.newTextInput().setFieldName("footerText").setTitle("Footer text to append"))
   .addWidget(vtButton_("Append text to document footer","docsAppendFooter"))
   .addWidget(vtButton_("Remove all headers and footers","docsRemoveHeadersFooters"))
+  .addWidget(vtButton_("Keep headings with next and keep heading lines together","docsProtectHeadingPagination"))
+  .addWidget(vtButton_("Remove all headers and footers","docsRemoveHeadersFooters"))
   .addWidget(CardService.newTextInput().setFieldName("sectionNumber").setTitle("Section number (1 = first section)"))
   .addWidget(CardService.newTextInput().setFieldName("sectionHeaderText").setTitle("Section-specific header text"))
   .addWidget(vtButton_("Append text to section header","docsAppendSectionHeader"))
