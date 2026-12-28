@@ -32,7 +32,10 @@ class Paragraph {
   editAsText() { return this.text; }
 }
 class ListItem {
-  constructor(text, indentStart, indentFirstLine) { this.text = text; this.indentStart = indentStart; this.indentFirstLine = indentFirstLine; }
+  constructor(text, indentStart, indentFirstLine, options = {}) { this.text = text; this.indentStart = indentStart; this.indentFirstLine = indentFirstLine; this.options = options; }
+  getGlyphType() { return this.options.glyphType || "BULLET"; }
+  getNestingLevel() { return this.options.level || 0; }
+  getListId() { return this.options.listId || "default"; }
   getType() { return types.LIST_ITEM; }
   asListItem() { return this; }
   getText() { return this.text; }
@@ -74,7 +77,7 @@ class Body {
   constructor(lines) { this.children = lines.map(line => new Paragraph(line)); }
   getType() { return types.BODY; }
   addTable(rows) { const table = new Table(rows, this); this.children.push(table); return table; }
-  addListItem(text, indentStart, indentFirstLine) { const item = new ListItem(text, indentStart, indentFirstLine); this.children.push(item); return item; }
+  addListItem(text, indentStart, indentFirstLine, options) { const item = new ListItem(text, indentStart, indentFirstLine, options); this.children.push(item); return item; }
   insertParagraph(index, text) { const paragraph = new Paragraph(text); this.children.splice(index, 0, paragraph); return paragraph; }
   getChildIndex(child) { return this.children.indexOf(child); }
   insertTable(index, rows) {
@@ -186,6 +189,30 @@ run("typography cleanup converts common fractions, ellipses, and double hyphens"
   context.vtCleanupTypography_();
   assert.equal(activeBody.getText(), "½, ¼, ¾ … — done");
 });
+run("list materialization preserves numbered glyphs and increments counters", () => {
+  activeBody = new Body([]);
+  activeBody.addListItem("First", 18, 0, { glyphType: "NUMBER", listId: "n1" });
+  activeBody.addListItem("Second", 18, 0, { glyphType: "NUMBER", listId: "n1" });
+  activeBody.addListItem("Third", 18, 0, { glyphType: "LATIN_UPPER", listId: "n2" });
+  assert.equal(context.vtListsToText_(), 3);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["1. First", "2. Second", "A. Third"]);
+});
+run("list materialization preserves bullet glyph variants and nested indentation", () => {
+  activeBody = new Body([]);
+  activeBody.addListItem("Parent", 18, 0, { glyphType: "BULLET", listId: "b1", level: 0 });
+  activeBody.addListItem("Nested", 36, 18, { glyphType: "HOLLOW_BULLET", listId: "b1", level: 1 });
+  activeBody.addListItem("Square", 54, 36, { glyphType: "SQUARE_BULLET", listId: "b1", level: 2 });
+  assert.equal(context.vtListsToText_(), 3);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["• Parent", "◦ Nested", "▪ Square"]);
+  assert.deepEqual(activeBody.children.map(p => [p.indentStart, p.indentFirstLine]), [[18, 0], [36, 18], [54, 36]]);
+});
+run("list materialization supplies safe indentation defaults when Docs returns null", () => {
+  activeBody = new Body([]);
+  activeBody.addListItem("No explicit indent", null, null, { glyphType: "BULLET", listId: "null-indent" });
+  assert.equal(context.vtListsToText_(), 1);
+  assert.equal(activeBody.children[0].getText(), "• No explicit indent");
+  assert.deepEqual([activeBody.children[0].indentStart, activeBody.children[0].indentFirstLine], [18, 0]);
+});
 run("list materialization preserves distinct nesting indentation", () => {
   activeBody = new Body([]);
   activeBody.addListItem("Parent item", 18, 0);
@@ -195,6 +222,16 @@ run("list materialization preserves distinct nesting indentation", () => {
   assert.deepEqual(activeBody.children.map(p => [p.indentStart, p.indentFirstLine]), [[18, 0], [36, 18]]);
 });
 
+run("underscore cleanup is explicit and collapses repeated fill-in characters", () => {
+  activeBody = new Body(["Name __________ Date ______", "single_under_score"]);
+  context.vtCleanupUnderscores_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Name _ Date _", "single_under_score"]);
+});
+run("square-bullet cleanup removes only configured square glyphs", () => {
+  activeBody = new Body(["■ Filled □ open ▪ small • round", "Keep [brackets]"]);
+  context.vtCleanupSquareBullets_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), [" Filled  open  small • round", "Keep [brackets]"]);
+});
 run("default safe cleanup preserves intentional empty paragraphs", () => {
   activeBody = new Body(["Keep", "", "Visual spacer", "   ", "Also keep"]);
   context.vtCleanupAll_();

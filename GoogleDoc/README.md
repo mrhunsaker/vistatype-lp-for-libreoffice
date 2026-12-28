@@ -15,7 +15,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | LibreOffice feature group | Google Docs implementation |
 |---|---|
 | Large-print conversion and style sizes | Body size 14–42 pt; heading hierarchy and VistaType colors |
-| Cleanup spaces, tabs, punctuation, dashes, fractions | Conservative regex cleanup; preserves blank paragraphs and tab stops unless tab conversion is explicitly requested |
+| Cleanup spaces, tabs, punctuation, dashes, fractions, underscores, square bullets | Conservative default cleanup; tab conversion, underscore collapsing, and square-bullet removal are explicit separate actions |
 | Hyperlinks | Show addresses as plain text or as clickable URL text; remove hyperlink formatting; white-text cleanup |
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
 | Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
@@ -24,7 +24,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Graphics | Resize oversized inline images; alt-description captions |
 | Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column headers |
 | Table conversion | Top-level table-to-labeled-paragraph conversion; first-table transpose; fill empty cells |
-| Lists | Materialize top-level list items as visible bullet paragraphs while retaining exposed indentation |
+| Lists | Materialize top-level list items as paragraphs preserving common bullet variants and sequential Arabic, Latin, or Roman numbering; retain exposed indentation |
 | TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
 | Compatibility | Structural audit of nested/ragged tables, images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections |
 

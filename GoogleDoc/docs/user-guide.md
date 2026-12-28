@@ -37,9 +37,10 @@ The preparation action:
 - **Remove empty paragraphs (manual):** separately removes blank body paragraphs. This can change layout; use only on a copy and review the result.
 - **Clean repeated spaces:** normalizes repeated spaces, paragraph-edge spaces, and punctuation spacing without changing tab stops.
 - **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
-- **Normalize dashes and fractions:** normalizes common fractions, ellipses, double hyphens, and spaced hyphens.
+- **Normalize dashes and fractions:** normalizes common fractions, ellipses, and double hyphens.
+- **Collapse repeated underscores:** reduces each run of two or more underscores to one. This shortens fill-in lines; run only when intended.
+- **Remove square bullet characters:** removes square-shaped bullet glyphs from text. This is separate from list conversion and can remove intentional square symbols.
 - **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
-- **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.
 - **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.
 - **Remove hyperlink formatting:** removes hyperlink targets while preserving visible text.
 - **Make white text visible:** changes pure white text runs to black for print visibility.
@@ -60,10 +61,9 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Format table headers:** formats the first row as a colored, bold header.
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
 - **Check table integrity:** reports ragged rows, empty cells, nested tables, and empty rows/tables without modifying document content.
-- **Check table integrity:** reports ragged rows, empty cells, nested tables, and empty rows/tables without modifying document content.
 - **Convert tables to accessible text:** converts rectangular top-level tables into labeled paragraphs. It emits the first row as a `Headers:` line, retains every data-row cell (including explicit blank values), and leaves empty, zero-column, or ragged tables unchanged. The original rectangular table is removed. Use only on a copy and inspect the result; nested tables and merged-cell semantics are not reconstructed.
 - **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
-- **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs and retains each item's exposed indentation. This removes native list semantics and glyph choices; use only when materialized text is required.
+- **Convert list items to plain text:** replaces top-level list items with paragraphs containing their visible bullet or numbering glyphs (including sequential Arabic, Latin, and Roman numbering) and retains exposed indentation. This removes native list semantics; use only when materialized text is required.
 
 ### Page layout and graphics
 - **US Letter margin presets:** set all body margins to 1 inch, 0.75 inch, or 0.5 inch.
