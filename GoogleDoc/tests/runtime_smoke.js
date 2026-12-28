@@ -46,6 +46,7 @@ class TableCell {
   constructor(value) { this.value = value; this.children = []; }
   getType() { return types.TABLE_CELL; }
   getText() { return this.value; }
+  setBackgroundColor(color) { this.backgroundColor = color; return this; }
   getNumChildren() { return this.children.length; }
   getChild(i) { return this.children[i]; }
   getChildIndex(child) { return this.children.indexOf(child); }
@@ -136,6 +137,17 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("table color removal clears cell backgrounds to white", () => {
+  activeBody = new Body([]);
+  const table = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  assert.equal(context.vtBandTables_("none"), 1);
+  for (let r = 0; r < table.getNumRows(); r++) {
+    for (let c = 0; c < table.getRow(r).getNumCells(); c++) {
+      assert.equal(table.getRow(r).getCell(c).backgroundColor, "#FFFFFF");
+    }
+  }
+});
 
 run("compatibility report identifies nested and ragged tables and header/footer sections", () => {
   activeBody = new Body(["Intro"]);
