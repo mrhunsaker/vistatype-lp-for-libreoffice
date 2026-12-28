@@ -21,7 +21,19 @@ function onHomepage(e){
   .addWidget(vtButton_("US Letter page · 0.5 inch margins","pageLetterHalfInch")).addWidget(vtButton_("Insert page breaks before Heading 1","pageBreaksBeforeHeading1")).addWidget(vtButton_("Resize oversized images","graphicsResize"))
   .addWidget(vtButton_("Insert captions from image descriptions","graphicsShowDescriptions"))
   .addWidget(vtButton_("Set all sections to 2 page columns","pageSetTwoColumns")).addWidget(vtButton_("Set all sections to 3 page columns","pageSetThreeColumns")).addWidget(vtButton_("Restore 1 page column","pageSetOneColumn"))
-  .addWidget(vtButton_("US Letter landscape","pageSetLetterLandscape")).addWidget(vtButton_("iPad 11-inch portrait","pageSetIpad11Portrait")).addWidget(vtButton_("iPad 11-inch landscape","pageSetIpad11Landscape"))
+  .addWidget(vtButton_("US Letter landscape","pageSetLetterLandscape"))
+  .addWidget(CardService.newSelectionInput().setType(CardService.SelectionInputType.DROPDOWN).setFieldName("tabletPreset").setTitle("Tablet page preset")
+   .addItem("iPad mini · portrait","ipadMiniPortrait",false).addItem("iPad mini · landscape","ipadMiniLandscape",false)
+   .addItem("iPad 11-inch · portrait","ipad11Portrait",true).addItem("iPad 11-inch · landscape","ipad11Landscape",false)
+   .addItem("iPad Pro 11-inch · portrait","ipadPro11Portrait",false).addItem("iPad Pro 11-inch · landscape","ipadPro11Landscape",false)
+   .addItem("iPad Air 13-inch · portrait","ipadAir13Portrait",false).addItem("iPad Air 13-inch · landscape","ipadAir13Landscape",false)
+   .addItem("iPad Pro 13-inch · portrait","ipadPro13Portrait",false).addItem("iPad Pro 13-inch · landscape","ipadPro13Landscape",false)
+   .addItem("9.7-inch tablet · portrait","tablet97Portrait",false).addItem("9.7-inch tablet · landscape","tablet97Landscape",false)
+   .addItem("10.1-inch tablet · portrait","tablet101Portrait",false).addItem("10.1-inch tablet · landscape","tablet101Landscape",false)
+   .addItem("10.2-inch tablet · portrait","tablet102Portrait",false).addItem("10.2-inch tablet · landscape","tablet102Landscape",false)
+   .addItem("10.5-inch tablet · portrait","tablet105Portrait",false).addItem("10.5-inch tablet · landscape","tablet105Landscape",false)
+   .addItem("11-inch tablet · portrait","tablet11Portrait",false).addItem("11-inch tablet · landscape","tablet11Landscape",false))
+  .addWidget(vtButton_("Apply tablet page preset","pageSetTabletPreset"))
   .addWidget(CardService.newTextInput().setFieldName("headerText").setTitle("Header text to append"))
   .addWidget(vtButton_("Append text to document header","docsAppendHeader"))
   .addWidget(CardService.newTextInput().setFieldName("footerText").setTitle("Footer text to append"))
@@ -81,6 +93,7 @@ function pageSetThreeColumns(e){return vtRun_("Three-column page layout",functio
 function pageSetLetterLandscape(e){return vtRun_("US Letter landscape page preset",function(){return vtSetPagePreset_("letterLandscape");});}
 function pageSetIpad11Portrait(e){return vtRun_("iPad 11-inch portrait page preset",function(){return vtSetPagePreset_("ipad11Portrait");});}
 function pageSetIpad11Landscape(e){return vtRun_("iPad 11-inch landscape page preset",function(){return vtSetPagePreset_("ipad11Landscape");});}
+function pageSetTabletPreset(e){var key=String(vtInput_(e,"tabletPreset","ipad11Portrait"));return vtRun_("Tablet page preset",function(){return vtSetPagePreset_(key);});}
 
 function docsAppendHeader(e){return vtRun_("Document header",function(){return vtAppendHeaderFooterText_("header",vtInput_(e,"headerText",""));});}
 function docsAppendFooter(e){return vtRun_("Document footer",function(){return vtAppendHeaderFooterText_("footer",vtInput_(e,"footerText",""));});}
