@@ -141,7 +141,7 @@ function vtAppendSectionHeaderFooterText_(kind,sectionNumber,text){
  }
  var end={segmentId:segmentId};
  if(resource.tabId)end.tabId=resource.tabId;
- Docs.Documents.batchUpdate({requests:[{insertText:{endOfSegmentLocation:end,text:text+"\\n"}}]},resource.documentId);
+ Docs.Documents.batchUpdate({requests:[{insertText:{endOfSegmentLocation:end,text:text+"\n"}}]},resource.documentId);
  return "text appended to section "+sectionNumber+" "+kind;
 }
 
