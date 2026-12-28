@@ -16,7 +16,8 @@ function vtListsToText_(){
   }else{prefix=glyph==="HOLLOW_BULLET"?"◦ ":glyph==="SQUARE_BULLET"?"▪ ":"• ";}
   for(var prior in lastLevels)if(prior.indexOf(listId+":")===0&&Number(prior.split(":")[1])>level)delete counters[prior];
   lastLevels[listId+":"+level]=true;
-  var indent=typeof x.getIndentStart==="function"?x.getIndentStart():18,first=typeof x.getIndentFirstLine==="function"?x.getIndentFirstLine():indent-18;
+  var indent=typeof x.getIndentStart==="function"?x.getIndentStart():18;if(indent===null||!isFinite(indent))indent=18;
+  var first=typeof x.getIndentFirstLine==="function"?x.getIndentFirstLine():indent-18;if(first===null||!isFinite(first))first=indent-18;
   items.push({item:x,text:prefix+x.getText(),indent:indent,first:first});
  }
  for(var j=items.length-1;j>=0;j--){var rec=items[j],idx=b.getChildIndex(rec.item),p=b.insertParagraph(idx,rec.text);p.setIndentStart(rec.indent).setIndentFirstLine(rec.first).setSpacingAfter(6);b.removeChild(rec.item);}
