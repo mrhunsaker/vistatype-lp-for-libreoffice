@@ -163,7 +163,13 @@ run("list materialization preserves distinct nesting indentation", () => {
   assert.deepEqual(activeBody.children.map(p => [p.indentStart, p.indentFirstLine]), [[18, 0], [36, 18]]);
 });
 
-run("empty paragraph cleanup preserves nonempty content and one remaining paragraph", () => {
+run("default safe cleanup preserves intentional empty paragraphs", () => {
+  activeBody = new Body(["Keep", "", "Visual spacer", "   ", "Also keep"]);
+  context.vtCleanupAll_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Keep", "", "Visual spacer", "", "Also keep"]);
+});
+
+run("explicit empty paragraph cleanup preserves nonempty content and one remaining paragraph", () => {
   activeBody = new Body(["Keep", "   ", "Also keep"]);
   assert.equal(context.vtRemoveEmptyParagraphs_(), 1);
   assert.deepEqual(activeBody.children.map(p => p.getText()), ["Keep", "Also keep"]);
