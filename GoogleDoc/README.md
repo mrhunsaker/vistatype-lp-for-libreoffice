@@ -57,3 +57,21 @@ GPL-3.0-or-later; see the repository-root LICENSE.
 
 ## Porting approach
 The implementation is organized around the LibreOffice feature families while using Google Docs-native APIs. Operations that can damage structure (table conversion, transpose, list materialization, and broad font resets) should only be run on a duplicate. The companion `docs/porting-matrix.md` records supported, partial, and deferred command families, including Writer table workflows that are not reproduced.
+
+
+## Apps Script validation and deployment pipeline
+
+```mermaid
+flowchart TD
+ A[Edit Apps Script modules] --> B[Validate syntax and manifest]
+ B --> C[Run mocked runtime smoke tests]
+ C --> D[Run docs and source-integrity checks]
+ D --> E[Generate guide and starter-template assets]
+ E --> F[Package source ZIP and release assets]
+ F --> G[Create or update Apps Script project manually]
+ G --> H[Deploy Google Docs test deployment]
+ H --> I[Authorize scopes and test in Workspace]
+ I --> J{Live integration checks pass?}
+ J -->|No| K[Fix and repeat test deployment]
+ J -->|Yes| L[Prepare separate Marketplace publication process]
+```
