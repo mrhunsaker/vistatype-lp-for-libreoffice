@@ -223,7 +223,7 @@ run("underscore cleanup is explicit and collapses repeated fill-in characters", 
 run("square-bullet cleanup removes only configured square glyphs", () => {
   activeBody = new Body(["■ Filled □ open ▪ small • round", "Keep [brackets]"]);
   context.vtCleanupSquareBullets_();
-  assert.deepEqual(activeBody.children.map(p => p.getText()), [" Filled  open  • round", "Keep [brackets]"]);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), [" Filled  open  small • round", "Keep [brackets]"]);
 });
 run("default safe cleanup preserves intentional empty paragraphs", () => {
   activeBody = new Body(["Keep", "", "Visual spacer", "   ", "Also keep"]);
