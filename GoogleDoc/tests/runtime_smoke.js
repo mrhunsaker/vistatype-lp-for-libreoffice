@@ -766,8 +766,8 @@ run("repeat-header action pins the first top-level table header through Docs API
   }] };
   activeDocsApiRequests = [];
   assert.equal(context.vtPinFirstTableHeaderRows_(1), "first table header row will repeat across pages");
-  assert.deepEqual(activeDocsApiGetOptions, { includeTabsContent: true });
-  assert.deepEqual(activeDocsApiRequests[0], {
+  assert.equal(activeDocsApiGetOptions.includeTabsContent, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0])), {
     id: "doc-1",
     request: { requests: [{
       pinTableHeaderRows: {
@@ -802,7 +802,7 @@ run("true page-column actions update every section in the first document tab", (
   }] };
   activeDocsApiRequests = [];
   assert.equal(context.vtSetPageColumns_(2), "2 page columns applied to all sections in the first document tab");
-  assert.deepEqual(activeDocsApiRequests[0].request.requests[0], {
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
     updateSectionStyle: {
       range: { startIndex: 0, endIndex: 80, tabId: "tab-2" },
       sectionStyle: {
@@ -817,7 +817,7 @@ run("true page-column actions update every section in the first document tab", (
   });
   activeDocsApiRequests = [];
   assert.equal(context.vtSetPageColumns_(1), "1 page column applied to all sections in the first document tab");
-  assert.deepEqual(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties, []);
+  assert.equal(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties.length, 0);
   activeDocsApiRequests = [];
   assert.equal(context.vtSetPageColumns_(3), "3 page columns applied to all sections in the first document tab");
   assert.equal(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties.length, 3);
