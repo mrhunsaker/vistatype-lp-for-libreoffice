@@ -1,6 +1,8 @@
 # Google Docs add-on changelog
 
 ## Unreleased — Google Docs starter-template formatting parity
+- Added Google Docs API page-size presets for every LibreOffice/OpenOffice tablet form factor: iPad mini, iPad 11-inch, iPad Pro 11-inch, iPad Air/Pro 13-inch, and legacy 9.7–11-inch tablets, each in portrait and landscape.
+- Added a tablet-preset dropdown and mocked coverage for all 20 tablet dimensions and their 0.2-inch margins.
 
 - Raised the generated starter template body baseline from 16 pt to the add-on's default 18 pt Atkinson Hyperlegible Next.
 - Added US Letter page geometry with 0.75-inch margins, 1.2 line spacing, 8 pt paragraph-after spacing, and title/heading sizes and colors aligned with the Google Docs add-on.
