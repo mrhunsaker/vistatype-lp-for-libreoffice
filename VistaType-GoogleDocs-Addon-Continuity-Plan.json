@@ -1,0 +1,249 @@
+{
+  "document_type": "project_continuity_and_implementation_plan",
+  "project": {
+    "name": "VistaType-LP-LibreOffice",
+    "repository": "mrhunsaker/vistatype-lp-for-libreoffice",
+    "scope": "Extend the existing Google Docs add-on toward parity with the LibreOffice and OpenOffice implementations, including a matching large-print template.",
+    "primary_goal": "Audit existing GoogleDoc work, identify gaps, implement supported parity improvements, test them, and document platform limitations."
+  },
+  "user_requirements": [
+    "Inspect the existing GoogleDoc folder before making changes; do not start from scratch.",
+    "Use LibreOffice and OpenOffice implementations as behavior and formatting references.",
+    "Convert as many features as practical to Google Docs, including template formatting.",
+    "Document features that cannot be mimicked with parity and use native Google Docs equivalents where possible.",
+    "Make actual repository changes and tests when proceeding.",
+    "Do not merge pull requests without explicit user permission.",
+    "Use this JSON as a cross-session handoff and update it as work proceeds."
+  ],
+  "last_known_repository_state": {
+    "base_branch": "main",
+    "main_commit": "543c24b330eb241ced55d4aba2225346249e8c34",
+    "working_branch": "feat/google-docs-addon-parity",
+    "working_branch_state": "Clean and reset to the same commit as main; no speculative changes remain.",
+    "pull_request_created_for_this_task": false,
+    "implementation_status": "Audit and branch reset only. No template parity implementation has yet been committed."
+  },
+  "existing_google_docs_files": [
+    "GoogleDoc/Code.gs",
+    "GoogleDoc/modules/formatting.gs",
+    "GoogleDoc/modules/cleanup.gs",
+    "GoogleDoc/modules/compatibility.gs",
+    "GoogleDoc/modules/graphics_lists.gs",
+    "GoogleDoc/modules/references.gs",
+    "GoogleDoc/modules/tables.gs",
+    "GoogleDoc/modules/docs_api.gs",
+    "GoogleDoc/tools/build_assets.py",
+    "GoogleDoc/appsscript.json",
+    "GoogleDoc/tests/runtime_smoke.js",
+    "GoogleDoc/tests/test_sources.py",
+    "GoogleDoc/docs/user-guide.md",
+    "GoogleDoc/docs/porting-matrix.md",
+    "GoogleDoc/README.md",
+    "GoogleDoc/CHANGELOG.md"
+  ],
+  "existing_addon_audit_summary": {
+    "status": "Substantial existing implementation. Extend in place; do not rebuild.",
+    "known_capabilities_to_verify_in_source": [
+      "Apps Script add-on UI with approximately 59 action entry points.",
+      "Large-print styling, font selection, 14–42 pt sizing, heading hierarchy, and paragraph spacing.",
+      "Cleanup for whitespace, tabs, punctuation, fractions, underscores, and bullets.",
+      "Hyperlink display/conversion/removal.",
+      "Tables: banding, headers, row headers, integrity checks, transpose, text conversion, and reflow.",
+      "Page layout presets for Letter and iPad, margins, columns, and section breaks.",
+      "Graphics: inline image resizing and description-based captions.",
+      "Document-level and section-specific static headers and footers.",
+      "Advanced Docs API: table borders, repeating headers, row pagination, and column distribution.",
+      "Reference operations using $pg markers, candidate scanning, and validation.",
+      "Structural compatibility reporting.",
+      "Mocked Apps Script runtime tests, source checks, generated-asset tests, and documentation."
+    ],
+    "caution": "Treat this list as an earlier audit summary. Confirm exact behavior in current source before modifying code or claiming parity."
+  },
+  "template_audit": {
+    "existing_google_generator": "GoogleDoc/tools/build_assets.py",
+    "reference_generators": [
+      "LibreOffice/templates/build_template.py",
+      "OpenOffice/Python27Version/templates/build_template.py"
+    ],
+    "known_google_template_baseline": [
+      "Generates VistaType-Google-Docs-Template.docx.",
+      "16 pt body baseline.",
+      "Limited heading styles.",
+      "Basic title page.",
+      "Simple example table.",
+      "Minimal header/footer treatment."
+    ],
+    "formatting_targets_to_verify_against_reference_source": [
+      "18 pt body baseline in LibreOffice/OpenOffice large-print template builders.",
+      "Atkinson Hyperlegible Next font and documented fallback behavior.",
+      "Heading hierarchy, sizes, and colors.",
+      "Approximately 1.2 line spacing and 8 pt paragraph-after spacing.",
+      "0.75 inch margins.",
+      "Title-page hierarchy and spacing.",
+      "Table header styling, row banding, and borders.",
+      "Headers, footers, and page numbering to the extent Google Docs supports them.",
+      "List formatting.",
+      "Graphics and caption treatment."
+    ],
+    "direction": "Upgrade the existing generator in place. Preserve current assets and naming conventions unless source inspection demonstrates a need to change them."
+  },
+  "parity_boundaries_to_assess": [
+    "UNO-specific character properties and event hooks.",
+    "Some small-caps, tracking, and underline conversions.",
+    "Floating text frames and drawing objects.",
+    "Exact pagination and print-page mapping.",
+    "Dynamic page-number fields and some first-page/even-page header/footer behaviors.",
+    "Some merged-cell and complex table formatting.",
+    "Full template attachment and automatic compatibility repair."
+  ],
+  "implementation_steps": [
+    {
+      "step": 1,
+      "name": "Inspect reference template implementations",
+      "actions": [
+        "Read GoogleDoc/tools/build_assets.py in full.",
+        "Read LibreOffice/templates/build_template.py in full.",
+        "Read OpenOffice/Python27Version/templates/build_template.py in full.",
+        "Inspect related assets, dependencies, and generation/test workflows.",
+        "Compare exact font, paragraph, page, heading, table, header/footer, list, and caption settings."
+      ],
+      "acceptance_criteria": [
+        "A source-grounded comparison exists.",
+        "Formatting values are not guessed when source builders can establish them."
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Upgrade Google Docs template generation",
+      "actions": [
+        "Modify GoogleDoc/tools/build_assets.py in place.",
+        "Match typography, heading hierarchy, paragraph spacing, margins, title page, tables, lists, headers/footers, and captions as closely as practical.",
+        "Use Google Docs-compatible DOCX styles and supported OOXML.",
+        "Document font availability and fallback behavior."
+      ],
+      "acceptance_criteria": [
+        "Generated DOCX contains the verified target styles.",
+        "Generation remains deterministic and compatible with repository dependencies.",
+        "Unsupported behavior is documented rather than silently approximated."
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Add template tests",
+      "actions": [
+        "Inspect existing tests before editing.",
+        "Assert body font/size, heading sizes/colors, paragraph spacing, line spacing, margins, table fills/borders, headers/footers, and list styles where represented in OOXML.",
+        "Run relevant GoogleDoc and repository tests."
+      ],
+      "acceptance_criteria": [
+        "Tests verify the key formatting contract.",
+        "Report failures precisely; do not claim unverified success."
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Audit feature parity",
+      "actions": [
+        "Inventory LibreOffice and OpenOffice commands, menus, toolbar actions, and workflows.",
+        "Inventory GoogleDoc Code.gs entry points and module functions.",
+        "Map each reference feature to implemented, partial, unsupported, or missing status.",
+        "Avoid duplicating existing actions."
+      ],
+      "acceptance_criteria": [
+        "Parity matrix is accurate and source-grounded.",
+        "Each gap has a concise explanation."
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Implement high-value missing features",
+      "actions": [
+        "Prioritize features reliably supported by Apps Script and Google Docs API.",
+        "Follow existing module, helper, and UI conventions.",
+        "Keep terminology and menu structure consistent where practical.",
+        "Add compatibility diagnostics for materially different or unsupported behavior."
+      ],
+      "acceptance_criteria": [
+        "New features integrate with the existing add-on.",
+        "No duplicate/conflicting commands are introduced.",
+        "New behavior is tested."
+      ]
+    },
+    {
+      "step": 6,
+      "name": "Update documentation",
+      "actions": [
+        "Update GoogleDoc/README.md, GoogleDoc/docs/user-guide.md, GoogleDoc/docs/porting-matrix.md, and GoogleDoc/CHANGELOG.md as appropriate.",
+        "Document setup, template generation/use, supported operations, limitations, and validation steps.",
+        "Keep published documentation consistent with the repository."
+      ],
+      "acceptance_criteria": [
+        "Documentation matches actual implementation.",
+        "Platform gaps and manual steps are explicit."
+      ]
+    },
+    {
+      "step": 7,
+      "name": "Validate and prepare review",
+      "actions": [
+        "Run relevant tests and inspect generated template output.",
+        "Review diff for unrelated changes.",
+        "Commit coherent changes to the feature branch.",
+        "Create/update a pull request if appropriate and report its URL.",
+        "Do not merge without explicit user approval."
+      ],
+      "acceptance_criteria": [
+        "Report completed work, test outcomes, remaining gaps, and live Workspace validation still required.",
+        "No unauthorized merge occurs."
+      ]
+    }
+  ],
+  "immediate_next_actions": [
+    "Continue on feat/google-docs-addon-parity, currently clean and aligned with main.",
+    "Inspect the three template builder files in full before editing.",
+    "Inspect relevant GoogleDoc modules and tests to understand existing conventions.",
+    "Implement the template upgrade in place and add focused tests.",
+    "Then continue the broader feature parity audit."
+  ],
+  "related_pull_requests_last_known": [
+    {
+      "number": 20,
+      "url": "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/pull/20",
+      "branch": "feat/google-docs-section-headers",
+      "topic": "Advanced Docs API work, including section-specific headers/footers and table formatting.",
+      "last_known_status": "Open and not merged by assistant; reported Google Docs CI and published docs build passing; live Workspace validation outstanding. Recheck current status."
+    },
+    {
+      "number": 19,
+      "url": "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/pull/19",
+      "branch": "feat/community-docs-api",
+      "topic": "Community documentation/API reference cleanup and mkdocstrings integration.",
+      "last_known_status": "Open and not merged by assistant; recheck current status."
+    }
+  ],
+  "work_principles": [
+    "Inspect before editing.",
+    "Extend existing GoogleDoc implementation; do not rebuild from scratch.",
+    "Use LibreOffice and OpenOffice source as the formatting and behavior references.",
+    "Prefer exact parity where supported; clearly document differences where not.",
+    "Keep changes focused, tested, and traceable.",
+    "Never claim tests/builds/live validation passed unless verified.",
+    "Do not merge pull requests without explicit user permission.",
+    "Update this continuity JSON as branch, commit, implementation, tests, and PR state change."
+  ],
+  "session_handoff": {
+    "completed": [
+      "High-level audit of the existing GoogleDoc folder.",
+      "Confirmed substantial existing add-on implementation should be extended, not rebuilt.",
+      "Identified Google template generator and LibreOffice/OpenOffice reference builders.",
+      "Reset temporary parity branch to main, discarding speculative changes."
+    ],
+    "not_completed": [
+      "Template parity implementation.",
+      "Template-specific test additions.",
+      "Full source-by-source command parity audit.",
+      "Live Google Docs Workspace validation for this task."
+    ],
+    "resume_instruction": "Resume by reading the three template builder files in full. Do not repeat the initial high-level audit unless source changes require it. Do not start from scratch."
+  }
+}
