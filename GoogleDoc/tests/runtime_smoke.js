@@ -657,7 +657,7 @@ run("accessible table conversion preflights all tables and rejects embedded imag
   const first = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
   const second = activeBody.addTable([["Picture"], ["Chart"]]);
   second.getRow(1).getCell(0).children.push({ getType: () => types.INLINE_IMAGE });
-  assert.throws(() => context.vtTablesToAccessibleText_(), /images or drawings/);
+  assert.throws(() => context.vtTablesToAccessibleText_(), /inline images/);
   assert.equal(activeBody.children.length, 2);
   assert.equal(activeBody.children[0], first);
   assert.equal(activeBody.children[1], second);
@@ -667,7 +667,7 @@ run("transpose rejects nested tables and embedded drawings before changing sourc
   activeBody = new Body([]);
   const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
   source.getRow(0).getCell(0).children.push({ getType: () => types.INLINE_DRAWING });
-  assert.throws(() => context.vtTransposeFirstTable_(), /images, or drawings/);
+  assert.throws(() => context.vtTransposeFirstTable_(), /inline drawings/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
@@ -695,6 +695,26 @@ run("transpose rolls back its replacement table if source removal fails", () => 
     return remove(child);
   };
   assert.throws(() => context.vtTransposeFirstTable_(), /simulated transpose removal failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+
+run("text-only table conversions reject linked text before dropping hyperlink targets", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Link label"]]);
+  const linked = new LinkedText("Link label", "https://example.test/");
+  source.getRow(0).getCell(0).children.push(linked);
+  assert.throws(() => context.vtTableToColumnText_(), /hyperlinks/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+run("text-only table conversions reject unknown rich elements before source replacement", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Smart chip"]]);
+  source.getRow(0).getCell(0).children.push({ getType: () => "RICH_LINK" });
+  assert.throws(() => context.vtTableRowsToText_(), /unsupported embedded elements/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
