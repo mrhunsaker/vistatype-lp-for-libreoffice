@@ -200,7 +200,6 @@ jobs:
           unzip -Z1 "$zip" | grep -Fxq "modules/docs_api.gs"
           unzip -Z1 "$zip" | grep -Fxq "docs/porting-matrix.md"
           unzip -Z1 "$zip" | grep -Fxq "docs/table-conversion-boundaries.md"
-          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "docs/table-conversion-boundaries.md"
           unzip -Z1 "$zip" | grep -Fxq "tools/build_assets.py"
 
       - name: Create release or update its assets
