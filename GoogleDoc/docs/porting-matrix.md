@@ -9,7 +9,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. A separate command explicitly converts tabs to spaces. |
 | Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
 | Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |
-| Hyperlinks | Partial | Can replace linked display text with a URL and either retain or remove the target; can also remove link targets while preserving labels. Does not yet reproduce every Writer link-formatting mode. |
+| Hyperlinks | Partial | Can replace linked display text with a URL and either retain the clickable target or remove it; can also remove link targets while preserving labels. Does not reproduce every Writer link-formatting mode. |
 | White text visibility | Implemented, basic | Converts pure white text runs to black. |
 | Heading and paragraph spacing | Partial | Built-in heading spacing and body line/paragraph spacing; no complete UNO parity. |
 | Character tracking, small caps, italics conversion | Deferred | DocumentApp has no direct equivalent for several Writer character properties. |
@@ -27,7 +27,7 @@ This matrix compares LibreOffice Writer command families with the current native
 ## Planned follow-on work
 1. Add Advanced Docs API support for page size, section/page breaks, headers/footers, and table cell styling where the API supports it.
 2. Add fixture-based integration tests against representative Docs documents, including nested/merged tables and inline images.
-3. Add robust selection-aware actions and document-level undo/confirmation safeguards.
+3. Add document-level undo/confirmation safeguards and broaden fixture-based integration coverage.
 4. Implement accessible list and table transformations with preservation tests.
 5. Revisit print-page tagging only if a stable publisher pagination source is available.
 
