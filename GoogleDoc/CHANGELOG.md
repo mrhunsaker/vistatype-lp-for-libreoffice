@@ -1,6 +1,7 @@
 # Google Docs add-on changelog
 
 ## Unreleased — Google Docs starter-template formatting parity
+- Added a table-background clearing action that sets all table cells to white, with a clear note that it does not restore prior custom cell colors.
 - Added a Docs API action to apply a uniform 0.5–3 pt solid-black border to every top-level table in the first document tab, with mocked coverage for multiple tables, invalid widths, and no-table documents.
 - Added a Docs API heading-pagination action that applies keep-with-next and keep-lines-together to title and Heading 1–6 paragraphs, including table-cell headings.
 - Added a Docs API action to remove all header and footer segments in the first document tab, with mocked coverage for multiple segments and the no-op case.
