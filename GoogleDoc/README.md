@@ -10,6 +10,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 - docs/user-guide.md — complete end-user guide.
 - docs/porting-matrix.md — command-family parity status.
 - docs/table-conversion-boundaries.md — supported text-only table transformations and Writer table workflows not reproduced by this adapter.
+- docs/community.md — contribution, conduct, security, and support entry points for the published documentation site.
 - CHANGELOG.md — implementation and audit history.
 - tools/build_assets.py — generates the editable user-guide DOCX and starter-template DOCX; the tag-release workflow also converts the guide to PDF.
 - tests/ — source-integrity checks, mocked Apps Script runtime smoke tests, and build-asset tests.
