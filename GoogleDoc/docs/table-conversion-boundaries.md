@@ -23,6 +23,18 @@ The add-on now exposes separate **Set all sections to 2 page columns**, **Set al
 
 The table reflow actions remain different: they create a replacement table with two or three cells per row. They do not create page columns. Do not infer page-column behavior from the table reflow action names.
 
+## Implemented table styling and pagination controls
+
+The add-on also has non-textual first-table operations through the Advanced Google Docs API:
+
+- **Repeat first table header row / Stop repeating first table header row:** pin or unpin the first row as the repeating table header.
+- **Style first table header with high contrast:** set a dark background, white bold text, vertical centering, and padding on the first row.
+- **Band first table rows using Docs API:** apply alternating pale-yellow and white backgrounds with consistent cell padding.
+- **Distribute first table columns evenly:** use the API's evenly-distributed column-width mode for every column.
+- **Keep first table rows intact across pages / Allow first table rows to split:** set or clear the row-level prevent-overflow property for every row.
+
+These actions change styling or pagination metadata, not cell text. They target the first top-level table in the first document tab. The row prevent-overflow option discourages a row from splitting across page or column boundaries; it is not a keep-with-next chain between paragraphs or groups of rows. Merged-cell spans are read from the Docs API cell style where available, but complex merged layouts still require live Workspace verification.
+
 ## Writer workflows not reproduced
 
 ### Row-only table to list
@@ -60,7 +72,7 @@ Some table formatting can be approximated with basic Google Docs cell background
 
 ## API and validation boundary
 
-DocumentApp provides basic table, paragraph, text, and inline-image operations. The Advanced Google Docs API is now used for repeating table headers and section columns, but it does not reproduce all UNO Writer properties and conversion orchestration. Other deferred controls may be achievable through additional API requests or a different document-processing architecture; each requires implementation and live-document tests.
+DocumentApp provides basic table, paragraph, text, and inline-image operations. The Advanced Google Docs API is now used for repeating table headers, section columns and breaks, page-size presets, default header/footer text, first-table cell styling, even column distribution, and row prevent-overflow. These API-backed operations still do not reproduce all UNO Writer properties and conversion orchestration. Other deferred controls may be achievable through additional API requests or a different document-processing architecture; each requires implementation and live-document tests.
 
 Before marking a deferred feature implemented, require:
 1. A documented mapping from the Writer operation to Google Docs document structures and API requests.
