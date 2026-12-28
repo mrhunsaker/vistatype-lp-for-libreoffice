@@ -7,7 +7,7 @@
 - Hardened text-only table transformations with rectangularity and embedded-object/hyperlink preflight; transpose also rolls back if replacement-table insertion or source removal fails.
 - Routed one-paragraph-per-cell replacement through the rollback-safe paragraph replacement helper.
 - Corrected cell-text trailing carriage-return normalization.
-- Added regression tests for multi-table preflight, embedded drawings, and replacement rollback.
+- Added regression tests for multi-table preflight, embedded images/drawings, hyperlinks, rich-link elements, and rollback when paragraph styling or source removal fails.
 
 ## Previous — row and column-header table conversion
 
