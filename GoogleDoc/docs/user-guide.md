@@ -4,7 +4,7 @@
 VistaType is a native Google Apps Script add-on that applies large-print typography and provides document cleanup, table, image, list, page-margin, contents, and print-page-reference tools. It is a port of selected LibreOffice functionality, not an execution environment for LibreOffice UNO macros. Google Docs has a different document model and pagination engine.
 
 ## Safety before conversion
-1. Use **File → Make a copy** and work on the copy. Bulk operations affect the document body, not a text selection.
+1. Use **File → Make a copy** and work on the copy. Most operations affect the document body; **Set selected text size** is the exception and affects only the current selection.
 2. Keep the original unchanged until you have reviewed the result.
 3. Check the whole document after formatting. Google Docs can repaginate when fonts, margins, or text sizes change.
 4. Install Atkinson Hyperlegible Next if available in your Google Docs font picker. If not, select another readable sans-serif font.
@@ -40,6 +40,7 @@ The preparation action:
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, double hyphens, and spaced hyphens.
 - **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
 - **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.
+- **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.
 - **Remove hyperlink formatting:** removes hyperlink targets while preserving visible text.
 - **Make white text visible:** changes pure white text runs to black for print visibility.
 
@@ -58,6 +59,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
 - **Format table headers:** formats the first row as a colored, bold header.
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
+- **Check table integrity:** reports ragged rows, empty cells, nested tables, and empty rows/tables without modifying document content.
 - **Check table integrity:** reports ragged rows, empty cells, nested tables, and empty rows/tables without modifying document content.
 - **Convert tables to accessible text:** converts rectangular top-level tables into labeled paragraphs. It emits the first row as a `Headers:` line, retains every data-row cell (including explicit blank values), and leaves empty, zero-column, or ragged tables unchanged. The original rectangular table is removed. Use only on a copy and inspect the result; nested tables and merged-cell semantics are not reconstructed.
 - **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
@@ -84,7 +86,7 @@ Google Docs does not expose every UNO capability through Apps Script DocumentApp
 - Reliable keep-with-next / keep-lines-together controls, section-break conversion, or automatic page-number/pagination detection.
 - Floating image/text-box conversion, automatic text-frame extraction, or advanced image anchoring.
 - All LibreOffice table operations: complex row/column-header interpretation, table reflow into multiple columns, table border-weight controls, repeated header-row behavior, table picture handling, and transcriber-note insertion.
-- Complete hyperlink display-address conversion, small-caps conversion, italic-to-dashed-underline conversion, ABBYY-specific style repair, or all legacy Word/Writer artifact cleanup. White-text cleanup is available for text runs explicitly colored pure white.
+- Complete Writer hyperlink-formatting parity, small-caps conversion, italic-to-dashed-underline conversion, ABBYY-specific style repair, or all legacy Word/Writer artifact cleanup. The add-on can display linked addresses as plain text or clickable URL text, but does not reproduce every Writer hyperlink mode. White-text cleanup is available for text runs explicitly colored pure white.
 - Automatic template attachment, hidden page-number fields, or Word/LibreOffice compatibility repair.
 
 The add-on intentionally avoids destructive approximations for unsupported features. Google Docs may change pagination independently of VistaType.
@@ -105,7 +107,7 @@ python3 -m pip install python-docx
 python3 GoogleDoc/tools/build_assets.py --output-dir /tmp/vistatype-google-docs
 ~~~
 
-Every pushed v* tag runs the Google Docs build, checks Apps Script syntax, generates the user guide and starter template, converts the guide to PDF, and packages the Apps Script source. GitHub Releases also include the LibreOffice and Apache OpenOffice packages.
+Every pushed Git tag (regardless of whether its name starts with `v`) runs the Google Docs release job. It checks Apps Script syntax and mocked behavior, regenerates the editable user-guide DOCX and starter-template DOCX, converts the guide to PDF, and packages the Apps Script source. The GitHub Release publishes the Google Docs source ZIP, PDF guide, editable DOCX guide, starter-template DOCX, and checksums alongside the separate LibreOffice and Apache OpenOffice packages. This is a source/test-deployment package, not an automatic Marketplace deployment.
 
 ## License
 GPL-3.0-or-later. See the repository-root LICENSE.
