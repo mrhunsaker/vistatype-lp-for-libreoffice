@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 40 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 42 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
