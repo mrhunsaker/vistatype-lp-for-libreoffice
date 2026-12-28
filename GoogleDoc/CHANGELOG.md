@@ -1,6 +1,12 @@
 # Google Docs add-on changelog
 
-## Unreleased — Google Docs safety and parity audit
+## Unreleased — Google Docs section-specific header/footer parity
+
+- Added Docs API actions to append static text to a selected section's own default header or footer. The section number is 1-based; the first section uses the document-level default segment, while later sections use the section break location to create or reuse a distinct segment.
+- Added mocked tests for section-specific segment creation, existing-segment reuse, tab-aware section locations, invalid section numbers, and pageless-document rejection.
+- Documented the remaining API boundary: first-page/even-page header/footer variants are not creatable through the current createHeader/createFooter request type, which exposes only DEFAULT; dynamic page-number fields remain unavailable.
+
+## Previous — Google Docs safety and parity audit
 
 - Enabled the Advanced Google Docs service without expanding beyond the existing `documents.currentonly` scope.
 - Added native pin/unpin actions for the first table's repeating header row using `pinTableHeaderRows`.
