@@ -684,3 +684,17 @@ run("table-to-column replacement rolls back inserted paragraphs if source remova
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
+
+
+run("transpose rolls back its replacement table if source removal fails", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  const remove = activeBody.removeChild.bind(activeBody);
+  activeBody.removeChild = child => {
+    if (child === source) throw new Error("simulated transpose removal failure");
+    return remove(child);
+  };
+  assert.throws(() => context.vtTransposeFirstTable_(), /simulated transpose removal failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
