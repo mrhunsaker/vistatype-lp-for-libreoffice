@@ -74,10 +74,11 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("LargePrintTemplate.ott", workflow)
         self.assertIn("OpenOffice/Python27Version/release/README.txt", workflow)
 
-    def test_readme_describes_port_as_in_progress(self):
+    def test_readme_describes_google_docs_status_and_deployment(self):
         readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Google Docs port is an **active native Apps Script implementation in progress**", readme)
+        self.assertIn("Google Docs integration is an **active native Apps Script add-on**", readme)
         self.assertIn("not a one-click installer", readme)
+        self.assertIn("These checks do not substitute for a live Google Workspace test deployment", readme)
 
 if __name__ == "__main__":
     unittest.main()
