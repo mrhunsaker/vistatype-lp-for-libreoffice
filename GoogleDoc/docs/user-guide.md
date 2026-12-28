@@ -85,6 +85,21 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Append text to document header / footer:** creates a document-level default header or footer if one does not exist, then appends the entered text. Existing text is retained; the action does not replace it or generate dynamic page numbers.
 - **Append text to section header / footer:** enter a 1-based section number (section 1 is the document's first section) and text. The action creates a separate default header/footer for that section when needed, or appends to its existing section-specific segment. Create the desired section break first. If a section has no separate header/footer, the action does not overwrite the preceding section's content; it creates a new segment for the selected section. Use a duplicate document and inspect all pages after changing section headers or footers.
 - **Append next-page section break / Append continuous section break:** inserts a real Docs API section break at the end of the first document tab. The action does not insert at the current cursor or selection. Review the resulting pagination and section properties before applying section-specific formatting.
+
+The section-header workflow is:
+
+```mermaid
+flowchart TD
+ A[Insert a next-page or continuous section break] --> B[Identify the 1-based section number]
+ B --> C{Section exists and document uses Pages mode?}
+ C -->|No| D[Stop without changing the document]
+ C -->|Yes| E{Section has its own default header or footer?}
+ E -->|Yes| F[Append text to that section segment]
+ E -->|No| G[Create a section-specific default segment]
+ G --> F
+ F --> H[Inspect pagination and all section headers and footers]
+```
+
 - **Resize oversized images:** scales inline images wider than the preset content width down proportionally. It does not enlarge small images or resize floating drawings.
 - **Insert captions from image descriptions:** adds the image's alt description as a centered caption paragraph. Review placement, especially for images in tables or multi-image paragraphs.
 
