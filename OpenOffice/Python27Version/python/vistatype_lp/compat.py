@@ -83,3 +83,18 @@ class _UnicodeRe(object):
 
 
 re = _UnicodeRe()
+
+
+def repair_byte_sequences(uno_module):
+    """Repair OpenOffice 4.1's byte sequence iterator for Python 2.7."""
+    sequence = getattr(uno_module, str("ByteSequence"), None)
+    if PY2 and sequence is not None:
+        sequence.__iter__ = lambda self: iter(self.value)
+
+
+try:
+    import uno as _uno
+except ImportError:  # unit tests run without an office
+    pass
+else:
+    repair_byte_sequences(_uno)

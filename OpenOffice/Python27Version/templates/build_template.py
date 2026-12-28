@@ -1,7 +1,7 @@
 # VistaType Large Print for Apache OpenOffice
 # Copyright (C) 2015-2026 Jerry Whittaker
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build the OpenOffice template in python/vistatype_lp/LargePrintTemplate.ott.
+"""Build the OpenOffice template in python/vistatype_lp/LargePrintTemplate_OO.ott.
 
 Run from OpenOffice/Python27Version/ with LibreOffice and its Python 3 ``uno`` module.
 The result is normalized to ODF 1.2 and checked for LibreOffice-only namespaces.
