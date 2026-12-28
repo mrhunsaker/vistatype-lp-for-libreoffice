@@ -2,6 +2,11 @@
 
 ## Unreleased — Google Docs safety and parity audit
 
+- Enabled the Advanced Google Docs service without expanding beyond the existing `documents.currentonly` scope.
+- Added native pin/unpin actions for the first table's repeating header row using `pinTableHeaderRows`.
+- Added true one-, two-, and three-column page-section actions using `updateSectionStyle`; these affect all sections in the first document tab and remain separate from table reflow.
+- Added mocked Docs API coverage for table start locations, tab-aware requests, pin/unpin behavior, section ranges, column counts, and unavailable-service errors.
+
 - Separated large-print typography from page geometry: **Apply large-print styles** now preserves existing margins, while **Prepare document** explicitly applies the documented 0.75-inch body margins.
 - Hardened accessible-text conversion to preflight all eligible top-level tables before changing any of them; nested tables, inline images/drawings, hyperlinks, and unsupported embedded elements stop the action without partial table replacement.
 - Hardened text-only table transformations with rectangularity and embedded-object/hyperlink preflight; transpose also rolls back if replacement-table insertion or source removal fails.
