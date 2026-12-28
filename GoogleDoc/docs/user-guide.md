@@ -60,6 +60,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Yellow-on-white table bands:** alternates pale-yellow and white rows.
 - **Grayscale table bands:** uses gray header and alternating gray/white rows.
 - **High-contrast table bands:** alternates black/yellow and yellow/black rows.
+- **Clear table cell backgrounds (white fill):** sets all table cell backgrounds to white. This removes visible banding on a white page but does not restore each cell's prior background or text color.
 - **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
 - **Format table headers:** formats the first row as a colored, bold header.
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
