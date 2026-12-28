@@ -96,12 +96,14 @@ class Body {
   getText() { return this.children.map(p => p.getText()).join("\n"); }
 }
 let activeBody;
+let activeHeader = null;
+let activeFooter = null;
 const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getBody: () => activeBody })
+    getActiveDocument: () => ({ getBody: () => activeBody, getHeader: () => activeHeader, getFooter: () => activeFooter })
   },
   console,
   isFinite,
@@ -120,6 +122,20 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("compatibility report identifies nested and ragged tables and header/footer sections", () => {
+  activeBody = new Body(["Intro"]);
+  activeBody.addTable([["A", "B"], ["C"]]);
+  const outer = activeBody.addTable([["Outer"]]);
+  const cell = outer.getRow(0).getCell(0);
+  cell.children.push(new Table([["Nested"]], cell));
+  activeHeader = {};
+  activeFooter = null;
+  const report = context.vtCompatibilityReport_();
+  assert.match(report, /3 tables \(1 nested; 1 ragged\)/);
+  assert.match(report, /1 header section\(s\), 0 footer section\(s\)/);
+  activeHeader = null;
+});
 
 run("spacing cleanup collapses tabs, repeated spaces, and nonbreaking spaces", () => {
   activeBody = new Body(["  Alpha\t\tBeta   ", "Gamma\u00a0Delta"]);
