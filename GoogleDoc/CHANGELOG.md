@@ -9,6 +9,7 @@
 - Added mocked Docs API coverage for table start locations, tab-aware requests, pin/unpin behavior, section ranges, column counts, and unavailable-service errors.
 - Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
 - Added mocked coverage for header/footer segment creation and insertion, existing default-footer reuse, section-break request shapes, table-cell ranges, and high-contrast header text styling.
+- Added first-table even-column distribution and row-level prevent-overflow controls using `updateTableColumnProperties` and `updateTableRowStyle`, with mocked request-shape and pageless-document tests.
 - Added repository contribution, code-of-conduct, security, and support policies; issue and pull-request templates; and published documentation navigation to the community guidance.
 - Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
 - Added mocked coverage for header/footer segment creation and insertion, existing footer reuse, section-break request shapes, table-cell ranges, and white-on-dark header text styling.
