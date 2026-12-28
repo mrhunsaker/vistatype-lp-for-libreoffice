@@ -59,6 +59,8 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("VistaType-Google-Docs-Template.docx", workflow)
         self.assertIn("sha256sum -- *.zip *.pdf *.docx", workflow)
         self.assertIn("Verify Google Docs release assets", workflow)
+        self.assertIn("docs/porting-matrix.md tools/build_assets.py", workflow)
+        self.assertIn('grep -Fxq "docs/porting-matrix.md"', workflow)
         self.assertIn('test -s "VistaType-Google-Docs-User-Guide.pdf"', workflow)
         self.assertIn('test -s "VistaType-Google-Docs-Template.docx"', workflow)
         self.assertIn("LargePrintTemplate.ott", workflow)
