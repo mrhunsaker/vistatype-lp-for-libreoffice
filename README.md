@@ -30,7 +30,7 @@ flowchart TD
 | Folder | Purpose |
 |---|---|
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
-| [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
+| [Original Microsoft Word edition](https://vistatypelp.org/) | Current product documentation and user guidance for the original Word version. The repository's `word/` directory contains implementation source and developer/build assets, not the current end-user documentation. |
 | [`OpenOffice/`](OpenOffice/) | Separate experimental Apache OpenOffice Writer extension (Python 2.7-compatible port), with its own package, template, tests, build process, and [complete user guide](OpenOffice/Python27Version/docs/user-guide.md). |
 | [`GoogleDoc/`](GoogleDoc/) | Separate native Google Docs Workspace add-on (Apps Script), with its own manifest, deployment process, tests, release assets, [platform overview](GoogleDoc/README.md), and [complete user guide](GoogleDoc/docs/user-guide.md). |
 
@@ -200,14 +200,14 @@ The repository contains Apps Script source, not a one-click installer. Create a 
 
 ## Microsoft Word: original implementation
 
-The original Microsoft Word project is in [`word/`](word/). It contains the VBA sources, forms, ribbon, template, `.dotm`, installer, and build tools. Build from that folder:
+The original Microsoft Word edition has current product documentation at [vistatypelp.org](https://vistatypelp.org/). The repository's `word/` directory is retained as the implementation source and developer/build workspace; it is not the user-facing documentation destination. Contributors working on that source can build from the repository folder:
 
 ```bash
 cd word
 make
 ```
 
-The `.dotm` can only be compiled by Word, so `make build` and `make installer` drive a Windows computer with Word over SSH (copy `build.config.example` to `build.config`). `make ribbon`, `make qat`, and `make read` run on Linux. See [`word/README.md`](word/README.md) and [`word/DEVELOPMENT.md`](word/DEVELOPMENT.md).
+The `.dotm` can only be compiled by Word, so `make build` and `make installer` drive a Windows computer with Word over SSH (copy `build.config.example` to `build.config`). `make ribbon`, `make qat`, and `make read` run on Linux. For current Word product instructions, use [vistatypelp.org](https://vistatypelp.org/). The repository-local Word README and development notes are source-maintenance references only.
 
 ## License
 
