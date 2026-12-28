@@ -142,9 +142,10 @@ jobs:
       - name: Package Google Docs add-on source
         run: |
           mkdir -p release
-          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs modules appsscript.json README.md CHANGELOG.md docs/user-guide.md docs/porting-matrix.md tools/build_assets.py)
-          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" | grep -Fxq "appsscript.json"
-          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" | grep -Fxq "modules/compatibility.gs"
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" Code.gs modules appsscript.json README.md CHANGELOG.md docs/user-guide.md docs/porting-matrix.md tools/build_assets.py)
+          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "appsscript.json"
+          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "modules/compatibility.gs"
       - uses: actions/upload-artifact@v4
         with:
           name: google-docs
@@ -169,8 +170,9 @@ jobs:
       - name: Verify both archives contain their required files
         working-directory: release
         run: |
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
           for suite in LibreOffice OpenOffice; do
-            zip="VistaType-LargePrint-${suite}-${GITHUB_REF_NAME}.zip"
+            zip="VistaType-LargePrint-${suite}-${ASSET_VERSION}.zip"
             guide="VistaType-Users-Guide.odt"
             if [ "$suite" = OpenOffice ]; then guide="OpenOffice-Users-Guide.odt"; fi
             for file in vistatype-lp.oxt LargePrintTemplate.ott README.txt LICENSE "$guide"; do
@@ -181,7 +183,8 @@ jobs:
       - name: Verify Google Docs release assets
         working-directory: release
         run: |
-          zip="VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip"
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          zip="VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip"
           test -s "VistaType-Google-Docs-User-Guide.pdf"
           test -s "VistaType-Google-Docs-User-Guide.docx"
           test -s "VistaType-Google-Docs-Template.docx"
