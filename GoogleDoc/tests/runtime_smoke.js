@@ -107,6 +107,7 @@ let activeFootnotes = [];
 let activeDocsApiResource = null;
 let activeDocsApiRequests = [];
 let activeDocsApiGetOptions = null;
+let activeDocsApiSegmentCounter = 0;
 const context = {
   DocumentApp: {
     ElementType: types,
@@ -116,7 +117,7 @@ const context = {
   },
   Docs: { Documents: {
     get: (id, options) => { assert.equal(id, "doc-1"); activeDocsApiGetOptions = options; return activeDocsApiResource; },
-    batchUpdate: (request, id) => { activeDocsApiRequests.push({ request, id }); return { replies: request.requests.map(() => ({})) }; }
+    batchUpdate: (request, id) => { activeDocsApiRequests.push({ request, id }); return { replies: request.requests.map(item => item.createHeader ? { createHeader: { headerId: "header-" + (++activeDocsApiSegmentCounter) } } : item.createFooter ? { createFooter: { footerId: "footer-" + (++activeDocsApiSegmentCounter) } } : {}) }; }
   } },
   console,
   isFinite,
@@ -881,4 +882,97 @@ run("page-size presets support landscape and tablet dimensions and reject pagele
   activeDocsApiRequests = [];
   assert.throws(() => context.vtSetPagePreset_("letter1"), /Pages mode/);
   assert.equal(activeDocsApiRequests.length, 0);
+});
+
+
+run("Docs API creates a default header and inserts text into the returned segment", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-hf" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      headers: {}, footers: {}
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtAppendHeaderFooterText_("header", "VistaType — Large Print"), "text appended to the document header");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), { createHeader: { type: "DEFAULT" } });
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[1].request.requests[0])), {
+    insertText: { endOfSegmentLocation: { segmentId: "header-1", tabId: "tab-hf" }, text: "VistaType — Large Print\n" }
+  });
+});
+
+run("Docs API appends footer text to an existing footer without creating a duplicate", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-hf" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      headers: {}, footers: { "existing-footer": { content: [] } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtAppendHeaderFooterText_("footer", "Draft copy"), "text appended to the document footer");
+  assert.equal(activeDocsApiRequests.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    insertText: { endOfSegmentLocation: { segmentId: "existing-footer", tabId: "tab-hf" }, text: "Draft copy\n" }
+  });
+  assert.throws(() => context.vtAppendHeaderFooterText_("footer", "   "), /Enter the text/);
+});
+
+run("Docs API appends next-page and continuous section breaks to the first tab", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-sections" },
+    documentTab: { body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtInsertSectionBreak_("NEXT_PAGE"), /next-page/);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    insertSectionBreak: { endOfSegmentLocation: { tabId: "tab-sections" }, sectionType: "NEXT_PAGE" }
+  });
+  assert.match(context.vtInsertSectionBreak_("CONTINUOUS"), /continuous/);
+  assert.equal(activeDocsApiRequests[1].request.requests[0].insertSectionBreak.sectionType, "CONTINUOUS");
+  assert.throws(() => context.vtInsertSectionBreak_("ODD_PAGE"), /next-page or continuous/);
+});
+
+run("Docs API formats the first table header with cell styles and accessible text contrast", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-table" },
+    documentTab: { body: { content: [{
+      startIndex: 1, endIndex: 15, table: { tableRows: [{
+        tableCells: [
+          { content: [{ startIndex: 2, endIndex: 5 }] },
+          { content: [{ startIndex: 6, endIndex: 10 }] }
+        ]
+      }, { tableCells: [{ content: [] }, { content: [] }] }] }
+    }, { startIndex: 15, endIndex: 16, paragraph: {} }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtFormatFirstTableHeaderApi_(), /high-contrast/);
+  const requests = activeDocsApiRequests[0].request.requests;
+  assert.equal(requests.length, 3);
+  assert.equal(requests[0].updateTableCellStyle.tableRange.rowSpan, 1);
+  assert.equal(requests[0].updateTableCellStyle.tableRange.columnSpan, 2);
+  assert.equal(requests[0].updateTableCellStyle.tableCellStyle.contentAlignment, "MIDDLE");
+  assert.equal(requests[1].updateTextStyle.textStyle.bold, true);
+  assert.equal(requests[1].updateTextStyle.range.tabId, "tab-table");
+  assert.equal(requests[2].updateTextStyle.textStyle.foregroundColor.color.rgbColor.green, 1);
+});
+
+run("Docs API applies row banding to each first-table row with row-specific cell counts", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-table" },
+    documentTab: { body: { content: [{
+      startIndex: 1, endIndex: 25, table: { tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtBandFirstTableRowsApi_(), /3 table row/);
+  const requests = activeDocsApiRequests[0].request.requests;
+  assert.equal(requests.length, 3);
+  assert.equal(requests[0].updateTableCellStyle.tableRange.tableCellLocation.rowIndex, 0);
+  assert.equal(requests[1].updateTableCellStyle.tableRange.tableCellLocation.rowIndex, 1);
+  assert.equal(requests[2].updateTableCellStyle.tableRange.columnSpan, 1);
 });
