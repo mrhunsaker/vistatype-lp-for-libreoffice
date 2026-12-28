@@ -121,7 +121,7 @@ function vtFirstTableData_(){
 }
 function vtTableLogicalColumnCount_(row){
  var cells=row&&row.tableCells||[],count=0;
- for(var i=0;i<cells.length;i++)count+=Math.max(1,Number(cells[i].columnSpan)||1);
+ for(var i=0;i<cells.length;i++)count+=Math.max(1,Number(cells[i].tableCellStyle&&cells[i].tableCellStyle.columnSpan)||1);
  return count;
 }
 function vtTableCellStyleRequest_(table,rowIndex,columnCount,style,fields){
