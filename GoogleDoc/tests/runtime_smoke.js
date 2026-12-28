@@ -964,7 +964,7 @@ run("Docs API applies row banding to each first-table row with row-specific cell
       startIndex: 1, endIndex: 25, table: { tableRows: [
         { tableCells: [{ content: [] }, { content: [] }] },
         { tableCells: [{ content: [] }, { content: [] }] },
-        { tableCells: [{ columnSpan: 2, content: [] }] }
+        { tableCells: [{ tableCellStyle: { columnSpan: 2 }, content: [] }] }
       ] }
     }] } }
   }] };
