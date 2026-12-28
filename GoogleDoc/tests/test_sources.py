@@ -12,6 +12,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertEqual(manifest["runtimeVersion"], "V8")
         self.assertEqual(manifest["addOns"]["docs"]["homepageTrigger"]["runFunction"], "onHomepage")
         self.assertIn("https://www.googleapis.com/auth/documents.currentonly", manifest["oauthScopes"])
+        self.assertIn({"userSymbol": "Docs", "serviceId": "docs", "version": "v1"}, manifest["dependencies"]["enabledAdvancedServices"])
 
     def test_every_card_action_has_a_handler(self):
         source = (ROOT / "Code.gs").read_text(encoding="utf-8")
@@ -28,7 +29,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_"]:
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
@@ -38,7 +39,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertEqual(sorted(referenced - defined), [])
 
     def test_expected_modules_and_local_docs_exist(self):
-        for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs"]:
+        for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs", "docs_api.gs"]:
             self.assertTrue((ROOT / "modules" / name).is_file(), name)
         for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md", "docs/table-conversion-boundaries.md"]:
             self.assertTrue((ROOT / path).is_file(), path)
