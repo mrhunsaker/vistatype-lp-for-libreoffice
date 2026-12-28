@@ -1,6 +1,12 @@
 # Google Docs add-on changelog
 
-## Unreleased — parity audit follow-up
+## Unreleased — list and cleanup parity
+
+- Improved list materialization to retain bullet variants and convert common Arabic, Latin, and Roman numbering to typed prefixes while preserving exposed nesting indentation. Native list semantics are intentionally removed by this conversion.
+- Added separate cleanup actions to collapse repeated underscores and remove square bullet glyphs; neither is included in the default safe-cleanup pipeline.
+- Added mocked runtime tests for numbered and nested list conversion and both explicit cleanup actions.
+
+## Previous parity audit follow-up
 
 - Added a clickable hyperlink-address conversion mode that preserves the destination URL after replacing the link label.
 - Added a non-destructive table integrity report for ragged rows, empty cells, nested tables, and empty rows/tables.
