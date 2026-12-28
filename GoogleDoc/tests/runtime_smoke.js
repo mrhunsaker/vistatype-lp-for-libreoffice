@@ -137,10 +137,16 @@ run("compatibility report identifies nested and ragged tables and header/footer 
   activeHeader = null;
 });
 
-run("spacing cleanup collapses tabs, repeated spaces, and nonbreaking spaces", () => {
+run("safe spacing cleanup preserves tab stops while normalizing spaces and nonbreaking spaces", () => {
   activeBody = new Body(["  Alpha\t\tBeta   ", "Gamma\u00a0Delta"]);
   context.vtCleanupSpacing_();
-  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Alpha Beta", "Gamma Delta"]);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Alpha\t\tBeta", "Gamma Delta"]);
+});
+
+run("explicit tab cleanup converts tab runs to spaces", () => {
+  activeBody = new Body(["Chapter\t\t12", "Label\tValue"]);
+  context.vtCleanupTabs_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Chapter 12", "Label Value"]);
 });
 run("TOC cleanup stops at the first ordinary body paragraph and preserves tab leaders", () => {
   activeBody = new Body(["Contents", "Chapter  1\t\t1", "Chapter 2 .... 2", "Body  paragraph must remain unchanged"]);
