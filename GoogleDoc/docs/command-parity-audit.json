@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 65,
+    "google_docs_card_actions": 66,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -74,13 +74,14 @@
       "docsRemoveHeadersFooters",
       "docsProtectHeadingPagination",
       "docsSetAllTableBorderWidths",
-      "tableColorRemove"
+      "tableColorRemove",
+      "tableRemoveBlankLinesBefore"
     ]
   },
   "status_counts": {
     "partial_equivalent": 98,
-    "implemented_equivalent": 44,
-    "not_implemented": 34,
+    "implemented_equivalent": 45,
+    "not_implemented": 33,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -1164,9 +1165,9 @@
     {
       "source_macro": "TableRemoveBlankLinesBefore",
       "family": "Tables",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "Blank-paragraph cleanup before every table is not exposed."
+      "status": "implemented_equivalent",
+      "google_action": "tableRemoveBlankLinesBefore",
+      "parity_note": "Google removes consecutive empty top-level body paragraphs immediately preceding each top-level table, without changing nonblank paragraphs or table content."
     },
     {
       "source_macro": "TableCheckIntegrity",
@@ -1432,11 +1433,12 @@
     "The 191 LibreOffice and OpenOffice macro names were extracted from each product's g_exportedScripts inventory and verified identical.",
     "The Google Docs count is the number of distinct CardService button actions wired in GoogleDoc/Code.gs; parameterized input fields reduce the need for one button per fixed font size.",
     "Status labels describe current source-level coverage, not live Workspace validation or exact visual parity.",
-    "The Google Docs adapter has 65 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source.",
+    "The Google Docs adapter has 66 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source.",
     "Coverage is assessed per source macro entry. Fixed-size macro variants map to one parameterized Google Docs action, and a partial status is used where the same broad goal is met but scope or side effects differ.",
     "The header/footer removal action was added after the initial inventory and is included in the updated 62-action count.",
     "Heading pagination protection is a single Google Docs action that maps partially to the two Writer per-paragraph pagination toggles.",
     "The all-table border-width action applies to top-level tables in the first document tab; the existing first-table action remains available for narrower scope.",
-    "The table-color clear action uses white cell backgrounds rather than restoring each cell's prior background state."
+    "The table-color clear action uses white cell backgrounds rather than restoring each cell's prior background state.",
+    "The table-spacing cleanup removes only blank top-level body paragraphs directly before top-level tables; paragraphs elsewhere remain unchanged."
   ]
 }
