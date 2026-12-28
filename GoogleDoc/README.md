@@ -7,6 +7,7 @@ This directory contains the native Google Apps Script implementation for Google 
 - modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, and compatibility reporting.
 - appsscript.json — Docs add-on manifest and minimum OAuth scopes.
 - docs/user-guide.md — complete end-user guide.
+- CHANGELOG.md — implementation and audit history.
 - tools/build_assets.py — generates the editable user-guide DOCX and starter-template DOCX.
 - tests/ — source-integrity checks, mocked Apps Script runtime smoke tests, and build-asset tests.
 
