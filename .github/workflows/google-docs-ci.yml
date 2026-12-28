@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - "GoogleDoc/**"
+      - "README.md"
       - ".github/workflows/google-docs-ci.yml"
 
 permissions:
