@@ -73,7 +73,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Validate $pg markers:** counts markers and flags missing values or numbers outside the supported 1–4 digit range.
 
 ### Compatibility report
-The report counts body paragraphs, list items, text elements, tables, nested and ragged tables, inline images with missing alt descriptions, and the presence of header/footer sections. It cannot determine final pagination or reliably inspect floating drawings and text boxes; review those manually.
+The report counts body paragraphs, list items, text elements, tables, nested and ragged tables, inline images with missing alt descriptions, inline drawings, footnotes, unsupported elements, and the presence of header/footer sections. It cannot determine final pagination or reliably inspect floating drawings and text boxes; review those manually.
 
 ## Known limitations compared with LibreOffice
 Google Docs does not expose every UNO capability through Apps Script DocumentApp. This edition does not currently implement:
