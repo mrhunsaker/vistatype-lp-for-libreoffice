@@ -650,3 +650,37 @@ run("selected text sizing changes only the selected range", () => {
   activeSelection = null;
   assert.equal(context.vtSetSelectedTextSize_(18), "select text first; no content changed");
 });
+
+
+run("accessible table conversion preflights all tables and rejects embedded images without partial replacement", () => {
+  activeBody = new Body([]);
+  const first = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
+  const second = activeBody.addTable([["Picture"], ["Chart"]]);
+  second.getRow(1).getCell(0).children.push({ getType: () => types.INLINE_IMAGE });
+  assert.throws(() => context.vtTablesToAccessibleText_(), /images or drawings/);
+  assert.equal(activeBody.children.length, 2);
+  assert.equal(activeBody.children[0], first);
+  assert.equal(activeBody.children[1], second);
+});
+
+run("transpose rejects nested tables and embedded drawings before changing source", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  source.getRow(0).getCell(0).children.push({ getType: () => types.INLINE_DRAWING });
+  assert.throws(() => context.vtTransposeFirstTable_(), /images, or drawings/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+run("table-to-column replacement rolls back inserted paragraphs if source removal fails", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  const remove = activeBody.removeChild.bind(activeBody);
+  activeBody.removeChild = child => {
+    if (child === source) throw new Error("simulated source removal failure");
+    return remove(child);
+  };
+  assert.throws(() => context.vtTableToColumnText_(), /simulated source removal failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
