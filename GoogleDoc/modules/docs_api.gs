@@ -42,7 +42,7 @@ function vtSetPageColumns_(columns){
  if(!last||typeof last.endIndex!=="number")throw new Error("Could not determine the first tab's body range.");
  var range={startIndex:0,endIndex:last.endIndex};
  if(resource.tabId)range.tabId=resource.tabId;
- var properties=columns===1?[]:[];
+ var properties=[];
  for(var i=0;i<columns;i++)if(columns>1)properties.push({paddingEnd:{magnitude:18,unit:"PT"}});
  var style={columnProperties:properties},fields="columnProperties";
  if(columns>1){style.columnSeparatorStyle="NONE";fields+=",columnSeparatorStyle";}
