@@ -23,7 +23,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Page layout | Letter margin presets only; page dimensions and mirrored margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
 | Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column headers |
-| Table conversion | Top-level table-to-labeled-paragraph conversion; first-table transpose; fill empty cells |
+| Table conversion | Labeled-paragraph conversion, text-only one-paragraph-per-cell conversion, first-table transpose, and text-only two-/three-column pseudo-column reflow; rectangular top-level tables only for replacement actions |
 | Lists | Materialize top-level list items as paragraphs preserving common bullet variants and sequential Arabic, Latin, or Roman numbering; retain exposed indentation |
 | TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
 | Compatibility | Structural audit of nested/ragged tables, images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections |
@@ -54,4 +54,4 @@ GPL-3.0-or-later; see the repository-root LICENSE.
 
 
 ## Porting approach
-The implementation is organized around the LibreOffice feature families while using Google Docs-native APIs. Operations that can damage structure (table conversion, transpose, list materialization, and broad font resets) should only be run on a duplicate. The companion `docs/porting-matrix.md` records the supported, partial, and deferred command families.
+The implementation is organized around the LibreOffice feature families while using Google Docs-native APIs. Operations that can damage structure (table conversion, transpose, list materialization, and broad font resets) should only be run on a duplicate. The companion `docs/porting-matrix.md` records supported, partial, and deferred command families, including Writer table workflows that are not reproduced.
