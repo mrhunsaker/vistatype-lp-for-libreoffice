@@ -21,10 +21,10 @@ Google Docs has a different document structure and pagination engine. The add-on
 - **Selection-aware formatting:** apply a chosen size to the current selection, including partial text runs.
 - **Text cleanup:** repeated spaces, paragraph-edge whitespace, zero-width and nonbreaking spaces, punctuation spacing, common fractions, ellipses, and double hyphens; manual actions for empty paragraphs, tabs, underscores, and square bullets.
 - **Hyperlinks:** show linked addresses as plain text or clickable URL text, or remove link formatting while preserving visible text.
-- **Tables:** yellow/white, grayscale, and high-contrast bands; first-row/first-column emphasis; empty-cell fill; non-destructive integrity reporting; accessible-text conversion; row-text and column-header-labeled conversion; one-paragraph-per-cell; transpose; two-/three-column table reflow.
+- **Tables:** yellow/white, grayscale, and high-contrast bands; first-row/first-column emphasis; empty-cell fill; non-destructive integrity reporting; accessible-text conversion; row-text and column-header-labeled conversion; one-paragraph-per-cell; transpose; two-/three-column table reflow; native repeating header rows; high-contrast first-row styling; row banding; even column distribution; 0.5–3 pt first-table cell borders; and row pagination controls.
 - **Lists:** materialize top-level list items as visible paragraphs while retaining common bullet variants, sequential Arabic/Latin/Roman numbering, and exposed indentation.
 - **Images:** resize oversized inline images and insert captions from image descriptions.
-- **Page and contents tools:** US Letter margin presets, page breaks before Heading 1, native and detected manual TOC cleanup, and publisher page-reference marker operations.
+- **Page and contents tools:** US Letter and iPad 11-inch page-size presets, US Letter landscape, actual one-/two-/three-column page sections, appended next-page/continuous section breaks, document- and section-specific default header/footer text, page breaks before Heading 1, native and detected manual TOC cleanup, and publisher page-reference marker operations.
 - **Compatibility report:** structural counts and warnings for nested/ragged tables, empty cells, images without alt descriptions, drawings, footnotes, unsupported elements, and header/footer sections.
 
 ## Runtime and architecture
@@ -50,7 +50,7 @@ Most actions operate on the document body. **Set selected text size** is selecti
 4. Save and choose **Deploy → Test deployments**.
 5. Select Google Docs as the host application and install/open the test deployment.
 6. Open VistaType from the Google Docs side panel.
-7. Review the requested OAuth scopes before authorizing. The current manifest requests `documents.currentonly` and `script.container.ui`.
+7. Confirm the Advanced Google Docs service is enabled in Apps Script and the Google Docs API is enabled in the associated Google Cloud project. Review the requested OAuth scopes before authorizing; the current manifest requests `documents.currentonly` and `script.container.ui`.
 
 The release ZIP contains Apps Script source and a manifest. It does not automatically create a project in the user's account, is not a desktop installer, and is not a published Workspace Marketplace listing. Marketplace distribution requires separate Google Cloud project configuration, OAuth verification, listing, and publisher steps. CI does not deploy to or authorize a user's Workspace account.
 
@@ -91,21 +91,21 @@ Default cleanup preserves blank paragraphs and tab stops because they may encode
 | Typography and styles | Apply large-print styles; set selected text size; normalize heading spacing; reset direct font sizes | Body input is 14–42 pt. Resetting direct sizes is broad and can remove intentional size distinctions. |
 | Text cleanup | Safe cleanup; repeated-space cleanup; remove empty paragraphs manually; tabs-to-spaces; dash/fraction normalization; collapse underscores; remove square bullets; make pure white text visible | Default cleanup preserves blank paragraphs and tab stops. Manual cleanup can change meaning or layout. |
 | Hyperlinks | Replace linked display text with plain URL or clickable URL text; remove link formatting | Does not reproduce every Writer hyperlink mode. |
-| Tables | Yellow/white, grayscale, and high-contrast bands; first-row/first-column emphasis; empty-cell fill; integrity report | Header emphasis is basic formatting, not full semantic Writer header setup. |
+| Tables | Yellow/white, grayscale, and high-contrast bands; first-row/first-column emphasis; empty-cell fill; integrity report; native repeating header row; Docs API header styling, row banding, even column widths, configurable 0.5–3 pt solid-black first-table borders, and row prevent-overflow | API formatting targets the first top-level table. Complex merged-cell layouts require live verification; this is not full Writer table setup or document-wide border scaling. |
 | Table transformations | Accessible-text conversion; row-text conversion; column-header-labeled text; one paragraph per cell; transpose; two-/three-column reflow | Replacement actions are text-only, limited to supported top-level tables, and do not preserve rich formatting or embedded objects. |
 | Lists | Materialize top-level list items as visible paragraphs with common bullet variants, sequential Arabic/Latin/Roman numbering, and exposed indentation | Native list semantics, restart rules, and advanced numbering formats are not preserved. |
 | Images | Resize oversized inline images; add captions from image descriptions | Floating drawings and text frames are unsupported; caption placement needs review. |
-| Page and layout | US Letter body-margin presets; page breaks before Heading 1 | No paper-size changes, mirrored/bound margins, tablet presets, page-section columns, or reliable keep-with-next behavior. |
+| Page and layout | US Letter and iPad 11-inch page-size presets; US Letter landscape; actual one-/two-/three-column page sections; next-page/continuous section breaks appended at document end; document- and section-specific default headers/footers; page breaks before Heading 1 | Page presets and page columns affect the first document tab. Section breaks append at the end, not at the cursor. Header/footer text is static; first-page/even-page variants and dynamic page-number fields remain unavailable. Row prevent-overflow is not a Writer keep-with-next chain. |
 | Contents and references | Clean native and detected manually typed contents; append $pg; find likely page references; validate markers | Does not regenerate a live TOC or infer true page pagination. |
 | Compatibility | Report paragraphs, lists, text, tables, nested/ragged tables, missing image descriptions, drawings, footnotes, unsupported elements, and header/footer sections | Structural counts do not replace visual and pagination review. |
 
 ## Table conversion safety and boundaries
 
-The compatibility report is non-destructive. Table replacement actions are different: they can remove or replace the source table. The row-text, column-header-labeled, one-paragraph-per-cell, and two-/three-column reflow operations use preflight checks and reject ragged tables or cells containing nested tables, inline images, or drawings before replacement.
+The compatibility report is non-destructive. Table replacement actions are different: they can remove or replace the source table. The row-text, column-header-labeled, one-paragraph-per-cell, transpose, and two-/three-column reflow operations use preflight checks and reject ragged tables or cells containing nested tables, inline images, drawings, hyperlinks, or unsupported embedded elements before replacement. Accessible-text conversion preflights all eligible tables before replacing any. Replacement operations roll back inserted content if source removal fails.
 
 The accepted transformations operate on text from the first top-level table. They do not preserve cell formatting, hyperlinks and inline objects, nested tables, image anchors, or merged-cell semantics. Accessible-text conversion and transpose also have limitations and should be treated as destructive. Reflow creates a replacement table; it does **not** create page-section columns.
 
-The Google Docs add-on does not currently reproduce several Writer workflows, including image-aware row-only list grouping, full row-and-column-header list styling, exact transcriber-note insertion and conditional empty-cell disclosures, repeated table headers, table-cell keep-with-next grouping, configurable border-weight scaling, or image-aware cell styling. See [table conversion boundaries](google-docs-table-boundaries.md) for the detailed comparison and [porting matrix](google-docs-porting-matrix.md) for the wider feature map.
+The Google Docs add-on does not currently reproduce several Writer workflows, including image-aware row-only list grouping, full row-and-column-header list styling, exact transcriber-note insertion and conditional empty-cell disclosures, table-cell keep-with-next grouping, document-wide border-weight scaling, and image-aware cell styling. Repeating table headers are implemented through the Docs API; this does not reproduce the full Writer table workflow. See [table conversion boundaries](google-docs-table-boundaries.md) for the detailed comparison and [porting matrix](google-docs-porting-matrix.md) for the wider feature map.
 
 ## First-document workflow
 
@@ -135,9 +135,16 @@ flowchart TD
 
 ## Known limitations
 
-The current Apps Script/DocumentApp implementation does not provide dependable equivalents for all Writer features. Current gaps include paper dimensions, mirrored margins, tablet page presets, page color/display modes, tab-stop presets, section-break conversion, reliable keep-with-next/keep-lines-together, automatic page-number detection, floating image/text-box conversion, advanced anchoring, full table/list workflows, repeating table headers, true page columns, automatic template attachment, hidden page-number fields, and complete Writer-specific cleanup.
+The Google Docs implementation now uses both DocumentApp and the Advanced Google Docs API. Its remaining boundaries are specific:
 
-Some deferred capabilities may be revisited using the Advanced Google Docs API, but each requires separate implementation design and live-document tests. The current limitations are implementation boundaries, not claims that the Google Docs platform could never support the feature.
+- **Page setup:** US Letter portrait/landscape and iPad 11-inch portrait/landscape presets are implemented. Other tablet sizes, mirrored/bound margins, page-color/display modes, and tab-stop presets are not.
+- **Sections and pagination:** actual one-, two-, and three-column page sections are implemented across the first document tab. Next-page and continuous section breaks can be appended at the end of that tab, not at the current cursor or selection. Reliable keep-with-next/keep-lines-together and automatic page-number detection remain unavailable. First-table row prevent-overflow is a row pagination control, not a Writer keep-with-next chain.
+- **Headers and footers:** static text can be appended to document-level or selected section-specific default header/footer segments. Dynamic page-number fields and distinct first-page/even-page variants are not implemented; the current Docs API createHeader/createFooter request exposes only the DEFAULT type.
+- **Tables:** repeating first-table headers, high-contrast header styling, row banding, even column widths, first-table solid-black borders from 0.5–3 pt, and row prevent-overflow are implemented. These are scoped to the first top-level table where applicable. They do not provide document-wide border scaling, configurable Writer header case/color rules, table-cell keep-with-next grouping, or image-aware cell styling. Complex merged-cell layouts still require live-document verification.
+- **Table/list conversions:** replacement actions remain limited to supported top-level tables and plain text. They do not preserve all formatting, embedded objects, image anchors, nested-table structure, or merged-cell semantics. Image-aware row-only list grouping, full row-and-column-header list styling, and exact transcriber-note/conditional-disclosure workflows remain unavailable.
+- **Graphics and legacy cleanup:** floating image/text-box conversion, automatic text-frame extraction, advanced image anchoring, hidden page-number fields, automatic template attachment, and complete Writer/Word compatibility repair remain unavailable.
+
+The Advanced Google Docs service must be enabled in the Apps Script project, and the Google Docs API must be enabled in its associated Cloud project. Automated tests use a mocked Apps Script runtime; they do not establish live Workspace compatibility. Test all API-backed operations against duplicate documents before production use.
 
 ## Quality control and validation
 
