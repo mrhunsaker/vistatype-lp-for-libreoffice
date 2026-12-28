@@ -964,7 +964,7 @@ run("Docs API applies row banding to each first-table row with row-specific cell
       startIndex: 1, endIndex: 25, table: { tableRows: [
         { tableCells: [{ content: [] }, { content: [] }] },
         { tableCells: [{ content: [] }, { content: [] }] },
-        { tableCells: [{ content: [] }] }
+        { tableCells: [{ columnSpan: 2, content: [] }] }
       ] }
     }] } }
   }] };
@@ -974,5 +974,22 @@ run("Docs API applies row banding to each first-table row with row-specific cell
   assert.equal(requests.length, 3);
   assert.equal(requests[0].updateTableCellStyle.tableRange.tableCellLocation.rowIndex, 0);
   assert.equal(requests[1].updateTableCellStyle.tableRange.tableCellLocation.rowIndex, 1);
-  assert.equal(requests[2].updateTableCellStyle.tableRange.columnSpan, 1);
+  assert.equal(requests[2].updateTableCellStyle.tableRange.columnSpan, 2);
+});
+
+
+run("page-only Docs API actions reject pageless documents before issuing requests", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-pageless" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      documentStyle: { documentFormat: { documentMode: "PAGELESS" } },
+      headers: {}, footers: {}
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.throws(() => context.vtSetPageColumns_(2), /Pages mode/);
+  assert.throws(() => context.vtInsertSectionBreak_("NEXT_PAGE"), /Pages mode/);
+  assert.throws(() => context.vtAppendHeaderFooterText_("header", "Title"), /Pages mode/);
+  assert.equal(activeDocsApiRequests.length, 0);
 });
