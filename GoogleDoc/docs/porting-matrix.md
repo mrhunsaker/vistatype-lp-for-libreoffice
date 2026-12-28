@@ -21,7 +21,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | List materialization | Partial | Top-level body list items become visible bullet paragraphs; indentation is retained where exposed by DocumentApp, but native list semantics and glyph choices are lost. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
 | Publisher $pg references | Partial | Append, candidate scan, and syntax validation; values outside 1–4 digits are flagged. No reliable page mapping or automatic retagging. |
-| Compatibility report | Expanded structural audit | Counts nested/ragged tables, inline images without alt descriptions, and header/footer sections; pagination and floating objects remain manual checks. |
+| Compatibility report | Expanded structural audit | Counts nested/ragged tables, inline images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections; pagination and floating objects remain manual checks. |
 | Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |
 
 ## Planned follow-on work
