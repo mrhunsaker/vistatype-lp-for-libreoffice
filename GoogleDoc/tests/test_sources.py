@@ -32,7 +32,7 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_expected_modules_and_local_docs_exist(self):
         for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs"]:
             self.assertTrue((ROOT / "modules" / name).is_file(), name)
-        for path in ["README.md", "docs/user-guide.md", "docs/porting-matrix.md"]:
+        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md"]:
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_line_spacing_uses_documentapp_multiplier(self):
@@ -54,6 +54,7 @@ class SourceIntegrityTests(unittest.TestCase):
         workflow = (ROOT.parent / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
         self.assertIn("needs: [libreoffice, openoffice, google_docs]", workflow)
         self.assertIn("VistaType-LargePrint-Google-Docs-Addon-", workflow)
+        self.assertIn("CHANGELOG.md", workflow)
         self.assertIn("LargePrintTemplate.ott", workflow)
         self.assertIn("OpenOffice/Python27Version/release/README.txt", workflow)
 
