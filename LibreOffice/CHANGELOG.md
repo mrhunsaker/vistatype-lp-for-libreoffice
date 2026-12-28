@@ -478,3 +478,12 @@ changed in this step; the findings are the work queue.
 - Commit `82cd64c` "use UNO proportional line spacing enum" introduced BUG-001; commit
   "convert paragraph spacing to UNO units" corrected `large_print.py` only (BUG-012 remains
   in `conversions.py`).
+
+## 2026-12-28 — Generated LibreOffice Python API reference
+
+### Added
+- Generated Python API documentation for the LibreOffice conversion, legacy-port, large-print, and Writer utility modules using mkdocstrings.
+- Added the mkdocstrings documentation dependency and matching Zensical/MkDocs plugin configuration and API navigation.
+
+### Validation
+- The consolidated documentation build must pass before this reference is considered release-ready.
