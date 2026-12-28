@@ -241,6 +241,27 @@ function vtDistributeFirstTableColumnsEvenly_(){
  }}]},data.documentId);
  return count+" first-table column(s) set to evenly distributed widths";
 }
+
+function vtSetFirstTableBorderWidth_(width){
+ width=Number(width);
+ if(!isFinite(width)||width<0.5||width>3)throw new Error("Enter a table border width from 0.5 through 3 pt.");
+ var data=vtFirstTableData_();
+ if(!data)return "no top-level table found in the first document tab";
+ var location={index:data.startIndex};
+ if(data.tabId)location.tabId=data.tabId;
+ var border={
+  color:{color:{rgbColor:{red:0,green:0,blue:0}}},
+  width:{magnitude:width,unit:"PT"},
+  dashStyle:"SOLID"
+ };
+ Docs.Documents.batchUpdate({requests:[{updateTableCellStyle:{
+  tableStartLocation:location,
+  tableCellStyle:{borderRight:border,borderLeft:border,borderBottom:border,borderTop:border},
+  fields:"borderRight,borderLeft,borderBottom,borderTop"
+ }}]},data.documentId);
+ return "first table cell borders set to "+width+" pt solid black";
+}
+
 function vtSetFirstTableRowsPreventOverflow_(enabled){
  if(typeof enabled!=="boolean")throw new Error("Row pagination setting must be true or false.");
  var data=vtFirstTableData_();
