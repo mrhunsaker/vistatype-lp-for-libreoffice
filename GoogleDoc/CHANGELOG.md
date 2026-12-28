@@ -1,6 +1,27 @@
 # Google Docs add-on changelog
 
-## Unreleased — row and column-header table conversion
+## Unreleased — Google Docs safety and parity audit
+
+- Enabled the Advanced Google Docs service without expanding beyond the existing `documents.currentonly` scope.
+- Added native pin/unpin actions for the first table's repeating header row using `pinTableHeaderRows`.
+- Added true one-, two-, and three-column page-section actions using `updateSectionStyle`; these affect all sections in the first document tab and remain separate from table reflow.
+- Added US Letter portrait/landscape and iPad 11-inch portrait/landscape page-size presets using `updateDocumentStyle`; the actions set page dimensions and margins on the first document tab.
+- Added mocked Docs API coverage for table start locations, tab-aware requests, pin/unpin behavior, section ranges, column counts, and unavailable-service errors.
+- Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
+- Added mocked coverage for header/footer segment creation and insertion, existing default-footer reuse, section-break request shapes, table-cell ranges, and high-contrast header text styling.
+- Added first-table even-column distribution and row-level prevent-overflow controls using `updateTableColumnProperties` and `updateTableRowStyle`, with mocked request-shape and pageless-document tests.
+- Added repository contribution, code-of-conduct, security, and support policies; issue and pull-request templates; and published documentation navigation to the community guidance.
+- Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
+- Added mocked coverage for header/footer segment creation and insertion, existing footer reuse, section-break request shapes, table-cell ranges, and white-on-dark header text styling.
+
+- Separated large-print typography from page geometry: **Apply large-print styles** now preserves existing margins, while **Prepare document** explicitly applies the documented 0.75-inch body margins.
+- Hardened accessible-text conversion to preflight all eligible top-level tables before changing any of them; nested tables, inline images/drawings, hyperlinks, and unsupported embedded elements stop the action without partial table replacement.
+- Hardened text-only table transformations with rectangularity and embedded-object/hyperlink preflight; transpose also rolls back if replacement-table insertion or source removal fails.
+- Routed one-paragraph-per-cell replacement through the rollback-safe paragraph replacement helper.
+- Corrected cell-text trailing carriage-return normalization.
+- Added regression tests for multi-table preflight, embedded images/drawings, hyperlinks, rich-link elements, and rollback when paragraph styling or source removal fails.
+
+## Previous — row and column-header table conversion
 
 - Added a row-text conversion for the first rectangular top-level table, joining nonempty cells in each row into a plain paragraph.
 - Added a column-header-labeled conversion that emits one text paragraph per data cell and identifies blank values.

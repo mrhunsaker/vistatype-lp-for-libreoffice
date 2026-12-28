@@ -36,6 +36,8 @@ extra:
 
 nav:
   - Home: index.md
+  - Community:
+      - Contributing and project policies: community.md
   - LibreOffice Writer: libreoffice.md
   - Apache OpenOffice Writer: openoffice.md
   - Google Docs Add-on: google-docs.md

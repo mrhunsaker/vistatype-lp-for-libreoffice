@@ -12,6 +12,8 @@ Choose the overview for the application in which you create or edit documents. E
 
 These are three separate products built around a shared purpose. Their packages are not interchangeable, their internal runtimes differ, and a feature in one edition should not be assumed to exist or behave identically in another.
 
+**Contribute to VistaType:** [Contributing guide](community.md) · [Code of Conduct](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/CODE_OF_CONDUCT.md) · [Security policy](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/SECURITY.md) · [Support](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/SUPPORT.md).
+
 ## What is VistaType Large Print?
 
 VistaType Large Print is a document-preparation toolset for creating readable large-print editions of existing documents. It helps authors, transcribers, publishers, educators, organizations, and individuals adapt text for readers with low vision.

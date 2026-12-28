@@ -104,13 +104,21 @@ let activeSelection = null;
 let activeHeader = null;
 let activeFooter = null;
 let activeFootnotes = [];
+let activeDocsApiResource = null;
+let activeDocsApiRequests = [];
+let activeDocsApiGetOptions = null;
+let activeDocsApiSegmentCounter = 0;
 const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+    getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
+  Docs: { Documents: {
+    get: (id, options) => { assert.equal(id, "doc-1"); activeDocsApiGetOptions = options; return activeDocsApiResource; },
+    batchUpdate: (request, id) => { activeDocsApiRequests.push({ request, id }); return { replies: request.requests.map(item => item.createHeader ? { createHeader: { headerId: "header-" + (++activeDocsApiSegmentCounter) } } : item.createFooter ? { createFooter: { footerId: "footer-" + (++activeDocsApiSegmentCounter) } } : {}) }; }
+  } },
   console,
   isFinite,
   Number,
@@ -315,7 +323,7 @@ run("text-only table conversion rejects image content before changing the source
   activeBody = new Body([]);
   const source = activeBody.addTable([["A", "B"]]);
   source.getRow(0).getCell(1).children.push({ getType: () => types.INLINE_IMAGE });
-  assert.throws(() => context.vtTableToColumnText_(), /images.*drawings/);
+  assert.throws(() => context.vtTableToColumnText_(), /inline images/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
@@ -342,7 +350,7 @@ run("row and column-header table conversions reject embedded objects before chan
   activeBody = new Body([]);
   const source = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
   source.getRow(1).getCell(1).children.push({ getType: () => types.INLINE_DRAWING });
-  assert.throws(() => context.vtTableRowsToText_(), /images.*drawings/);
+  assert.throws(() => context.vtTableRowsToText_(), /inline drawings/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
@@ -649,4 +657,389 @@ run("selected text sizing changes only the selected range", () => {
   assert.deepEqual(text.fontSizeRange, { start: 1, end: 3, size: 24 });
   activeSelection = null;
   assert.equal(context.vtSetSelectedTextSize_(18), "select text first; no content changed");
+});
+
+
+run("accessible table conversion preflights all tables and rejects embedded images without partial replacement", () => {
+  activeBody = new Body([]);
+  const first = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
+  const second = activeBody.addTable([["Picture"], ["Chart"]]);
+  second.getRow(1).getCell(0).children.push({ getType: () => types.INLINE_IMAGE });
+  assert.throws(() => context.vtTablesToAccessibleText_(), /inline images/);
+  assert.equal(activeBody.children.length, 2);
+  assert.equal(activeBody.children[0], first);
+  assert.equal(activeBody.children[1], second);
+});
+
+run("transpose rejects nested tables and embedded drawings before changing source", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  source.getRow(0).getCell(0).children.push({ getType: () => types.INLINE_DRAWING });
+  assert.throws(() => context.vtTransposeFirstTable_(), /inline drawings/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+run("table-to-column replacement rolls back inserted paragraphs if source removal fails", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  const remove = activeBody.removeChild.bind(activeBody);
+  activeBody.removeChild = child => {
+    if (child === source) throw new Error("simulated source removal failure");
+    return remove(child);
+  };
+  assert.throws(() => context.vtTableToColumnText_(), /simulated source removal failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+
+run("transpose rolls back its replacement table if source removal fails", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  const remove = activeBody.removeChild.bind(activeBody);
+  activeBody.removeChild = child => {
+    if (child === source) throw new Error("simulated transpose removal failure");
+    return remove(child);
+  };
+  assert.throws(() => context.vtTransposeFirstTable_(), /simulated transpose removal failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+
+run("text-only table conversions reject linked text before dropping hyperlink targets", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Link label"]]);
+  const linked = new LinkedText("Link label", "https://example.test/");
+  source.getRow(0).getCell(0).children.push(linked);
+  assert.throws(() => context.vtTableToColumnText_(), /hyperlinks/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+run("text-only table conversions reject unknown rich elements before source replacement", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Smart chip"]]);
+  source.getRow(0).getCell(0).children.push({ getType: () => "RICH_LINK" });
+  assert.throws(() => context.vtTableRowsToText_(), /unsupported embedded elements/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+
+run("row-text replacement rolls back a paragraph when styling fails after insertion", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"]]);
+  const insert = activeBody.insertParagraph.bind(activeBody);
+  activeBody.insertParagraph = (index, value) => {
+    const paragraph = insert(index, value);
+    paragraph.setSpacingAfter = () => { throw new Error("simulated paragraph styling failure"); };
+    return paragraph;
+  };
+  assert.throws(() => context.vtTableRowsToText_(), /simulated paragraph styling failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+run("accessible-text conversion rolls back paragraphs when styling fails after insertion", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Name"], ["Ada"]]);
+  const insert = activeBody.insertParagraph.bind(activeBody);
+  activeBody.insertParagraph = (index, value) => {
+    const paragraph = insert(index, value);
+    paragraph.setSpacingAfter = () => { throw new Error("simulated paragraph styling failure"); };
+    return paragraph;
+  };
+  assert.throws(() => context.vtTablesToAccessibleText_(), /simulated paragraph styling failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+
+run("repeat-header action pins the first top-level table header through Docs API", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-1" },
+    documentTab: { body: { content: [
+      { startIndex: 0, endIndex: 1, sectionBreak: {} },
+      { startIndex: 1, endIndex: 12, table: { tableRows: [{}, {}] } }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtPinFirstTableHeaderRows_(1), "first table header row will repeat across pages");
+  assert.equal(activeDocsApiGetOptions.includeTabsContent, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0])), {
+    id: "doc-1",
+    request: { requests: [{
+      pinTableHeaderRows: {
+        tableStartLocation: { index: 1, tabId: "tab-1" },
+        pinnedHeaderRowsCount: 1
+      }
+    }] }
+  });
+});
+
+run("repeat-header action unpins rows and reports when no top-level table exists", () => {
+  activeDocsApiResource = { body: { content: [
+    { startIndex: 0, endIndex: 1, sectionBreak: {} },
+    { startIndex: 1, endIndex: 20, table: {} }
+  ] } };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtPinFirstTableHeaderRows_(0), "first table header row is no longer pinned");
+  assert.equal(activeDocsApiRequests[0].request.requests[0].pinTableHeaderRows.pinnedHeaderRowsCount, 0);
+  activeDocsApiResource = { body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] } };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtPinFirstTableHeaderRows_(1), "no top-level table found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
+run("true page-column actions update every section in the first document tab", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-2" },
+    documentTab: { body: { content: [
+      { startIndex: 0, endIndex: 1, sectionBreak: {} },
+      { startIndex: 1, endIndex: 80, paragraph: {} }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPageColumns_(2), "2 page columns applied to all sections in the first document tab");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateSectionStyle: {
+      range: { startIndex: 0, endIndex: 80, tabId: "tab-2" },
+      sectionStyle: {
+        columnProperties: [
+          { paddingEnd: { magnitude: 18, unit: "PT" } },
+          { paddingEnd: { magnitude: 18, unit: "PT" } }
+        ],
+        columnSeparatorStyle: "NONE"
+      },
+      fields: "columnProperties,columnSeparatorStyle"
+    }
+  });
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPageColumns_(1), "1 page column applied to all sections in the first document tab");
+  assert.equal(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties.length, 0);
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPageColumns_(3), "3 page columns applied to all sections in the first document tab");
+  assert.equal(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties.length, 3);
+  assert.throws(() => context.vtSetPageColumns_(4), /one, two, or three/);
+});
+
+run("Advanced Docs API helpers fail clearly when the service is unavailable", () => {
+  const service = context.Docs;
+  context.Docs = undefined;
+  assert.throws(() => context.vtPinFirstTableHeaderRows_(1), /Advanced Google Docs service is unavailable/);
+  context.Docs = service;
+});
+
+
+run("page-size preset applies US Letter dimensions and margins through updateDocumentStyle", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-size" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      documentStyle: { documentFormat: { documentMode: "PAGES" } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPagePreset_("letter075"), "US Letter with 0.75-inch margins applied to the first document tab");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateDocumentStyle: {
+      documentStyle: {
+        pageSize: { width: { magnitude: 612, unit: "PT" }, height: { magnitude: 792, unit: "PT" } },
+        marginTop: { magnitude: 54, unit: "PT" },
+        marginBottom: { magnitude: 54, unit: "PT" },
+        marginLeft: { magnitude: 54, unit: "PT" },
+        marginRight: { magnitude: 54, unit: "PT" }
+      },
+      fields: "pageSize,marginTop,marginBottom,marginLeft,marginRight",
+      tabId: "tab-size"
+    }
+  });
+});
+
+run("page-size presets support landscape and tablet dimensions and reject pageless documents", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-size" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      documentStyle: { documentFormat: { documentMode: "PAGES" } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  context.vtSetPagePreset_("letterLandscape");
+  const landscape = activeDocsApiRequests[0].request.requests[0].updateDocumentStyle.documentStyle.pageSize;
+  assert.equal(landscape.width.magnitude, 792);
+  assert.equal(landscape.height.magnitude, 612);
+  activeDocsApiRequests = [];
+  context.vtSetPagePreset_("ipad11Portrait");
+  const tablet = activeDocsApiRequests[0].request.requests[0].updateDocumentStyle.documentStyle;
+  assert.equal(tablet.pageSize.width.magnitude, 6.21 * 72);
+  assert.equal(tablet.pageSize.height.magnitude, 8.94 * 72);
+  assert.equal(tablet.marginTop.magnitude, 14.4);
+  assert.throws(() => context.vtSetPagePreset_("unknown"), /Unknown page preset/);
+  activeDocsApiResource.tabs[0].documentTab.documentStyle.documentFormat.documentMode = "PAGELESS";
+  activeDocsApiRequests = [];
+  assert.throws(() => context.vtSetPagePreset_("letter1"), /Pages mode/);
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
+
+run("Docs API creates a default header and inserts text into the returned segment", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-hf" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      headers: {}, footers: {}
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtAppendHeaderFooterText_("header", "VistaType — Large Print"), "text appended to the document header");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), { createHeader: { type: "DEFAULT" } });
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[1].request.requests[0])), {
+    insertText: { endOfSegmentLocation: { segmentId: "header-1", tabId: "tab-hf" }, text: "VistaType — Large Print\n" }
+  });
+});
+
+run("Docs API appends footer text to an existing footer without creating a duplicate", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-hf" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      headers: {}, footers: { "existing-footer": { content: [] } }, documentStyle: { defaultFooterId: "existing-footer" }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtAppendHeaderFooterText_("footer", "Draft copy"), "text appended to the document footer");
+  assert.equal(activeDocsApiRequests.length, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    insertText: { endOfSegmentLocation: { segmentId: "existing-footer", tabId: "tab-hf" }, text: "Draft copy\n" }
+  });
+  assert.throws(() => context.vtAppendHeaderFooterText_("footer", "   "), /Enter the text/);
+  assert.throws(() => context.vtAppendHeaderFooterText_("firstPageHeader", "Title"), /Choose header or footer/);
+});
+
+run("Docs API appends next-page and continuous section breaks to the first tab", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-sections" },
+    documentTab: { body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtInsertSectionBreak_("NEXT_PAGE"), /next-page/);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    insertSectionBreak: { endOfSegmentLocation: { tabId: "tab-sections" }, sectionType: "NEXT_PAGE" }
+  });
+  assert.match(context.vtInsertSectionBreak_("CONTINUOUS"), /continuous/);
+  assert.equal(activeDocsApiRequests[1].request.requests[0].insertSectionBreak.sectionType, "CONTINUOUS");
+  assert.throws(() => context.vtInsertSectionBreak_("ODD_PAGE"), /next-page or continuous/);
+});
+
+run("Docs API formats the first table header with cell styles and accessible text contrast", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-table" },
+    documentTab: { body: { content: [{
+      startIndex: 1, endIndex: 15, table: { tableRows: [{
+        tableCells: [
+          { content: [{ startIndex: 2, endIndex: 5 }] },
+          { content: [{ startIndex: 6, endIndex: 10 }] }
+        ]
+      }, { tableCells: [{ content: [] }, { content: [] }] }] }
+    }, { startIndex: 15, endIndex: 16, paragraph: {} }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtFormatFirstTableHeaderApi_(), /high-contrast/);
+  const requests = activeDocsApiRequests[0].request.requests;
+  assert.equal(requests.length, 3);
+  assert.equal(requests[0].updateTableCellStyle.tableRange.rowSpan, 1);
+  assert.equal(requests[0].updateTableCellStyle.tableRange.columnSpan, 2);
+  assert.equal(requests[0].updateTableCellStyle.tableCellStyle.contentAlignment, "MIDDLE");
+  assert.equal(requests[1].updateTextStyle.textStyle.bold, true);
+  assert.equal(requests[1].updateTextStyle.range.tabId, "tab-table");
+  assert.equal(requests[2].updateTextStyle.textStyle.foregroundColor.color.rgbColor.green, 1);
+});
+
+run("Docs API applies row banding to each first-table row with row-specific cell counts", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-table" },
+    documentTab: { body: { content: [{
+      startIndex: 1, endIndex: 25, table: { tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ tableCellStyle: { columnSpan: 2 }, content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtBandFirstTableRowsApi_(), /3 table row/);
+  const requests = activeDocsApiRequests[0].request.requests;
+  assert.equal(requests.length, 3);
+  assert.equal(requests[0].updateTableCellStyle.tableRange.tableCellLocation.rowIndex, 0);
+  assert.equal(requests[1].updateTableCellStyle.tableRange.tableCellLocation.rowIndex, 1);
+  assert.equal(requests[2].updateTableCellStyle.tableRange.columnSpan, 2);
+});
+
+
+run("page-only Docs API actions reject pageless documents before issuing requests", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-pageless" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      documentStyle: { documentFormat: { documentMode: "PAGELESS" } },
+      headers: {}, footers: {}
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.throws(() => context.vtSetPageColumns_(2), /Pages mode/);
+  assert.throws(() => context.vtInsertSectionBreak_("NEXT_PAGE"), /Pages mode/);
+  assert.throws(() => context.vtAppendHeaderFooterText_("header", "Title"), /Pages mode/);
+  activeDocsApiResource.tabs[0].documentTab.body.content[0].table = { tableRows: [{ tableCells: [{ content: [] }] }] };
+  assert.throws(() => context.vtSetFirstTableRowsPreventOverflow_(true), /Pages mode/);
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
+
+run("Docs API distributes first-table columns evenly", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-columns" },
+    documentTab: { body: { content: [{
+      startIndex: 4, endIndex: 30, table: { columns: 3, tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }, { content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtDistributeFirstTableColumnsEvenly_(), /3 first-table column/);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateTableColumnProperties: {
+      tableStartLocation: { index: 4, tabId: "tab-columns" },
+      columnIndices: [0, 1, 2],
+      tableColumnProperties: { widthType: "EVENLY_DISTRIBUTED" },
+      fields: "widthType"
+    }
+  });
+});
+
+run("Docs API can prevent first-table rows from splitting across pages", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-rows" },
+    documentTab: { body: { content: [{
+      startIndex: 7, endIndex: 32, table: { columns: 2, tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ content: [] }, { content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtSetFirstTableRowsPreventOverflow_(true), /will not split/);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateTableRowStyle: {
+      tableStartLocation: { index: 7, tabId: "tab-rows" },
+      rowIndices: [0, 1],
+      tableRowStyle: { preventOverflow: true },
+      fields: "preventOverflow"
+    }
+  });
+  activeDocsApiRequests = [];
+  assert.match(context.vtSetFirstTableRowsPreventOverflow_(false), /may split/);
+  assert.equal(activeDocsApiRequests[0].request.requests[0].updateTableRowStyle.tableRowStyle.preventOverflow, false);
 });
