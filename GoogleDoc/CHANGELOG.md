@@ -7,6 +7,8 @@
 - Added true one-, two-, and three-column page-section actions using `updateSectionStyle`; these affect all sections in the first document tab and remain separate from table reflow.
 - Added US Letter portrait/landscape and iPad 11-inch portrait/landscape page-size presets using `updateDocumentStyle`; the actions set page dimensions and margins on the first document tab.
 - Added mocked Docs API coverage for table start locations, tab-aware requests, pin/unpin behavior, section ranges, column counts, and unavailable-service errors.
+- Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
+- Added mocked coverage for header/footer segment creation and insertion, existing footer reuse, section-break request shapes, table-cell ranges, and white-on-dark header text styling.
 
 - Separated large-print typography from page geometry: **Apply large-print styles** now preserves existing margins, while **Prepare document** explicitly applies the documented 0.75-inch body margins.
 - Hardened accessible-text conversion to preflight all eligible top-level tables before changing any of them; nested tables, inline images/drawings, hyperlinks, and unsupported embedded elements stop the action without partial table replacement.
