@@ -362,3 +362,21 @@ To remove VistaType: Tools > Extension Manager, select it, choose Remove.
 # Reporting a problem
 
 Open an issue at github.com/mrhunsaker/vistatype-lp-for-libreoffice. Include your OpenOffice version, operating system, the command, and the full error text. Do not attach documents you are not allowed to share.
+
+
+## First-document workflow and validation decision
+
+```mermaid
+flowchart TD
+ A[Open source document] --> B[Save a copy]
+ B --> C{Need page geometry adjustment?}
+ C -->|Yes| D[Set page size and margins]
+ C -->|No| E[Select target print size]
+ D --> E
+ E --> F[Run Do everything]
+ F --> G[Inspect page-number candidates, headings, tables and images]
+ G --> H[Save and export PDF]
+ H --> I{Tested in Apache OpenOffice itself?}
+ I -->|No| J[Keep status experimental; record issue]
+ I -->|Yes| K[Review output and report validation evidence]
+```
