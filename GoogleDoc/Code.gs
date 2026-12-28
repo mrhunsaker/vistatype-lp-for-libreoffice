@@ -21,7 +21,15 @@ function onHomepage(e){
   .addWidget(vtButton_("US Letter page · 0.5 inch margins","pageLetterHalfInch")).addWidget(vtButton_("Insert page breaks before Heading 1","pageBreaksBeforeHeading1")).addWidget(vtButton_("Resize oversized images","graphicsResize"))
   .addWidget(vtButton_("Insert captions from image descriptions","graphicsShowDescriptions"))
   .addWidget(vtButton_("Set all sections to 2 page columns","pageSetTwoColumns")).addWidget(vtButton_("Set all sections to 3 page columns","pageSetThreeColumns")).addWidget(vtButton_("Restore 1 page column","pageSetOneColumn"))
-  .addWidget(vtButton_("US Letter landscape","pageSetLetterLandscape")).addWidget(vtButton_("iPad 11-inch portrait","pageSetIpad11Portrait")).addWidget(vtButton_("iPad 11-inch landscape","pageSetIpad11Landscape"));
+  .addWidget(vtButton_("US Letter landscape","pageSetLetterLandscape")).addWidget(vtButton_("iPad 11-inch portrait","pageSetIpad11Portrait")).addWidget(vtButton_("iPad 11-inch landscape","pageSetIpad11Landscape"))
+  .addWidget(CardService.newTextInput().setFieldName("headerText").setTitle("Header text to append"))
+  .addWidget(vtButton_("Append text to document header","docsAppendHeader"))
+  .addWidget(CardService.newTextInput().setFieldName("footerText").setTitle("Footer text to append"))
+  .addWidget(vtButton_("Append text to document footer","docsAppendFooter"))
+  .addWidget(vtButton_("Append next-page section break","docsAppendNextPageSection"))
+  .addWidget(vtButton_("Append continuous section break","docsAppendContinuousSection"))
+  .addWidget(vtButton_("Style first table header with high contrast","docsStyleTableHeader"))
+  .addWidget(vtButton_("Band first table rows using Docs API","docsBandTableRows"));
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
   .addWidget(CardService.newTextInput().setFieldName("pageNumber").setTitle("Print page number"))
   .addWidget(vtButton_("Append $pg marker","refPagesTagParagraph")).addWidget(vtButton_("Find likely page references","refPagesFindCandidates"))
@@ -63,3 +71,10 @@ function pageSetThreeColumns(e){return vtRun_("Three-column page layout",functio
 function pageSetLetterLandscape(e){return vtRun_("US Letter landscape page preset",function(){return vtSetPagePreset_("letterLandscape");});}
 function pageSetIpad11Portrait(e){return vtRun_("iPad 11-inch portrait page preset",function(){return vtSetPagePreset_("ipad11Portrait");});}
 function pageSetIpad11Landscape(e){return vtRun_("iPad 11-inch landscape page preset",function(){return vtSetPagePreset_("ipad11Landscape");});}
+
+function docsAppendHeader(e){return vtRun_("Document header",function(){return vtAppendHeaderFooterText_("header",vtInput_(e,"headerText",""));});}
+function docsAppendFooter(e){return vtRun_("Document footer",function(){return vtAppendHeaderFooterText_("footer",vtInput_(e,"footerText",""));});}
+function docsAppendNextPageSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("NEXT_PAGE");});}
+function docsAppendContinuousSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("CONTINUOUS");});}
+function docsStyleTableHeader(e){return vtRun_("Table header formatting",vtFormatFirstTableHeaderApi_);}
+function docsBandTableRows(e){return vtRun_("Table row banding",vtBandFirstTableRowsApi_);}
