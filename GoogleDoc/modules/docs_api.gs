@@ -85,6 +85,7 @@ function vtSetPagePreset_(key){
 
 
 function vtAppendHeaderFooterText_(kind,text){
+ if(kind!=="header"&&kind!=="footer")throw new Error("Choose header or footer.");
  text=String(text||"").trim();
  if(!text)throw new Error("Enter the text to add to the "+kind+".");
  var resource=vtDocsApiDocumentBody_(),style=resource.documentTab&&resource.documentTab.documentStyle||{},segmentId=kind==="header"?style.defaultHeaderId:style.defaultFooterId;
