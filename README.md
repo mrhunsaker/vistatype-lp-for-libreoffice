@@ -4,11 +4,14 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 
 **Choose the integration that matches the document editor you use.** LibreOffice Writer, Apache OpenOffice Writer, and Google Docs are maintained as three separate platform integrations. Their packages, runtimes, installation procedures, and feature coverage differ.
 
-- **Documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
-- **LibreOffice user guide:** [HTML/Markdown guide](LibreOffice/docs/user-guide.md) · [ODT guide](LibreOffice/docs/VistaType-Users-Guide.odt)
-- **LibreOffice project overview:** [LibreOffice/README.md](LibreOffice/README.md)
-- **Apache OpenOffice users:** see [Apache OpenOffice](#apache-openoffice) below
-- **Google Docs users:** see the separate [Google Docs add-on](#google-docs) below
+**Choose your platform — documentation and user guides:**
+
+| LibreOffice Writer | Apache OpenOffice Writer | Google Docs |
+|---|---|---|
+| [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/libreoffice/) · [User guide](LibreOffice/docs/user-guide.md) | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/openoffice/) · [User guide](OpenOffice/Python27Version/docs/user-guide.md) | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/google-docs/) · [User guide](GoogleDoc/docs/user-guide.md) |
+
+- **Unified documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
+- **Release downloads:** https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases
 
 ## What is included
 
