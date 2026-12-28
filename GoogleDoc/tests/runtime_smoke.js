@@ -129,10 +129,12 @@ run("compatibility report identifies nested and ragged tables and header/footer 
   const outer = activeBody.addTable([["Outer"]]);
   const cell = outer.getRow(0).getCell(0);
   cell.children.push(new Table([["Nested"]], cell));
+  activeBody.children.push({ getType: () => types.INLINE_IMAGE, asInlineImage: () => ({ getAltDescription: () => "" }) });
   activeHeader = {};
   activeFooter = null;
   const report = context.vtCompatibilityReport_();
   assert.match(report, /3 tables \(1 nested; 1 ragged\)/);
+  assert.match(report, /1 inline images \(1 without alt descriptions\)/);
   assert.match(report, /1 header section\(s\), 0 footer section\(s\)/);
   activeHeader = null;
 });
