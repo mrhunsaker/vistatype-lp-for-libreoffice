@@ -26,6 +26,11 @@ function onHomepage(e){
   .addWidget(vtButton_("Append text to document header","docsAppendHeader"))
   .addWidget(CardService.newTextInput().setFieldName("footerText").setTitle("Footer text to append"))
   .addWidget(vtButton_("Append text to document footer","docsAppendFooter"))
+  .addWidget(CardService.newTextInput().setFieldName("sectionNumber").setTitle("Section number (1 = first section)"))
+  .addWidget(CardService.newTextInput().setFieldName("sectionHeaderText").setTitle("Section-specific header text"))
+  .addWidget(vtButton_("Append text to section header","docsAppendSectionHeader"))
+  .addWidget(CardService.newTextInput().setFieldName("sectionFooterText").setTitle("Section-specific footer text"))
+  .addWidget(vtButton_("Append text to section footer","docsAppendSectionFooter"))
   .addWidget(vtButton_("Append next-page section break","docsAppendNextPageSection"))
   .addWidget(vtButton_("Append continuous section break","docsAppendContinuousSection"))
   .addWidget(vtButton_("Style first table header with high contrast","docsStyleTableHeader"))
@@ -77,6 +82,8 @@ function pageSetIpad11Landscape(e){return vtRun_("iPad 11-inch landscape page pr
 
 function docsAppendHeader(e){return vtRun_("Document header",function(){return vtAppendHeaderFooterText_("header",vtInput_(e,"headerText",""));});}
 function docsAppendFooter(e){return vtRun_("Document footer",function(){return vtAppendHeaderFooterText_("footer",vtInput_(e,"footerText",""));});}
+function docsAppendSectionHeader(e){return vtRun_("Section header",function(){return vtAppendSectionHeaderFooterText_("header",vtInput_(e,"sectionNumber",""),vtInput_(e,"sectionHeaderText",""));});}
+function docsAppendSectionFooter(e){return vtRun_("Section footer",function(){return vtAppendSectionHeaderFooterText_("footer",vtInput_(e,"sectionNumber",""),vtInput_(e,"sectionFooterText",""));});}
 function docsAppendNextPageSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("NEXT_PAGE");});}
 function docsAppendContinuousSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("CONTINUOUS");});}
 function docsStyleTableHeader(e){return vtRun_("Table header formatting",vtFormatFirstTableHeaderApi_);}
