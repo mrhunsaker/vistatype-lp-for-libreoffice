@@ -20,6 +20,7 @@ nav = [
     { "Toolbar extension" = "toolbar.md" },
     { "Macro reference" = "macros.md" },
     { "API reference" = [
+      { "Generated Python API" = "api/python.md" },
       { "Conversion functions" = "api/conversions.md" },
       { "Ported legacy routines" = "api/legacy-ports.md" },
       { "Large-print layout" = "api/large-print.md" }
@@ -72,3 +73,16 @@ pymdownx.superfences.custom_fences = [
 ]
 
 [project.plugins.search]
+
+[project.plugins.mkdocstrings]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["python"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+members_order = "source"
+show_source = true
+show_signature_annotations = true
+separate_signature = true
+filters = ["!^_"]
