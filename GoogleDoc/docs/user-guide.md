@@ -117,3 +117,21 @@ Every pushed Git tag (regardless of whether its name starts with `v`) runs the G
 
 ## License
 GPL-3.0-or-later. See the repository-root LICENSE.
+
+
+## Safety and action decision flow
+
+```mermaid
+flowchart TD
+ A[Choose source Google Doc] --> B[Make a copy]
+ B --> C[Open VistaType side panel]
+ C --> D{Action changes document structure?}
+ D -->|No| E[Run selected formatting or cleanup action]
+ D -->|Yes| F[Check compatibility and action boundaries]
+ F --> G{Table and embedded content supported?}
+ G -->|No| H[Do not run replacement action]
+ G -->|Yes| I[Run action on the copy]
+ E --> J[Inspect complete document]
+ I --> J
+ J --> K[Export PDF and check pagination]
+```
