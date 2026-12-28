@@ -39,7 +39,9 @@ The Writer workflows distinguish inline graphics from anchored graphics and appl
 
 ### True page columns
 
-Writer's “table to column text” command first emits one paragraph per cell; page-section column layout is a separate operation. Google Docs' new two-/three-column reflow commands instead create a replacement table with two or three cells per row. They do not set page-section columns or create section boundaries. Page columns must not be inferred from the action names.
+The add-on now exposes separate **Set all sections to 2 page columns**, **Set all sections to 3 page columns**, and **Restore 1 page column** actions. These use the Advanced Google Docs API `updateSectionStyle` request and actual `SectionStyle.columnProperties`; they change page-section layout across all sections in the first document tab. They do not create section breaks or target only the current selection.
+
+The table reflow actions remain different: they create a replacement table with two or three cells per row. They do not create page columns. Do not infer page-column behavior from the table reflow action names.
 
 ### Other Writer table controls
 
@@ -57,7 +59,7 @@ Some table formatting can be approximated with basic Google Docs cell background
 
 ## API and validation boundary
 
-DocumentApp provides basic table, paragraph, text, and inline-image operations. It does not provide dependable equivalents for all UNO Writer properties and conversion orchestration. Some deferred controls may be achievable with the Advanced Google Docs API or a different document-processing architecture. No such implementation is included in this release.
+DocumentApp provides basic table, paragraph, text, and inline-image operations. The Advanced Google Docs API is now used for repeating table headers and section columns, but it does not reproduce all UNO Writer properties and conversion orchestration. Other deferred controls may be achievable through additional API requests or a different document-processing architecture; each requires implementation and live-document tests.
 
 Before marking a deferred feature implemented, require:
 1. A documented mapping from the Writer operation to Google Docs document structures and API requests.
