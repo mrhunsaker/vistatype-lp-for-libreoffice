@@ -61,3 +61,21 @@ LibreOffice changes are not automatically inherited. Shared behavior is ported a
 - [OpenOffice project README](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/README.md)
 - [Python 2.7 port developer README](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/README.md)
 - [Release downloads](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases)
+
+
+## First-document workflow
+
+```mermaid
+flowchart TD
+ A[Open source document] --> B[Save a copy]
+ B --> C{Change page size or margins?}
+ C -->|Yes| D[Set page geometry]
+ C -->|No| E[Choose target print size]
+ D --> E
+ E --> F[Run Do everything]
+ F --> G[Review page-number candidates and formatting]
+ G --> H[Save and export PDF]
+ H --> I{Validated in Apache OpenOffice?}
+ I -->|No| J[Record issue; treat result as experimental]
+ I -->|Yes| K[Continue document review]
+```
