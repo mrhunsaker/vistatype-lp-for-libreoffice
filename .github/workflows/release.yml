@@ -148,6 +148,7 @@ jobs:
           (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" Code.gs modules appsscript.json README.md CHANGELOG.md docs/user-guide.md docs/porting-matrix.md tools/build_assets.py)
           unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "appsscript.json"
           unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "modules/compatibility.gs"
+          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "modules/docs_api.gs"
       - uses: actions/upload-artifact@v4
         with:
           name: google-docs
@@ -196,6 +197,7 @@ jobs:
           unzip -Z1 "$zip" | grep -Fxq "Code.gs"
           unzip -Z1 "$zip" | grep -Fxq "CHANGELOG.md"
           unzip -Z1 "$zip" | grep -Fxq "modules/compatibility.gs"
+          unzip -Z1 "$zip" | grep -Fxq "modules/docs_api.gs"
           unzip -Z1 "$zip" | grep -Fxq "docs/porting-matrix.md"
           unzip -Z1 "$zip" | grep -Fxq "tools/build_assets.py"
 
