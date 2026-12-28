@@ -74,3 +74,40 @@ function vtReflowTable_(requestedColumns){
  }
  return "table reflowed to "+requestedColumns+" columns; "+values.length+" text cells retained";
 }
+
+function vtReplaceFirstTableWithParagraphs_(source,lines){
+ var inserted=[];
+ try{
+  for(var i=0;i<lines.length;i++)inserted.push(source.body.insertParagraph(source.index+i,lines[i]).setSpacingAfter(6));
+  source.body.removeChild(source.table);
+ }catch(err){
+  for(var j=inserted.length-1;j>=0;j--){try{source.body.removeChild(inserted[j]);}catch(ignore){}}
+  throw err;
+ }
+ return inserted.length;
+}
+function vtTableRowsToText_(){
+ var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
+ var matrix=vtTableTextMatrix_(source.table),lines=[];
+ matrix.forEach(function(row){
+  var parts=row.map(function(value){return value.trim();}).filter(function(value){return value.length>0;});
+  if(parts.length)lines.push(parts.join(" — "));
+ });
+ if(!lines.length)return "table contains no nonempty rows; no content changed";
+ var n=vtReplaceFirstTableWithParagraphs_(source,lines);
+ return n+" row paragraphs created; empty cells omitted";
+}
+function vtTableHeaderRowsToText_(){
+ var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
+ var matrix=vtTableTextMatrix_(source.table);
+ if(matrix.length<2)throw new Error("A header row and at least one data row are required; no content changed.");
+ var headers=matrix[0].map(function(value,index){return value.trim()||("Column "+(index+1));}),lines=[];
+ for(var r=1;r<matrix.length;r++){
+  for(var c=0;c<headers.length;c++){
+   var value=matrix[r][c].trim();
+   lines.push(c===0?headers[c]+": "+(value||"(blank)"):headers[c]+": "+(value||"(blank)"));
+  }
+ }
+ var n=vtReplaceFirstTableWithParagraphs_(source,lines);
+ return n+" header-labeled cell paragraphs created; empty cells identified";
+}
