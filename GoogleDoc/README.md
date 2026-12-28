@@ -1,6 +1,6 @@
 # VistaType Large Print — Google Docs Add-on
 
-This directory contains the native Google Apps Script implementation for Google Docs. It is a separate adapter: LibreOffice UNO/Python scripts cannot run inside Google Docs.
+This directory is a separate VistaType product adapter for Google Docs, implemented with Google Apps Script and the Google Docs document model. It is not part of the LibreOffice or Apache OpenOffice extension: UNO/Python code cannot run inside Google Docs, and the Google Docs add-on has its own source package, deployment process, documentation, and release assets.
 
 ## Contents
 - Code.gs — Workspace add-on card, user actions, and operation dispatch.
@@ -8,7 +8,7 @@ This directory contains the native Google Apps Script implementation for Google 
 - appsscript.json — Docs add-on manifest and minimum OAuth scopes.
 - docs/user-guide.md — complete end-user guide.
 - CHANGELOG.md — implementation and audit history.
-- tools/build_assets.py — generates the editable user-guide DOCX and starter-template DOCX.
+- tools/build_assets.py — generates the editable user-guide DOCX and starter-template DOCX; the tag-release workflow also converts the guide to PDF.
 - tests/ — source-integrity checks, mocked Apps Script runtime smoke tests, and build-asset tests.
 
 ## Feature coverage
@@ -16,7 +16,9 @@ This directory contains the native Google Apps Script implementation for Google 
 |---|---|
 | Large-print conversion and style sizes | Body size 14–42 pt; heading hierarchy and VistaType colors |
 | Cleanup spaces, tabs, punctuation, dashes, fractions | Conservative regex cleanup; preserves blank paragraphs and tab stops unless tab conversion is explicitly requested |
-| Hyperlinks | Replace link text with URL; remove hyperlink formatting; white-text cleanup |
+| Hyperlinks | Show addresses as plain text or as clickable URL text; remove hyperlink formatting; white-text cleanup |
+| Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
+| Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, explicit page breaks before Heading 1, margin presets |
 | Page layout | Letter margin presets only; page dimensions and mirrored margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
@@ -40,12 +42,12 @@ The release ZIP is source code, not a Marketplace installation. Marketplace publ
 python3 -m pip install python-docx
 python3 GoogleDoc/tools/build_assets.py --output-dir /tmp/vistatype-google-docs
 ~~~
-The script creates VistaType-Google-Docs-User-Guide.docx and VistaType-Google-Docs-Template.docx. The Google Docs CI workflow also publishes these generated DOCX files as a downloadable workflow artifact when its checks run. The release workflow converts the guide DOCX to PDF.
+The script creates `VistaType-Google-Docs-User-Guide.docx` and `VistaType-Google-Docs-Template.docx`. The Google Docs CI workflow publishes both as a workflow artifact. On every pushed Git tag, the release workflow independently runs the Apps Script checks, regenerates both DOCX files, converts the user guide to PDF, packages the add-on source, and publishes the source ZIP, PDF guide, editable DOCX guide, starter-template DOCX, and SHA-256 checksums as GitHub Release assets. Tag names do not need a `v` prefix.
 
 ## Important API boundaries
-The add-on uses the Apps Script DocumentApp API and works on the whole document body, not the current selection. Some operations replace structures (table-to-text, transpose, list materialization); use a copy first. DocumentApp does not expose dependable paper-size, mirrored-margin, pagination, floating drawing, text-box, or all paragraph-keep controls. These are documented as limitations rather than silently approximated.
+The add-on primarily works on the document body. The selected-text-size action is selection-aware and applies only to the current text range; most other actions are document-level. Some operations replace structures (table-to-text, transpose, list materialization); use a copy first. DocumentApp does not expose dependable paper-size, mirrored-margin, pagination, floating drawing, text-box, or all paragraph-keep controls. These are documented as limitations rather than silently approximated.
 
-The code has not been run inside a live Google Workspace account. Validate a test deployment against representative documents before production use.
+The code has not been run inside a live Google Workspace account. CI validates syntax, mocked behavior, source integrity, and generated release documents, but does not deploy or authorize the add-on in a user's account. Validate a test deployment against representative documents before production use.
 
 ## License
 GPL-3.0-or-later; see the repository-root LICENSE.
