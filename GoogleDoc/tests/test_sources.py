@@ -50,6 +50,13 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn(r"replace(/[\s\u00A0]/g", tables)
         self.assertIn(r"/\$pg(?:\s+", references)
 
+    def test_release_workflow_keeps_all_three_product_assets(self):
+        workflow = (ROOT.parent / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+        self.assertIn("needs: [libreoffice, openoffice, google_docs]", workflow)
+        self.assertIn("VistaType-LargePrint-Google-Docs-Addon-", workflow)
+        self.assertIn("LargePrintTemplate.ott", workflow)
+        self.assertIn("OpenOffice/Python27Version/release/README.txt", workflow)
+
     def test_readme_describes_port_as_in_progress(self):
         readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
         self.assertIn("Google Docs port is an **active native Apps Script implementation in progress**", readme)
