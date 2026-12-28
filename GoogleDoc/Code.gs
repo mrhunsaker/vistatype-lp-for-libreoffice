@@ -53,6 +53,7 @@ function onHomepage(e){
   .addWidget(vtButton_("Distribute first table columns evenly","docsDistributeTableColumns"))
   .addWidget(CardService.newTextInput().setFieldName("tableBorderWidth").setTitle("First-table border width (0.5–3 pt)"))
   .addWidget(vtButton_("Set first-table border width","docsSetTableBorderWidth"))
+  .addWidget(vtButton_("Set all table border widths","docsSetAllTableBorderWidths"))
   .addWidget(vtButton_("Keep first table rows intact across pages","docsKeepTableRowsTogether"))
   .addWidget(vtButton_("Allow first table rows to split","docsAllowTableRowsToSplit"));
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
