@@ -17,11 +17,12 @@
   ],
   "last_known_repository_state": {
     "base_branch": "main",
-    "main_commit": "543c24b330eb241ced55d4aba2225346249e8c34",
+    "main_commit": "1f453c4c9361fa0c98086b69219a5873cfdbe938",
     "working_branch": "feat/google-docs-addon-parity",
-    "working_branch_state": "Clean and reset to the same commit as main; no speculative changes remain.",
+    "working_branch_state": "Implementation commits are present; this branch was created before the latest main commit containing the continuity JSON, so the handoff file is being added/updated on the feature branch.",
     "pull_request_created_for_this_task": false,
-    "implementation_status": "Audit and branch reset only. No template parity implementation has yet been committed."
+    "implementation_status": "Initial template parity implementation committed; CI validation and generated-artifact inspection pending.",
+    "working_branch_head": "f6cf37829ee5c21aaa251c0f9b9d88b9a79e6870"
   },
   "existing_google_docs_files": [
     "GoogleDoc/Code.gs",
@@ -110,6 +111,12 @@
       "acceptance_criteria": [
         "A source-grounded comparison exists.",
         "Formatting values are not guessed when source builders can establish them."
+      ],
+      "status": "completed",
+      "notes": [
+        "Compared the Google generator with LibreOffice/OpenOffice template builders and shared large-print implementation.",
+        "Confirmed the 18 pt baseline, Atkinson Hyperlegible Next, 120% line spacing, and 0.75-inch margins.",
+        "Aligned Google template heading sizes and colors with the existing Google Docs add-on configuration."
       ]
     },
     {
@@ -125,6 +132,12 @@
         "Generated DOCX contains the verified target styles.",
         "Generation remains deterministic and compatible with repository dependencies.",
         "Unsupported behavior is documented rather than silently approximated."
+      ],
+      "status": "implemented_pending_validation",
+      "notes": [
+        "Updated GoogleDoc/tools/build_assets.py in place.",
+        "Added title page, 18 pt body styles, heading hierarchy, list styles, yellow/white banded table with repeating header row, image placeholder/caption, and static header/footer branding.",
+        "Dynamic page numbering is not embedded; documentation instructs users to add it after conversion if needed."
       ]
     },
     {
@@ -138,6 +151,10 @@
       "acceptance_criteria": [
         "Tests verify the key formatting contract.",
         "Report failures precisely; do not claim unverified success."
+      ],
+      "status": "tests_added_pending_ci",
+      "notes": [
+        "Expanded GoogleDoc/tests/test_build_assets.py to verify body typography, heading sizes/colors, line spacing, paragraph spacing, page geometry, table fills, repeating header metadata, list styles, captions, and header/footer content."
       ]
     },
     {
@@ -180,6 +197,10 @@
       "acceptance_criteria": [
         "Documentation matches actual implementation.",
         "Platform gaps and manual steps are explicit."
+      ],
+      "status": "partially_updated",
+      "notes": [
+        "Updated GoogleDoc/README.md, docs/user-guide.md, docs/porting-matrix.md, and CHANGELOG.md with the template formatting contract and Google Docs import limitations."
       ]
     },
     {
@@ -199,11 +220,11 @@
     }
   ],
   "immediate_next_actions": [
-    "Continue on feat/google-docs-addon-parity, currently clean and aligned with main.",
-    "Inspect the three template builder files in full before editing.",
-    "Inspect relevant GoogleDoc modules and tests to understand existing conventions.",
-    "Implement the template upgrade in place and add focused tests.",
-    "Then continue the broader feature parity audit."
+    "Run Google Docs CI on feat/google-docs-addon-parity and fix any failures.",
+    "Inspect the generated DOCX artifact or OOXML output for formatting correctness.",
+    "Continue the command-by-command LibreOffice/OpenOffice versus Google Docs feature parity audit.",
+    "Implement and test high-value missing Google Docs-native operations.",
+    "Update the parity matrix and continuity JSON as findings and implementation change."
   ],
   "related_pull_requests_last_known": [
     {
@@ -235,15 +256,33 @@
     "completed": [
       "High-level audit of the existing GoogleDoc folder.",
       "Confirmed substantial existing add-on implementation should be extended, not rebuilt.",
-      "Identified Google template generator and LibreOffice/OpenOffice reference builders.",
-      "Reset temporary parity branch to main, discarding speculative changes."
+      "Inspected the Google DOCX generator and LibreOffice/OpenOffice template builder references.",
+      "Upgraded the Google DOCX generator to the 18 pt add-on baseline and matching heading/page/table/list/caption/header/footer styles.",
+      "Added focused DOCX formatting tests and updated Google Docs template documentation."
     ],
     "not_completed": [
-      "Template parity implementation.",
-      "Template-specific test additions.",
+      "CI execution and inspection of the generated DOCX artifact.",
       "Full source-by-source command parity audit.",
-      "Live Google Docs Workspace validation for this task."
+      "Implementation of further missing add-on actions.",
+      "Live Google Docs Workspace validation."
     ],
-    "resume_instruction": "Resume by reading the three template builder files in full. Do not repeat the initial high-level audit unless source changes require it. Do not start from scratch."
-  }
+    "resume_instruction": "First validate the template changes on this branch using Google Docs CI and inspect the generated DOCX. Then continue the full feature parity audit; do not rebuild the add-on or repeat the completed template audit."
+  },
+  "implementation_log": [
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-addon-parity",
+      "commit": "f6cf37829ee5c21aaa251c0f9b9d88b9a79e6870",
+      "summary": "Upgraded Google Docs starter-template generator and formatting tests; documented template parity and conversion boundaries.",
+      "files": [
+        "GoogleDoc/tools/build_assets.py",
+        "GoogleDoc/tests/test_build_assets.py",
+        "GoogleDoc/README.md",
+        "GoogleDoc/docs/porting-matrix.md",
+        "GoogleDoc/docs/user-guide.md",
+        "GoogleDoc/CHANGELOG.md"
+      ],
+      "validation": "Pending CI; no test result claimed."
+    }
+  ]
 }
