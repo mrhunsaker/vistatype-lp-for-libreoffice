@@ -20,6 +20,7 @@ class SourceIntegrityTests(unittest.TestCase):
         actions = re.findall(r'vtButton_\("[^"]+","([A-Za-z0-9_]+)"\)', source)
         handlers = set(re.findall(r'function\s+([A-Za-z0-9_]+)\s*\(', source))
         self.assertTrue(actions, "No CardService actions discovered")
+        self.assertEqual(len(actions), len(set(actions)), "Duplicate CardService actions found")
         self.assertEqual(sorted(set(actions) - handlers), [])
         self.assertIn("setSelectedTextSize", actions)
         self.assertIn("linksShowAddressesClickable", actions)
