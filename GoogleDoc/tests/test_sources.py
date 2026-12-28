@@ -55,6 +55,9 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("needs: [libreoffice, openoffice, google_docs]", workflow)
         self.assertIn("VistaType-LargePrint-Google-Docs-Addon-", workflow)
         self.assertIn("CHANGELOG.md", workflow)
+        self.assertIn("VistaType-Google-Docs-User-Guide.pdf", workflow)
+        self.assertIn("VistaType-Google-Docs-Template.docx", workflow)
+        self.assertIn("sha256sum -- *.zip *.pdf *.docx", workflow)
         self.assertIn("LargePrintTemplate.ott", workflow)
         self.assertIn("OpenOffice/Python27Version/release/README.txt", workflow)
 
