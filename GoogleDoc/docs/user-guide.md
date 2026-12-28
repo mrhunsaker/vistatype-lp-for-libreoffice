@@ -39,6 +39,7 @@ The preparation action:
 - **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, double hyphens, and spaced hyphens.
 - **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
+- **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.
 - **Remove hyperlink formatting:** removes hyperlink targets while preserving visible text.
 - **Make white text visible:** changes pure white text runs to black for print visibility.
 
@@ -56,6 +57,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
 - **Format table headers:** formats the first row as a colored, bold header.
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
+- **Check table integrity:** reports ragged rows, empty cells, nested tables, and empty rows/tables without modifying document content.
 - **Convert tables to accessible text:** converts rectangular top-level tables into labeled paragraphs. It emits the first row as a `Headers:` line, retains every data-row cell (including explicit blank values), and leaves empty, zero-column, or ragged tables unchanged. The original rectangular table is removed. Use only on a copy and inspect the result; nested tables and merged-cell semantics are not reconstructed.
 - **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
 - **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs and retains each item's exposed indentation. This removes native list semantics and glyph choices; use only when materialized text is required.
