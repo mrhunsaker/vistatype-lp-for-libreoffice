@@ -6,7 +6,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 - Code.gs — Workspace add-on card, user actions, and operation dispatch.
 - modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, compatibility reporting, and Advanced Docs API helpers for pinned table headers, section columns, and page-size presets.
 - appsscript.json — Docs add-on manifest, minimum OAuth scopes, and enabled Advanced Google Docs service.
-- modules/docs_api.gs — native pinned table headers, page-section columns and breaks, page-size presets, default header/footer text, and first-table cell formatting through the Docs API.
+- modules/docs_api.gs — native pinned table headers, page-section columns and breaks, page-size presets, default header/footer text, first-table cell/row styling, even column distribution, and row pagination controls through the Docs API.
 - docs/user-guide.md — complete end-user guide.
 - docs/porting-matrix.md — command-family parity status.
 - docs/table-conversion-boundaries.md — supported text-only table transformations and Writer table workflows not reproduced by this adapter.
@@ -26,7 +26,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, explicit page breaks before Heading 1, margin presets |
 | Page layout | US Letter portrait/landscape and iPad 11-inch portrait/landscape page presets; true 1/2/3-column section layouts; appendable next-page/continuous section breaks; mirrored/bound margins and other tablet sizes unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
-| Table colors and headers | Yellow, grayscale, high-contrast bands; first-row/first-column formatting; Docs API high-contrast header styling, first-table row banding, and pin/unpin repeating header row |
+| Table colors and headers | Yellow, grayscale, high-contrast bands; first-row/first-column formatting; Docs API high-contrast header styling, first-table row banding, even column widths, row prevent-overflow, and pin/unpin repeating header row |
 | Table conversion | Labeled-paragraph, row-text, column-header-labeled, and one-paragraph-per-cell conversion; first-table transpose and text-only two-/three-column reflow; preflight rejects nested tables, inline images/drawings, hyperlinks, and unsupported embedded objects and replacement helpers roll back inserted content on failure |
 | Lists | Materialize top-level list items as paragraphs preserving common bullet variants and sequential Arabic, Latin, or Roman numbering; retain exposed indentation |
 | TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
