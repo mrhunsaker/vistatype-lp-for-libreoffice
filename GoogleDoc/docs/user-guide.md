@@ -1,0 +1,108 @@
+# VistaType Large Print for Google Docs — User Guide
+
+## Purpose and scope
+VistaType is a native Google Apps Script add-on that applies large-print typography and provides document cleanup, table, image, list, page-margin, contents, and print-page-reference tools. It is a port of selected LibreOffice functionality, not an execution environment for LibreOffice UNO macros. Google Docs has a different document model and pagination engine.
+
+## Safety before conversion
+1. Use **File → Make a copy** and work on the copy. Bulk operations affect the document body, not a text selection.
+2. Keep the original unchanged until you have reviewed the result.
+3. Check the whole document after formatting. Google Docs can repaginate when fonts, margins, or text sizes change.
+4. Install Atkinson Hyperlegible Next if available in your Google Docs font picker. If not, select another readable sans-serif font.
+
+## Install from source
+1. Open [Google Apps Script](https://script.google.com/) and create a project.
+2. Add every .gs file from the release ZIP. Preserve the modules files as separate Apps Script script files (the file names may omit the extension in the editor).
+3. Enable the appsscript.json manifest in Project Settings and copy the release manifest into it.
+4. Save, select **Deploy → Test deployments**, and select **Google Docs** as the host application.
+5. Install/open the test deployment in a Google Doc and open VistaType from the Workspace add-on side panel.
+6. Review the requested documents.currentonly and script.container.ui permissions before authorizing.
+
+The release ZIP contains Apps Script source and a manifest. It is not an installable Marketplace package and does not deploy a script project to your account. Marketplace distribution requires separate Google Cloud project, OAuth verification, listing, and publisher steps.
+
+## Prepare a document
+Open the VistaType side panel. Enter a body size from 14 through 42 points (18 pt is the default), then choose **Prepare document** or **Apply large-print styles**.
+
+The preparation action:
+- Sets all four body margins to 0.75 inch. It does not change paper dimensions.
+- Applies Atkinson Hyperlegible Next and the selected body size to text runs.
+- Increases title and heading sizes and applies VistaType heading colors.
+- Applies 1.2 line spacing and paragraph spacing.
+- Runs conservative spacing and typography cleanup.
+- Applies alternating pale-yellow and white table-row backgrounds.
+
+## Available tools
+
+### Text cleanup
+- **Run all safe cleanup:** removes repeated spaces, leading/trailing spaces, zero-width spaces, and nonbreaking spaces; normalizes punctuation spacing; changes common fractions, ellipses, and double hyphens. It preserves blank paragraphs and tab stops because they may carry intentional layout information.
+- **Remove empty paragraphs (manual):** separately removes blank body paragraphs. This can change layout; use only on a copy and review the result.
+- **Clean repeated spaces:** normalizes repeated spaces, paragraph-edge spaces, and punctuation spacing without changing tab stops.
+- **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
+- **Normalize dashes and fractions:** normalizes common fractions, ellipses, double hyphens, and spaced hyphens.
+- **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
+- **Remove hyperlink formatting:** removes hyperlink targets while preserving visible text.
+- **Make white text visible:** changes pure white text runs to black for print visibility.
+
+Review cleanup results in context. Some replacements are intentionally conservative; they do not attempt to infer every publisher-specific convention.
+
+### Styles and paragraphs
+- **Apply large-print styles:** applies the requested body size, heading size hierarchy, VistaType heading colors, font, paragraph spacing, and line spacing.
+- **Normalize heading styles:** standardizes spacing around built-in heading paragraphs.
+- **Reset direct font sizes:** applies the default 18 pt font to all text runs. This is a broad operation and may remove intentional size differences.
+
+### Tables and lists
+- **Yellow-on-white table bands:** alternates pale-yellow and white rows.
+- **Grayscale table bands:** uses gray header and alternating gray/white rows.
+- **High-contrast table bands:** alternates black/yellow and yellow/black rows.
+- **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
+- **Format table headers:** formats the first row as a colored, bold header.
+- **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
+- **Convert tables to accessible text:** converts rectangular top-level tables into labeled paragraphs. It emits the first row as a `Headers:` line, retains every data-row cell (including explicit blank values), and leaves empty, zero-column, or ragged tables unchanged. The original rectangular table is removed. Use only on a copy and inspect the result; nested tables and merged-cell semantics are not reconstructed.
+- **Transpose first table:** transposes the first top-level table. The original table is replaced; inspect merged cells and formatting.
+- **Convert list items to plain text:** replaces top-level list items with visible bullet paragraphs and retains each item's exposed indentation. This removes native list semantics and glyph choices; use only when materialized text is required.
+
+### Page layout and graphics
+- **US Letter margin presets:** set all body margins to 1 inch, 0.75 inch, or 0.5 inch.
+- **Insert page breaks before Heading 1:** inserts a page break before each top-level Heading 1 paragraph. Review the result and remove any unwanted breaks. The Apps Script DocumentApp interface used by this add-on cannot reliably change paper size or create mirrored/bound-book margins. Tablet page-size presets are not included.
+- **Resize oversized images:** scales inline images wider than the preset content width down proportionally. It does not enlarge small images or resize floating drawings.
+- **Insert captions from image descriptions:** adds the image's alt description as a centered caption paragraph. Review placement, especially for images in tables or multi-image paragraphs.
+
+### Contents and print-page references
+- **Clean table of contents:** normalizes repeated spaces and paragraph spacing in native Google Docs table-of-contents elements. For manually typed contents, it limits cleanup to detected entries with dotted leaders or tab-separated page numbers, preserves tab leaders, and stops at the first non-entry paragraph. It does not regenerate a live table of contents.
+- **Append $pg marker:** appends a red/pink $pg N marker to the end of the document. Move it manually to the intended location.
+- **Find likely page references:** lists paragraphs that resemble numeric or Roman-numeral page references. This is a candidate scan, not automatic page detection.
+- **Validate $pg markers:** counts markers and flags missing values or numbers outside the supported 1–4 digit range.
+
+### Compatibility report
+The report counts body paragraphs, list items, text elements, tables, nested and ragged tables, inline images with missing alt descriptions, inline drawings, footnotes, unsupported elements, and the presence of header/footer sections. It cannot determine final pagination or reliably inspect floating drawings and text boxes; review those manually.
+
+## Known limitations compared with LibreOffice
+Google Docs does not expose every UNO capability through Apps Script DocumentApp. This edition does not currently implement:
+- Paper-size changes, mirrored margins, tablet/iPad presets, page-color/display modes, or tab-stop presets.
+- Reliable keep-with-next / keep-lines-together controls, section-break conversion, or automatic page-number/pagination detection.
+- Floating image/text-box conversion, automatic text-frame extraction, or advanced image anchoring.
+- All LibreOffice table operations: complex row/column-header interpretation, table reflow into multiple columns, table border-weight controls, repeated header-row behavior, table picture handling, and transcriber-note insertion.
+- Complete hyperlink display-address conversion, small-caps conversion, italic-to-dashed-underline conversion, ABBYY-specific style repair, or all legacy Word/Writer artifact cleanup. White-text cleanup is available for text runs explicitly colored pure white.
+- Automatic template attachment, hidden page-number fields, or Word/LibreOffice compatibility repair.
+
+The add-on intentionally avoids destructive approximations for unsupported features. Google Docs may change pagination independently of VistaType.
+
+## Review checklist
+- Confirm body size, font availability, heading hierarchy, and contrast.
+- Inspect tables, list semantics, image dimensions, image descriptions, and captions.
+- Review headers, footers, page breaks, footnotes, and links.
+- Check every $pg marker and the page it refers to.
+- Export to PDF and inspect the PDF at 100% and at the intended print size.
+- Do not distribute until the complete document has been reviewed.
+
+## Development and release
+From the repository root:
+
+~~~bash
+python3 -m pip install python-docx
+python3 GoogleDoc/tools/build_assets.py --output-dir /tmp/vistatype-google-docs
+~~~
+
+Every pushed v* tag runs the Google Docs build, checks Apps Script syntax, generates the user guide and starter template, converts the guide to PDF, and packages the Apps Script source. GitHub Releases also include the LibreOffice and Apache OpenOffice packages.
+
+## License
+GPL-3.0-or-later. See the repository-root LICENSE.

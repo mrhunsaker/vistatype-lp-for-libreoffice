@@ -1,0 +1,50 @@
+name: Google Docs add-on checks
+
+on:
+  push:
+    branches:
+      - "feat/GoogleDocAddOn"
+      - "main"
+  pull_request:
+    paths:
+      - "GoogleDoc/**"
+      - ".github/workflows/google-docs-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  google-docs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GoogleDoc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install documentation build dependency
+        run: python -m pip install python-docx
+      - name: Validate Apps Script syntax and manifest
+        run: |
+          set -e
+          for source in Code.gs modules/*.gs; do
+            echo "Checking $source"
+            node --check < "$source"
+          done
+          python -m json.tool appsscript.json >/dev/null
+      - name: Run mocked Apps Script runtime smoke tests
+        run: node tests/runtime_smoke.js
+      - name: Run documentation asset tests
+        run: python -m unittest discover -s tests -v
+      - name: Build guide and starter template
+        run: python tools/build_assets.py --output-dir /tmp/vistatype-google-docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-docs-local-documents
+          path: /tmp/vistatype-google-docs/*.docx
+          if-no-files-found: error

@@ -1,0 +1,505 @@
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", LIST_ITEM: "LIST_ITEM", TABLE_OF_CONTENTS: "TABLE_OF_CONTENTS", INLINE_IMAGE: "INLINE_IMAGE", INLINE_DRAWING: "INLINE_DRAWING", UNSUPPORTED: "UNSUPPORTED" };
+
+class Text {
+  constructor(value) { this.value = value; }
+  getType() { return types.TEXT; }
+  asText() { return this; }
+  getText() { return this.value; }
+  replaceText(pattern, replacement) {
+    this.value = this.value.replace(new RegExp(pattern, "g"), replacement);
+    return this;
+  }
+}
+class Paragraph {
+  constructor(value) { this.text = new Text(value); this.indentStart = 0; this.indentFirstLine = 0; }
+  getType() { return types.PARAGRAPH; }
+  getText() { return this.text.getText(); }
+  getNumChildren() { return 1; }
+  getChild() { return this.text; }
+  asParagraph() { return this; }
+  setIndentStart(value) { this.indentStart = value; return this; }
+  setIndentFirstLine(value) { this.indentFirstLine = value; return this; }
+  setSpacingAfter() { return this; }
+  getHeading() { return this.heading || "NORMAL"; }
+  editAsText() { return this.text; }
+}
+class ListItem {
+  constructor(text, indentStart, indentFirstLine) { this.text = text; this.indentStart = indentStart; this.indentFirstLine = indentFirstLine; }
+  getType() { return types.LIST_ITEM; }
+  asListItem() { return this; }
+  getText() { return this.text; }
+  getIndentStart() { return this.indentStart; }
+  getIndentFirstLine() { return this.indentFirstLine; }
+}
+class TableCell {
+  constructor(value) { this.value = value; this.children = []; }
+  getType() { return types.TABLE_CELL; }
+  getText() { return this.value; }
+  getNumChildren() { return this.children.length; }
+  getChild(i) { return this.children[i]; }
+  getChildIndex(child) { return this.children.indexOf(child); }
+  insertParagraph(index, text) {
+    const paragraph = new CaptionParagraph(text, this);
+    this.children.splice(index, 0, paragraph);
+    return paragraph;
+  }
+}
+class TableRow {
+  constructor(values) { this.cells = values.map(value => new TableCell(value)); }
+  getType() { return "TABLE_ROW"; }
+  getNumCells() { return this.cells.length; }
+  getCell(i) { return this.cells[i]; }
+  getNumChildren() { return this.cells.length; }
+  getChild(i) { return this.cells[i]; }
+}
+class Table {
+  constructor(rows, parent) { this.rows = rows.map(row => new TableRow(row)); this.parent = parent; }
+  getType() { return types.TABLE; }
+  asTable() { return this; }
+  getParent() { return this.parent; }
+  getNumRows() { return this.rows.length; }
+  getRow(i) { return this.rows[i]; }
+  getNumChildren() { return this.rows.length; }
+  getChild(i) { return this.rows[i]; }
+}
+class Body {
+  constructor(lines) { this.children = lines.map(line => new Paragraph(line)); }
+  getType() { return types.BODY; }
+  addTable(rows) { const table = new Table(rows, this); this.children.push(table); return table; }
+  addListItem(text, indentStart, indentFirstLine) { const item = new ListItem(text, indentStart, indentFirstLine); this.children.push(item); return item; }
+  insertParagraph(index, text) { const paragraph = new Paragraph(text); this.children.splice(index, 0, paragraph); return paragraph; }
+  getChildIndex(child) { return this.children.indexOf(child); }
+  insertTable(index, rows) {
+    const table = new Table(rows, this);
+    this.children.splice(index, 0, table);
+    return table;
+  }
+  getNumChildren() { return this.children.length; }
+  getChild(i) { return this.children[i]; }
+  removeChild(child) {
+    const i = this.children.indexOf(child);
+    if (i < 0) throw new Error("Child not found");
+    this.children.splice(i, 1);
+    return this;
+  }
+  replaceText(pattern, replacement) {
+    this.children.forEach(p => p.text.replaceText(pattern, replacement));
+    return this;
+  }
+  getText() { return this.children.map(p => p.getText()).join("\n"); }
+}
+let activeBody;
+let activeHeader = null;
+let activeFooter = null;
+let activeFootnotes = [];
+const context = {
+  DocumentApp: {
+    ElementType: types,
+    HorizontalAlignment: { CENTER: "CENTER" },
+    ParagraphHeading: { NORMAL: "NORMAL" },
+    getActiveDocument: () => ({ getBody: () => activeBody, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+  },
+  console,
+  isFinite,
+  Number,
+  String
+};
+vm.createContext(context);
+const moduleFiles = fs.readdirSync(path.join(root, "modules"))
+  .filter(name => name.endsWith(".gs")).sort();
+for (const file of ["Code.gs", ...moduleFiles.map(name => path.join("modules", name))]) {
+  const full = path.join(root, file);
+  vm.runInContext(fs.readFileSync(full, "utf8"), context, { filename: full });
+}
+
+function run(name, fn) {
+  fn();
+  process.stdout.write("PASS " + name + "\n");
+}
+
+run("compatibility report identifies nested and ragged tables and header/footer sections", () => {
+  activeBody = new Body(["Intro"]);
+  activeBody.addTable([["A", "B"], ["C"]]);
+  const outer = activeBody.addTable([["Outer"]]);
+  const cell = outer.getRow(0).getCell(0);
+  cell.children.push(new Table([["Nested"]], cell));
+  activeBody.children.push({ getType: () => types.INLINE_IMAGE, asInlineImage: () => ({ getAltDescription: () => "" }) });
+  activeBody.children.push({ getType: () => types.INLINE_DRAWING });
+  activeBody.children.push({ getType: () => types.UNSUPPORTED });
+  activeHeader = {};
+  activeFooter = null;
+  activeFootnotes = [{}, {}];
+  const report = context.vtCompatibilityReport_();
+  assert.match(report, /3 tables \(1 nested; 1 ragged\)/);
+  assert.match(report, /1 inline images \(1 without alt descriptions\)/);
+  assert.match(report, /1 inline drawings, 2 footnotes, 1 unsupported elements/);
+  assert.match(report, /1 header section\(s\), 0 footer section\(s\)/);
+  activeHeader = null;
+  activeFootnotes = [];
+});
+
+run("safe spacing cleanup preserves tab stops while normalizing spaces and nonbreaking spaces", () => {
+  activeBody = new Body(["  Alpha\t\tBeta   ", "Gamma\u00a0Delta"]);
+  context.vtCleanupSpacing_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Alpha\t\tBeta", "Gamma Delta"]);
+});
+
+run("explicit tab cleanup converts tab runs to spaces", () => {
+  activeBody = new Body(["Chapter\t\t12", "Label\tValue"]);
+  context.vtCleanupTabs_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Chapter 12", "Label Value"]);
+});
+run("TOC cleanup stops at the first ordinary body paragraph and preserves tab leaders", () => {
+  activeBody = new Body(["Contents", "Chapter  1\t\t1", "Chapter 2 .... 2", "Body  paragraph must remain unchanged"]);
+  assert.equal(context.vtCleanToc_(), 2);
+  assert.equal(activeBody.children[1].getText(), "Chapter 1\t\t1");
+  assert.equal(activeBody.children[2].getText(), "Chapter 2 .... 2");
+  assert.equal(activeBody.children[3].getText(), "Body  paragraph must remain unchanged");
+});
+
+run("TOC cleanup handles native table-of-contents elements without touching following body text", () => {
+  const tocEntry = new Paragraph("Chapter  1");
+  const toc = {
+    getType: () => types.TABLE_OF_CONTENTS,
+    getNumChildren: () => 1,
+    getChild: () => tocEntry
+  };
+  activeBody = new Body([]);
+  const bodyParagraph = new Paragraph("Body  paragraph");
+  activeBody.children.push(toc, bodyParagraph);
+  assert.equal(context.vtCleanToc_(), 1);
+  assert.equal(tocEntry.getText(), "Chapter 1");
+  assert.equal(bodyParagraph.getText(), "Body  paragraph");
+});
+
+run("typography cleanup converts common fractions, ellipses, and double hyphens", () => {
+  activeBody = new Body(["1/2, 1/4, 3/4 ... -- done"]);
+  context.vtCleanupTypography_();
+  assert.equal(activeBody.getText(), "½, ¼, ¾ … — done");
+});
+run("list materialization preserves distinct nesting indentation", () => {
+  activeBody = new Body([]);
+  activeBody.addListItem("Parent item", 18, 0);
+  activeBody.addListItem("Nested item", 36, 18);
+  assert.equal(context.vtListsToText_(), 2);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["• Parent item", "• Nested item"]);
+  assert.deepEqual(activeBody.children.map(p => [p.indentStart, p.indentFirstLine]), [[18, 0], [36, 18]]);
+});
+
+run("default safe cleanup preserves intentional empty paragraphs", () => {
+  activeBody = new Body(["Keep", "", "Visual spacer", "   ", "Also keep"]);
+  context.vtCleanupAll_();
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Keep", "", "Visual spacer", "", "Also keep"]);
+});
+
+run("explicit empty paragraph cleanup preserves nonempty content and one remaining paragraph", () => {
+  activeBody = new Body(["Keep", "   ", "Also keep"]);
+  assert.equal(context.vtRemoveEmptyParagraphs_(), 1);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Keep", "Also keep"]);
+  activeBody = new Body(["   "]);
+  assert.equal(context.vtRemoveEmptyParagraphs_(), 0);
+});
+run("page marker validation counts markers and flags missing numeric values", () => {
+  activeBody = new Body(["Reference $pg 12", "Missing $pg", "Another $pg 3", "Invalid $pg 12345"]);
+  assert.equal(context.vtValidatePageTags_(), "4 markers; 2 missing or invalid numeric values");
+});
+
+run("first-column header formatting skips zero-cell rows", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([[]]);
+  assert.equal(context.vtFormatFirstColumnHeaders_(), 1);
+});
+
+run("accessible table conversion preserves header labels and every cell value", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Name", "Age"], ["Ada", "36"], ["Linus", ""]]);
+  assert.equal(context.vtTablesToAccessibleText_(), 1);
+  assert.deepEqual(activeBody.children.map(p => p.getText()), [
+    "Headers: Name; Age",
+    "Name: Ada; Age: 36",
+    "Name: Linus; Age: (blank)"
+  ]);
+});
+
+run("accessible table conversion leaves ragged tables untouched", () => {
+  activeBody = new Body([]);
+  const table = activeBody.addTable([["Name", "Age"], ["Ada"]]);
+  assert.equal(context.vtTablesToAccessibleText_(), 0);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], table);
+});
+
+run("accessible table conversion preserves a one-row header-only table", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Category", "Description"]]);
+  assert.equal(context.vtTablesToAccessibleText_(), 1);
+  assert.equal(activeBody.children[0].getText(), "Headers: Category; Description");
+});
+
+run("transpose skips an empty table without throwing", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([]);
+  assert.equal(context.vtTransposeFirstTable_(), "table has no rows; transpose skipped");
+  assert.equal(activeBody.children.length, 1);
+});
+run("transpose skips a table with no columns without throwing", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([[]]);
+  assert.equal(context.vtTransposeFirstTable_(), "table has no columns; transpose skipped");
+  assert.equal(activeBody.children.length, 1);
+});
+run("transpose swaps rows and columns while preserving cell text", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Name", "Age"], ["Ada", "36"], ["Linus", "55"]]);
+  assert.equal(context.vtTransposeFirstTable_(), "one table transposed");
+  assert.equal(activeBody.children.length, 1);
+  const result = activeBody.children[0];
+  assert.equal(JSON.stringify(result.rows.map(row => row.cells.map(cell => cell.getText()))), JSON.stringify([
+    ["Name", "Ada", "Linus"], ["Age", "36", "55"]
+  ]));
+});
+
+run("transpose rejects ragged tables without replacing the source", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["A", "B"], ["C"]]);
+  assert.equal(context.vtTransposeFirstTable_(), "table is not rectangular; transpose skipped");
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(JSON.stringify(activeBody.children[0].rows.map(row => row.cells.map(cell => cell.getText()))), JSON.stringify([
+    ["A", "B"], ["C"]
+  ]));
+});
+
+class LinkedText {
+  constructor(value, url) { this.value = value; this.url = url; this.parent = null; }
+  getType() { return types.TEXT; }
+  asText() { return this; }
+  getText() { return this.value; }
+  getNumChildren() { return 0; }
+  getTextAttributeIndices() { return this.indices || (this.value.length ? [0] : []); }
+  getLinkUrl() { return this.url; }
+  deleteText(start, end) { this.value = this.value.slice(0, start) + this.value.slice(end + 1); return this; }
+  insertText(index, value) { this.value = this.value.slice(0, index) + value + this.value.slice(index); return this; }
+  setLinkUrl(start, end, url) { this.url = url; return this; }
+}
+class SegmentedLinkedText {
+  constructor(value, segments) {
+    this.value = value;
+    this.attributes = Array.from(value, (_, i) => {
+      const segment = segments.find(s => i >= s.start && i < s.end);
+      return { url: segment ? segment.url : null };
+    });
+  }
+  getType() { return types.TEXT; }
+  asText() { return this; }
+  getText() { return this.value; }
+  getNumChildren() { return 0; }
+  getTextAttributeIndices() {
+    const out = [];
+    for (let i = 0; i < this.attributes.length; i++) {
+      if (i === 0 || this.attributes[i].url !== this.attributes[i - 1].url) out.push(i);
+    }
+    return out;
+  }
+  getLinkUrl(index) { return this.attributes[index]?.url || null; }
+  deleteText(start, end) {
+    this.value = this.value.slice(0, start) + this.value.slice(end + 1);
+    this.attributes.splice(start, end - start + 1);
+    return this;
+  }
+  insertText(index, value) {
+    this.value = this.value.slice(0, index) + value + this.value.slice(index);
+    this.attributes.splice(index, 0, ...Array.from(value, () => ({ url: null })));
+    return this;
+  }
+  setLinkUrl(start, end, url) {
+    for (let i = start; i <= end; i++) if (this.attributes[i]) this.attributes[i].url = url;
+    return this;
+  }
+}
+class LinkedParagraph {
+  constructor(text) { this.text = text; text.parent = this; }
+  getType() { return types.PARAGRAPH; }
+  asParagraph() { return this; }
+  getNumChildren() { return 1; }
+  getChild() { return this.text; }
+  getText() { return this.text.getText(); }
+}
+run("show hyperlink addresses replaces linked text and removes the link", () => {
+  const linked = new LinkedText("Open site", "https://example.test/path");
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 1);
+  assert.equal(linked.getText(), "https://example.test/path");
+  assert.equal(linked.url, null);
+});
+run("remove hyperlink formatting preserves visible text", () => {
+  const linked = new LinkedText("Visible label", "https://example.test/");
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("remove"), 1);
+  assert.equal(linked.getText(), "Visible label");
+  assert.equal(linked.url, null);
+});
+
+class CaptionText {
+  setItalic() { return this; }
+  setFontSize() { return this; }
+  setForegroundColor() { return this; }
+}
+class CaptionParagraph {
+  constructor(text, parent) { this.text = text; this.parent = parent; }
+  getType() { return types.PARAGRAPH; }
+  asParagraph() { return this; }
+  getText() { return this.text; }
+  getNumChildren() { return (this.images || []).length; }
+  getChild(i) { return (this.images || [])[i]; }
+  getParent() { return this.parent; }
+  setSpacingBefore() { return this; }
+  setSpacingAfter() { return this; }
+  setAlignment() { return this; }
+  editAsText() { return new CaptionText(); }
+}
+class CaptionImage {
+  constructor(description, parent) { this.description = description; this.parent = parent; }
+  getType() { return "INLINE_IMAGE"; }
+  asInlineImage() { return this; }
+  getAltDescription() { return this.description; }
+  getParent() { return this.parent; }
+}
+class CaptionContainer {
+  constructor(type = types.BODY) { this.children = []; this.type = type; }
+  getType() { return this.type; }
+  getNumChildren() { return this.children.length; }
+  getChild(i) { return this.children[i]; }
+  getChildIndex(child) { return this.children.indexOf(child); }
+  insertParagraph(index, text) {
+    const paragraph = new CaptionParagraph(text, this);
+    this.children.splice(index, 0, paragraph);
+    return paragraph;
+  }
+}
+run("image captions are inserted after the image paragraph and are idempotent", () => {
+  const parent = new CaptionContainer();
+  const imageParagraph = new CaptionParagraph("", parent);
+  const image = new CaptionImage("A chart showing annual growth", imageParagraph);
+  imageParagraph.images = [image];
+  parent.children.push(imageParagraph);
+  activeBody = parent;
+  assert.equal(context.vtCaptionImages_(), 1);
+  assert.equal(parent.children.length, 2);
+  assert.equal(parent.children[1].getText(), "A chart showing annual growth");
+  assert.equal(context.vtCaptionImages_(), 0);
+  assert.equal(parent.children.length, 2);
+});
+
+run("multiple images in one paragraph receive captions in image order exactly once", () => {
+  const parent = new CaptionContainer();
+  const imageParagraph = new CaptionParagraph("", parent);
+  const first = new CaptionImage("First image", imageParagraph);
+  const second = new CaptionImage("Second image", imageParagraph);
+  imageParagraph.images = [first, second];
+  parent.children.push(imageParagraph);
+  activeBody = parent;
+  assert.equal(context.vtCaptionImages_(), 2);
+  assert.deepEqual(parent.children.slice(1).map(p => p.getText()), ["First image", "Second image"]);
+  assert.equal(context.vtCaptionImages_(), 0);
+  assert.deepEqual(parent.children.slice(1).map(p => p.getText()), ["First image", "Second image"]);
+});
+
+run("image captions are inserted in table cells as well as the body", () => {
+  const cell = new CaptionContainer(types.TABLE_CELL);
+  const imageParagraph = new CaptionParagraph("", cell);
+  imageParagraph.images = [new CaptionImage("A table-cell image", imageParagraph)];
+  cell.children.push(imageParagraph);
+  activeBody = cell;
+  assert.equal(context.vtCaptionImages_(), 1);
+  assert.equal(cell.children[1].getText(), "A table-cell image");
+});
+
+run("image caption traversal reaches cells nested inside actual table structure", () => {
+  activeBody = new Body([]);
+  const table = activeBody.addTable([[""]]);
+  const cell = table.getRow(0).getCell(0);
+  const imageParagraph = new CaptionParagraph("", cell);
+  imageParagraph.images = [new CaptionImage("Nested table image", imageParagraph)];
+  cell.children.push(imageParagraph);
+  assert.equal(context.vtCaptionImages_(), 1);
+  assert.equal(cell.children[1].getText(), "Nested table image");
+});
+
+run("multiple hyperlink URLs separated by plain text expand independently", () => {
+  const value = "First and second";
+  const linked = new SegmentedLinkedText(value, [
+    { start: 0, end: 5, url: "https://first.example/" },
+    { start: 10, end: 16, url: "https://second.example/" }
+  ]);
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 2);
+  assert.equal(linked.getText(), "https://first.example/ and https://second.example/");
+  assert.deepEqual(linked.attributes.map(a => a.url), Array.from(linked.getText(), () => null));
+});
+
+run("adjacent hyperlinks with different URLs remain separate", () => {
+  const linked = new SegmentedLinkedText("AB", [
+    { start: 0, end: 1, url: "https://a.example/" },
+    { start: 1, end: 2, url: "https://b.example/" }
+  ]);
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 2);
+  assert.equal(linked.getText(), "https://a.example/https://b.example/");
+});
+
+run("remove mode clears multiple links without changing intervening text", () => {
+  const linked = new SegmentedLinkedText("First and second", [
+    { start: 0, end: 5, url: "https://first.example/" },
+    { start: 10, end: 16, url: "https://second.example/" }
+  ]);
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("remove"), 2);
+  assert.equal(linked.getText(), "First and second");
+  assert.deepEqual(linked.attributes.map(a => a.url), Array.from(linked.getText(), () => null));
+});
+
+run("show hyperlink addresses expands one URL across styled text segments once", () => {
+  const linked = new LinkedText("Open site", "https://example.test/styled");
+  linked.indices = [0, 4];
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("addresses"), 1);
+  assert.equal(linked.getText(), "https://example.test/styled");
+  assert.equal(linked.url, null);
+});

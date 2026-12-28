@@ -151,6 +151,35 @@ Add `built-extension/vistatype-lp.oxt` with **Tools > Extension Manager**, then 
 
 Unit tests pass under Python 2.7, and the commands match the LibreOffice version when the Python 2.7 code drives LibreOffice through a test bridge. It has not been thoroughly tried inside Apache OpenOffice. Changes to the LibreOffice code are ported by hand.
 
+## Google Docs
+
+The Google Docs port is an **active native Apps Script implementation in progress** in [GoogleDoc/](GoogleDoc/). It uses Google Docs-native APIs; LibreOffice UNO/Python and OpenOffice Python 2.7 code cannot run inside Google Docs.
+
+### Implemented scope
+
+- Large-print body sizing and semantic heading styles.
+- Conservative whitespace and typography cleanup. Default cleanup preserves intentional blank paragraphs and tab stops; removal of blank paragraphs and tab-to-space conversion are explicit actions.
+- Hyperlink handling, white-text visibility, and paragraph/heading normalization.
+- Table banding, header styling, empty-cell fill, rectangular table-to-text conversion, and first-table transpose.
+- Inline image resizing and alt-description captions; top-level list materialization.
+- Letter margin presets, page breaks before Heading 1, contents cleanup, and publisher `$pg` marker tools.
+- A structural compatibility report for nested/ragged tables, inline images without alt descriptions, and header/footer sections.
+
+These are Google Docs-native equivalents, not one-for-one replacements for LibreOffice. Destructive table/list transformations should be run only on a copy. See the [porting matrix](GoogleDoc/docs/porting-matrix.md) for precise boundaries.
+
+### Google Docs resources
+
+- [Port overview and installation](GoogleDoc/README.md)
+- [User guide](GoogleDoc/docs/user-guide.md)
+- [Feature coverage and limitations](GoogleDoc/docs/porting-matrix.md)
+- [Change history](GoogleDoc/CHANGELOG.md)
+- [Apps Script source](GoogleDoc/Code.gs) and [modules](GoogleDoc/modules/)
+- [Google Docs CI workflow](.github/workflows/google-docs-ci.yml)
+
+CI checks JavaScript syntax, the manifest, mocked runtime behavior, source integrity, and generated DOCX assets. These checks do not substitute for a live Google Workspace test deployment. Validate with representative documents before production use.
+
+The repository contains Apps Script source, not a one-click installer. Create a script project, copy the files from `GoogleDoc/`, enable the supplied manifest, and use **Deploy → Test deployments** with a non-production document. Marketplace publication requires separate Google Cloud, OAuth, and publisher setup.
+
 ## Microsoft Word: original implementation
 
 The original Microsoft Word project is in [`word/`](word/). It contains the VBA sources, forms, ribbon, template, `.dotm`, installer, and build tools. Build from that folder:

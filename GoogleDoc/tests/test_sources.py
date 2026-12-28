@@ -1,0 +1,75 @@
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_FILES = [ROOT / "Code.gs"] + sorted((ROOT / "modules").glob("*.gs"))
+
+class SourceIntegrityTests(unittest.TestCase):
+    def test_manifest_has_docs_homepage(self):
+        manifest = json.loads((ROOT / "appsscript.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["runtimeVersion"], "V8")
+        self.assertEqual(manifest["addOns"]["docs"]["homepageTrigger"]["runFunction"], "onHomepage")
+        self.assertIn("https://www.googleapis.com/auth/documents.currentonly", manifest["oauthScopes"])
+
+    def test_every_card_action_has_a_handler(self):
+        source = (ROOT / "Code.gs").read_text(encoding="utf-8")
+        modules = "\n".join(p.read_text(encoding="utf-8") for p in SOURCE_FILES[1:])
+        actions = re.findall(r'vtButton_\("[^"]+","([A-Za-z0-9_]+)"\)', source)
+        handlers = set(re.findall(r'function\s+([A-Za-z0-9_]+)\s*\(', source))
+        self.assertTrue(actions, "No CardService actions discovered")
+        self.assertEqual(sorted(set(actions) - handlers), [])
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_"]:
+            self.assertIn(required, modules + source)
+
+    def test_all_internal_helpers_are_defined(self):
+        source = "\n".join(p.read_text(encoding="utf-8") for p in SOURCE_FILES)
+        defined = set(re.findall(r'function\s+(vt[A-Za-z0-9]+_)\s*\(', source))
+        referenced = set(re.findall(r'\b(vt[A-Za-z0-9]+_)\b', source))
+        self.assertEqual(sorted(referenced - defined), [])
+
+    def test_expected_modules_and_local_docs_exist(self):
+        for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs"]:
+            self.assertTrue((ROOT / "modules" / name).is_file(), name)
+        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md"]:
+            self.assertTrue((ROOT / path).is_file(), path)
+
+    def test_line_spacing_uses_documentapp_multiplier(self):
+        formatting = (ROOT / "modules" / "formatting.gs").read_text(encoding="utf-8")
+        self.assertIn("setLineSpacing(1.2)", formatting)
+        cleanup = (ROOT / "modules" / "cleanup.gs").read_text(encoding="utf-8")
+        self.assertNotIn("vtRemoveEmptyParagraphs_()", cleanup.split("function vtCleanupAll_()", 1)[1].split("}", 1)[0])
+        self.assertNotIn("setLineSpacing(120)", formatting)
+
+    def test_whitespace_and_page_marker_regexes_are_valid(self):
+        cleanup = (ROOT / "modules" / "cleanup.gs").read_text(encoding="utf-8")
+        tables = (ROOT / "modules" / "tables.gs").read_text(encoding="utf-8")
+        references = (ROOT / "modules" / "references.gs").read_text(encoding="utf-8")
+        self.assertIn(r"replace(/[\s\u200B\u00A0]/g", cleanup)
+        self.assertIn(r"replace(/[\s\u00A0]/g", tables)
+        self.assertIn(r"/\$pg(?:\s+", references)
+
+    def test_release_workflow_keeps_all_three_product_assets(self):
+        workflow = (ROOT.parent / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+        self.assertIn("needs: [libreoffice, openoffice, google_docs]", workflow)
+        self.assertIn("VistaType-LargePrint-Google-Docs-Addon-", workflow)
+        self.assertIn("CHANGELOG.md", workflow)
+        self.assertIn("VistaType-Google-Docs-User-Guide.pdf", workflow)
+        self.assertIn("VistaType-Google-Docs-Template.docx", workflow)
+        self.assertIn("sha256sum -- *.zip *.pdf *.docx", workflow)
+        self.assertIn("Verify Google Docs release assets", workflow)
+        self.assertIn("docs/porting-matrix.md tools/build_assets.py", workflow)
+        self.assertIn('grep -Fxq "docs/porting-matrix.md"', workflow)
+        self.assertIn('test -s "VistaType-Google-Docs-User-Guide.pdf"', workflow)
+        self.assertIn('test -s "VistaType-Google-Docs-Template.docx"', workflow)
+        self.assertIn("LargePrintTemplate.ott", workflow)
+        self.assertIn("OpenOffice/Python27Version/release/README.txt", workflow)
+
+    def test_readme_describes_port_as_in_progress(self):
+        readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Google Docs port is an **active native Apps Script implementation in progress**", readme)
+        self.assertIn("not a one-click installer", readme)
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,34 @@
+# Google Docs porting matrix
+
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
+
+| LibreOffice command family | Google Docs status | Current behavior / boundary |
+|---|---|---|
+| Apply large-print sizes (14–42 pt) | Partial | Body size input accepts 14–42; heading hierarchy and colors are applied. |
+| Prepare document | Implemented, conservative | Applies large-print styles, whitespace/typographic cleanup, and yellow table banding. Intentional blank paragraphs are preserved. |
+| Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. A separate command explicitly converts tabs to spaces. |
+| Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
+| Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |
+| Hyperlinks | Implemented, basic | Can replace linked display text with URL or remove link targets. |
+| White text visibility | Implemented, basic | Converts pure white text runs to black. |
+| Heading and paragraph spacing | Partial | Built-in heading spacing and body line/paragraph spacing; no complete UNO parity. |
+| Character tracking, small caps, italics conversion | Deferred | DocumentApp has no direct equivalent for several Writer character properties. |
+| Page setup presets | Partial | Margin presets only; no paper-size, mirrored margin, device-specific page geometry, or section style mapping. |
+| Headers, footers, page breaks, tab stops | Deferred | Some operations require Docs API requests or manual review. |
+| Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
+| Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. |
+| Table conversion, transpose, fill cells | Partial | Accessible-text conversion retains the first-row labels and all cells in rectangular top-level tables; ragged/empty tables are left unchanged. Nested tables and merged-cell semantics are not reconstructed. Transpose remains limited to rectangular top-level tables. |
+| List materialization | Partial | Top-level body list items become visible bullet paragraphs; indentation is retained where exposed by DocumentApp, but native list semantics and glyph choices are lost. |
+| TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
+| Publisher $pg references | Partial | Append, candidate scan, and syntax validation; values outside 1–4 digits are flagged. No reliable page mapping or automatic retagging. |
+| Compatibility report | Expanded structural audit | Counts nested/ragged tables, inline images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections; pagination and floating objects remain manual checks. |
+| Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |
+
+## Planned follow-on work
+1. Add Advanced Docs API support for page size, section/page breaks, headers/footers, and table cell styling where the API supports it.
+2. Add fixture-based integration tests against representative Docs documents, including nested/merged tables and inline images.
+3. Add robust selection-aware actions and document-level undo/confirmation safeguards.
+4. Implement accessible list and table transformations with preservation tests.
+5. Revisit print-page tagging only if a stable publisher pagination source is available.
+
+Do not treat the status labels as proof of production readiness. The Apps Script source must be tested in a live Google Workspace test deployment before distribution.
