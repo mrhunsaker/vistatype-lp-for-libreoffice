@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 42 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 47 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
@@ -13,10 +13,10 @@ This matrix compares LibreOffice Writer command families with the current native
 | White text visibility | Implemented, basic | Converts pure white text runs to black. |
 | Heading and paragraph spacing | Partial | Built-in heading spacing and body line/paragraph spacing; no complete UNO parity. |
 | Character tracking, small caps, italics conversion | Deferred | DocumentApp has no direct equivalent for several Writer character properties. |
-| Page setup presets | Partial | Margin presets only; no paper-size, mirrored margin, device-specific page geometry, or section style mapping. |
-| Headers, footers, page breaks, tab stops | Deferred | Some operations require Docs API requests or manual review. |
+| Page setup presets and columns | Partial | Margin presets plus true one-, two-, and three-column section layouts through the Advanced Docs API. No paper-size, mirrored margin, or device-specific page geometry presets; column changes apply across all sections in the first tab. |
+| Headers, footers, page breaks, tab stops | Deferred / partial | Heading 1 page breaks use DocumentApp; table-header row pinning uses the Advanced Docs API. Header/footer generation and tab-stop presets remain deferred. |
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
-| Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. |
+| Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis, plus a Docs API action to pin/unpin the first table header row for repetition across pages. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. |
 | Table conversion, transpose, fill cells, column reflow | Partial | Text replacements use rectangular top-level tables. Operations preflight nested tables, inline images, drawings, hyperlinks, and unsupported embedded elements; accessible-text conversion checks all eligible tables before changing any. Replacement helpers roll back inserted content if source removal fails. Text and table formatting are not preserved; merged-cell semantics are not reconstructed. |
 | List materialization | Partial | Top-level body list items become visible paragraphs with the source bullet variant or sequential Arabic, Latin, or Roman numbering; exposed indentation is retained. Native list semantics, list restart rules, and advanced numbering formats are not preserved. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
@@ -25,7 +25,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |
 
 ## Planned follow-on work
-1. Add Advanced Docs API support for page size, section/page breaks, headers/footers, and table cell styling where the API supports it.
+1. Add Advanced Docs API support for page size, inserting section breaks, headers/footers, and table-cell styling where the API supports it.
 2. Add fixture-based integration tests against representative Docs documents, including nested/merged tables and inline images.
 3. Add document-level undo/confirmation safeguards and broaden fixture-based integration coverage.
 4. Implement accessible list and table transformations with preservation tests.
