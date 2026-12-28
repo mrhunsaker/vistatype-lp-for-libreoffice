@@ -206,6 +206,13 @@ run("list materialization preserves bullet glyph variants and nested indentation
   assert.deepEqual(activeBody.children.map(p => p.getText()), ["• Parent", "◦ Nested", "▪ Square"]);
   assert.deepEqual(activeBody.children.map(p => [p.indentStart, p.indentFirstLine]), [[18, 0], [36, 18], [54, 36]]);
 });
+run("list materialization supplies safe indentation defaults when Docs returns null", () => {
+  activeBody = new Body([]);
+  activeBody.addListItem("No explicit indent", null, null, { glyphType: "BULLET", listId: "null-indent" });
+  assert.equal(context.vtListsToText_(), 1);
+  assert.equal(activeBody.children[0].getText(), "• No explicit indent");
+  assert.deepEqual([activeBody.children[0].indentStart, activeBody.children[0].indentFirstLine], [18, 0]);
+});
 run("list materialization preserves distinct nesting indentation", () => {
   activeBody = new Body([]);
   activeBody.addListItem("Parent item", 18, 0);
