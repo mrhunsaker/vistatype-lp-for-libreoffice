@@ -166,3 +166,7 @@ flowchart TD
  I --> J
  J --> K[Export PDF and check pagination]
 ```
+
+
+## Starter template
+The release includes an editable `VistaType-Google-Docs-Template.docx`. Import or open a copy in Google Docs, then verify that Atkinson Hyperlegible Next is available and has not been substituted. The template uses an 18 pt body baseline, 1.2 line spacing, 8 pt after paragraphs, US Letter pages, and 0.75-inch margins. Heading sizes/colors follow the add-on's default large-print hierarchy. The example table uses yellow/white bands and a repeating first row; the document also includes list styles, an image placeholder/caption, and static header/footer branding. Dynamic page numbers should be added in Google Docs after conversion if needed. Google Docs may repaginate the document, so inspect the full result before distribution.
