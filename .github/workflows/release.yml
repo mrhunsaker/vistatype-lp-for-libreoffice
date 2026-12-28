@@ -140,7 +140,7 @@ jobs:
       - name: Package Google Docs add-on source
         run: |
           mkdir -p release
-          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs modules appsscript.json README.md docs/user-guide.md)
+          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs modules appsscript.json README.md CHANGELOG.md docs/user-guide.md)
           unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" | grep -Fxq "appsscript.json"
           unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" | grep -Fxq "modules/compatibility.gs"
       - uses: actions/upload-artifact@v4
