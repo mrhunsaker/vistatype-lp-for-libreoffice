@@ -26,11 +26,18 @@ function onHomepage(e){
   .addWidget(vtButton_("Append text to document header","docsAppendHeader"))
   .addWidget(CardService.newTextInput().setFieldName("footerText").setTitle("Footer text to append"))
   .addWidget(vtButton_("Append text to document footer","docsAppendFooter"))
+  .addWidget(CardService.newTextInput().setFieldName("sectionNumber").setTitle("Section number (1 = first section)"))
+  .addWidget(CardService.newTextInput().setFieldName("sectionHeaderText").setTitle("Section-specific header text"))
+  .addWidget(vtButton_("Append text to section header","docsAppendSectionHeader"))
+  .addWidget(CardService.newTextInput().setFieldName("sectionFooterText").setTitle("Section-specific footer text"))
+  .addWidget(vtButton_("Append text to section footer","docsAppendSectionFooter"))
   .addWidget(vtButton_("Append next-page section break","docsAppendNextPageSection"))
   .addWidget(vtButton_("Append continuous section break","docsAppendContinuousSection"))
   .addWidget(vtButton_("Style first table header with high contrast","docsStyleTableHeader"))
   .addWidget(vtButton_("Band first table rows using Docs API","docsBandTableRows"))
   .addWidget(vtButton_("Distribute first table columns evenly","docsDistributeTableColumns"))
+  .addWidget(CardService.newTextInput().setFieldName("tableBorderWidth").setTitle("First-table border width (0.5–3 pt)"))
+  .addWidget(vtButton_("Set first-table border width","docsSetTableBorderWidth"))
   .addWidget(vtButton_("Keep first table rows intact across pages","docsKeepTableRowsTogether"))
   .addWidget(vtButton_("Allow first table rows to split","docsAllowTableRowsToSplit"));
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
@@ -77,11 +84,14 @@ function pageSetIpad11Landscape(e){return vtRun_("iPad 11-inch landscape page pr
 
 function docsAppendHeader(e){return vtRun_("Document header",function(){return vtAppendHeaderFooterText_("header",vtInput_(e,"headerText",""));});}
 function docsAppendFooter(e){return vtRun_("Document footer",function(){return vtAppendHeaderFooterText_("footer",vtInput_(e,"footerText",""));});}
+function docsAppendSectionHeader(e){return vtRun_("Section header",function(){return vtAppendSectionHeaderFooterText_("header",vtInput_(e,"sectionNumber",""),vtInput_(e,"sectionHeaderText",""));});}
+function docsAppendSectionFooter(e){return vtRun_("Section footer",function(){return vtAppendSectionHeaderFooterText_("footer",vtInput_(e,"sectionNumber",""),vtInput_(e,"sectionFooterText",""));});}
 function docsAppendNextPageSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("NEXT_PAGE");});}
 function docsAppendContinuousSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("CONTINUOUS");});}
 function docsStyleTableHeader(e){return vtRun_("Table header formatting",vtFormatFirstTableHeaderApi_);}
 function docsBandTableRows(e){return vtRun_("Table row banding",vtBandFirstTableRowsApi_);}
 
 function docsDistributeTableColumns(e){return vtRun_("Table column widths",vtDistributeFirstTableColumnsEvenly_);}
+function docsSetTableBorderWidth(e){return vtRun_("Table border width",function(){return vtSetFirstTableBorderWidth_(vtInput_(e,"tableBorderWidth",""));});}
 function docsKeepTableRowsTogether(e){return vtRun_("Table row pagination",function(){return vtSetFirstTableRowsPreventOverflow_(true);});}
 function docsAllowTableRowsToSplit(e){return vtRun_("Table row pagination",function(){return vtSetFirstTableRowsPreventOverflow_(false);});}
