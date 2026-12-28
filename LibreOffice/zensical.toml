@@ -67,5 +67,8 @@ def_list = {}
 footnotes = {}
 tables = {}
 toc = { permalink = true }
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
 
 [project.plugins.search]
