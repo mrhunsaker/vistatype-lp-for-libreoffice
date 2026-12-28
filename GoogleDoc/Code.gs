@@ -36,6 +36,8 @@ function onHomepage(e){
   .addWidget(vtButton_("Style first table header with high contrast","docsStyleTableHeader"))
   .addWidget(vtButton_("Band first table rows using Docs API","docsBandTableRows"))
   .addWidget(vtButton_("Distribute first table columns evenly","docsDistributeTableColumns"))
+  .addWidget(CardService.newTextInput().setFieldName("tableBorderWidth").setTitle("First-table border width (0.5–3 pt)"))
+  .addWidget(vtButton_("Set first-table border width","docsSetTableBorderWidth"))
   .addWidget(vtButton_("Keep first table rows intact across pages","docsKeepTableRowsTogether"))
   .addWidget(vtButton_("Allow first table rows to split","docsAllowTableRowsToSplit"));
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
@@ -90,5 +92,6 @@ function docsStyleTableHeader(e){return vtRun_("Table header formatting",vtForma
 function docsBandTableRows(e){return vtRun_("Table row banding",vtBandFirstTableRowsApi_);}
 
 function docsDistributeTableColumns(e){return vtRun_("Table column widths",vtDistributeFirstTableColumnsEvenly_);}
+function docsSetTableBorderWidth(e){return vtRun_("Table border width",function(){return vtSetFirstTableBorderWidth_(vtInput_(e,"tableBorderWidth",""));});}
 function docsKeepTableRowsTogether(e){return vtRun_("Table row pagination",function(){return vtSetFirstTableRowsPreventOverflow_(true);});}
 function docsAllowTableRowsToSplit(e){return vtRun_("Table row pagination",function(){return vtSetFirstTableRowsPreventOverflow_(false);});}
