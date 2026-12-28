@@ -16,7 +16,7 @@ install: build    ## close OpenOffice and its Quickstarter first
 remove:
 	$(UNOPKG) remove org.vistatype.largeprint
 
-test:             ## unit tests under Python 2.7
+test: template    ## unit tests under Python 2.7 (refreshes the ODF 1.2 template first)
 	$(PYTHON2) -B -m unittest discover -s tests -v
 	$(PYTHON) -B -m unittest tests/test_docs.py
 

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed
+- The release workflow now regenerates the OpenOffice guide and template, includes the template and suite-specific installation README in the release zip, and checks the archive contents.
+- Template generation saves ODF 1.2, removes LibreOffice-only namespaces, preserves the required uncompressed first `mimetype` entry, and rejects incompatible output.
+
+### Verified / unverified
+- Static source review only in this repair. Python 2.7 tests and the LibreOffice-backed template/guide generation run in CI; the extension has not yet been opened in Apache OpenOffice.
+
 ### Added
 - `Makefile`; icon, template and test-document generators; the folder no longer borrows files from
   `LibreOffice/` except for the parity comparison.

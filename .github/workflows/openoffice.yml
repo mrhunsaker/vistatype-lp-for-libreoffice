@@ -21,6 +21,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install LibreOffice UNO runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer python3-uno
+
+      - name: Regenerate the OpenOffice-compatible template
+        working-directory: OpenOffice/Python27Version
+        run: /usr/bin/python3 -B templates/build_template.py
+
       - name: Unit tests under Python 2.7
         run: >
           docker run --rm -v "$PWD/OpenOffice/Python27Version:/port" -w /port python:2.7-slim

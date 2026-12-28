@@ -1,0 +1,56 @@
+# fill_grave.py
+
+Batch FontForge Python script to populate missing or empty spacing grave accents (`U+0060`, decimal `96`, `grave`) from combining grave accents (`U+0300`, decimal `768`, `gravecomb`) across font styles (`.ttf`, `.otf`, `.sfd`).
+
+## What It Does
+
+* **Fills missing/empty `grave` (`U+0060`):** Creates the `U+0060` slot if absent and copies contours, component references, or clipboard data from `U+0300` (`gravecomb`).
+* **Batch processing:** Accepts one or more font files or directories containing font styles and writes patched copies to a `patched/` subdirectory beside each input file (leaving originals untouched).
+* **Monospace detection & width guard (`--monospace`, `--force-width`):** Detects monospace advance width from fixed-pitch metadata (`isFixedPitch`), `space` (`U+0020`), or the dominant non-combining glyph width, and guards against overriding widths that differ sharply from the detected value unless `--force-width` is passed.
+* **Horizontal centering (`--center`):** With `--monospace`, adjusts `U+0060` advance width and translates its bounding box horizontally so left and right side bearings match.
+* **Verification & summary:** Re-opens each exported font to confirm whether `U+0060` is non-empty and prints a final `ok` / `skip` / `still_empty` summary.
+
+## Requirements
+
+* [FontForge](https://fontforge.org/) with Python scripting support (`fontforge -script`).
+
+## Usage
+
+```bash
+# Proportional / general font family
+fontforge -script fill_grave.py /path/to/font_styles_folder
+
+# Monospace family with horizontal centering
+fontforge -script fill_grave.py --monospace --center /path/to/mono_font_styles_folder
+
+# Monospace family, overriding mismatched style widths (e.g., italics)
+fontforge -script fill_grave.py --monospace --center --force-width /path/to/mono_font_styles_folder
+```
+
+### CLI Flags
+
+| Flag | Description |
+| --- | --- |
+| `paths` | One or more `.ttf`, `.otf`, or `.sfd` files or directories to process. |
+| `--monospace` | Detect monospace advance width and apply it to `U+0060` when within tolerance (or zero). |
+| `--center` | Horizontally center `U+0060` inside the monospace advance width. |
+| `--force-width` | Override `U+0060` advance width even if it differs by more than 2 units from the detected monospace width. |
+
+## Verification
+
+Confirm that a patched file contains `U+0060` with foreground contours:
+
+```bash
+fontforge -lang=py -c '
+import fontforge
+f = fontforge.open("/path/to/font_styles_folder/patched/YourFont-Regular.otf")
+print("0x0300:", 0x0300 in f, len(f[0x0300].foreground) if 0x0300 in f else None, f[0x0300].width if 0x0300 in f else None)
+print("0x0060:", 0x0060 in f, len(f[0x0060].foreground) if 0x0060 in f else None, f[0x0060].width if 0x0060 in f else None)
+'
+```
+
+## Caveats
+
+* **Pointed at source folders, not `patched/`:** Always run against your original style directories so you do not re-process already-exported outputs.
+* **Optical vs. bounding-box centering:** Bounding-box centering can look slightly off on slanted/italic accents; inspect one italic export visually.
+* **Variable fonts & licensing:** Static style exports (`.ttf`/`.otf`/`.sfd`) are much more reliable in FontForge than variable binaries. Check the upstream font license (for example, SIL OFL terms and reserved font name rules) before distributing modified builds.

@@ -30,7 +30,10 @@ def main():
     target = os.path.join(DOCS, "VistaType-Users-Guide.odt")
     with tempfile.TemporaryDirectory() as folder:
         draft = os.path.join(folder, "draft.odt")
-        subprocess.run(["pandoc", "user-guide.md", "--toc", "--toc-depth=2", "-o", draft], cwd=DOCS, check=True)
+        version = os.environ.get("VISTATYPE_VERSION")  # set by the release workflow
+        stamp = ["-M", "date=Release " + version] if version else []
+        subprocess.run(["pandoc", "user-guide.md", "--toc", "--toc-depth=2", "-o", draft] + stamp,
+                       cwd=DOCS, check=True)
         process, profile = P.start_soffice(2180)
         try:
             P.Ctx.desktop = P.connect(2180)

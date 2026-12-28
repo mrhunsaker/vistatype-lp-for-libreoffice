@@ -6,7 +6,13 @@ when there is one. When an item in that file is marked complete, its `changelog_
 field must point at the entry below that records the fix.
 
 Rules for entries: say what changed, why, how it was verified, and what is still unverified.
-Work happens on branch `feature/libreoffice-port`; only files under `LibreOffice/` are edited.
+LibreOffice and Apache OpenOffice implementations are maintained in their respective source trees.
+
+## 2026-12-27 — Release assets and OpenOffice template compatibility
+
+- Both suite archives include their own template and installation README; tagged releases regenerate templates and user guides.
+- OpenOffice template generation targets ODF 1.2, strips LibreOffice-only namespaces, and checks the package before use.
+- The release workflow validates each suite's actual user-guide filename and all required archive members.
 
 ## 2026-12-27 — Apache OpenOffice documentation
 

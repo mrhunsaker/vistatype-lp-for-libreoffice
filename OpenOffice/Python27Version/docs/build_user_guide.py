@@ -39,7 +39,9 @@ def save_as_odf_12(context):
 def main():
     with tempfile.TemporaryDirectory() as folder:
         draft = os.path.join(folder, "draft.odt")
-        subprocess.run(["pandoc", "user-guide.md", "--toc", "--toc-depth=2", "-o", draft],
+        version = os.environ.get("VISTATYPE_VERSION")  # set by the release workflow
+        stamp = ["-M", "date=Release " + version] if version else []
+        subprocess.run(["pandoc", "user-guide.md", "--toc", "--toc-depth=2", "-o", draft] + stamp,
                        cwd=DOCS, check=True)
         process, profile, context, desktop = office.start(2243)
         try:
