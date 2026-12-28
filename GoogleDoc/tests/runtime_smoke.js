@@ -718,3 +718,32 @@ run("text-only table conversions reject unknown rich elements before source repl
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
+
+
+run("row-text replacement rolls back a paragraph when styling fails after insertion", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"]]);
+  const insert = activeBody.insertParagraph.bind(activeBody);
+  activeBody.insertParagraph = (index, value) => {
+    const paragraph = insert(index, value);
+    paragraph.setSpacingAfter = () => { throw new Error("simulated paragraph styling failure"); };
+    return paragraph;
+  };
+  assert.throws(() => context.vtTableRowsToText_(), /simulated paragraph styling failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+
+run("accessible-text conversion rolls back paragraphs when styling fails after insertion", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Name"], ["Ada"]]);
+  const insert = activeBody.insertParagraph.bind(activeBody);
+  activeBody.insertParagraph = (index, value) => {
+    const paragraph = insert(index, value);
+    paragraph.setSpacingAfter = () => { throw new Error("simulated paragraph styling failure"); };
+    return paragraph;
+  };
+  assert.throws(() => context.vtTablesToAccessibleText_(), /simulated paragraph styling failure/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
