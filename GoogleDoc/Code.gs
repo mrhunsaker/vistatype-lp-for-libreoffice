@@ -101,6 +101,7 @@ function pageSetTabletPreset(e){var key=String(vtInput_(e,"tabletPreset","ipad11
 function docsAppendHeader(e){return vtRun_("Document header",function(){return vtAppendHeaderFooterText_("header",vtInput_(e,"headerText",""));});}
 function docsAppendFooter(e){return vtRun_("Document footer",function(){return vtAppendHeaderFooterText_("footer",vtInput_(e,"footerText",""));});}
 function docsRemoveHeadersFooters(e){return vtRun_("Remove headers and footers",vtDeleteAllHeadersFooters_);}
+function docsProtectHeadingPagination(e){return vtRun_("Heading pagination",vtProtectHeadingPagination_);}
 function docsAppendSectionHeader(e){return vtRun_("Section header",function(){return vtAppendSectionHeaderFooterText_("header",vtInput_(e,"sectionNumber",""),vtInput_(e,"sectionHeaderText",""));});}
 function docsAppendSectionFooter(e){return vtRun_("Section footer",function(){return vtAppendSectionHeaderFooterText_("footer",vtInput_(e,"sectionNumber",""),vtInput_(e,"sectionFooterText",""));});}
 function docsAppendNextPageSection(e){return vtRun_("Section break",function(){return vtInsertSectionBreak_("NEXT_PAGE");});}
