@@ -940,6 +940,39 @@ run("Docs API appends footer text to an existing footer without creating a dupli
 });
 
 
+run("Docs API keeps title and heading paragraphs with next and lines together", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-heading-pagination" },
+    documentTab: { body: { content: [
+      { startIndex: 1, endIndex: 8, paragraph: { paragraphStyle: { namedStyleType: "HEADING_1" } } },
+      { startIndex: 8, endIndex: 22, paragraph: { paragraphStyle: { namedStyleType: "NORMAL_TEXT" } } },
+      { startIndex: 22, endIndex: 40, table: { tableRows: [{ tableCells: [{
+        content: [{ startIndex: 23, endIndex: 31, paragraph: { paragraphStyle: { namedStyleType: "HEADING_2" } } }]
+      }] }] } }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtProtectHeadingPagination_(), "2 title/heading paragraph(s) set to keep with next and keep lines together");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests)), [
+    { updateParagraphStyle: {
+      range: { startIndex: 1, endIndex: 8, tabId: "tab-heading-pagination" },
+      paragraphStyle: { keepWithNext: true, keepLinesTogether: true },
+      fields: "keepWithNext,keepLinesTogether"
+    } },
+    { updateParagraphStyle: {
+      range: { startIndex: 23, endIndex: 31, tabId: "tab-heading-pagination" },
+      paragraphStyle: { keepWithNext: true, keepLinesTogether: true },
+      fields: "keepWithNext,keepLinesTogether"
+    } }
+  ]);
+  activeDocsApiResource.tabs[0].documentTab.body.content = [
+    { startIndex: 1, endIndex: 10, paragraph: { paragraphStyle: { namedStyleType: "NORMAL_TEXT" } } }
+  ];
+  activeDocsApiRequests = [];
+  assert.equal(context.vtProtectHeadingPagination_(), "no title or heading paragraphs found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
 run("Docs API removes all document headers and footers in the first tab", () => {
   activeDocsApiResource = { tabs: [{
     tabProperties: { tabId: "tab-remove-hf" },
