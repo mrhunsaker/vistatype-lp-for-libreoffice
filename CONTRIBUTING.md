@@ -34,7 +34,16 @@ Run commands from the repository root unless stated otherwise.
 ### Google Docs add-on
 - Run the repository GitHub Actions CI workflow, which validates Apps Script syntax and the manifest, executes mocked runtime smoke tests, runs Python source/documentation checks, and generates documentation/template assets.
 - Core test entry points are GoogleDoc/tests/runtime_smoke.js, GoogleDoc/tests/test_sources.py, and the build-asset tests under GoogleDoc/tests/.
-- For a local run, inspect the Google Docs CI workflow for authoritative commands and required Python/Node dependencies.
+- Run the Google Docs checks locally from the repository root:
+  ```bash
+  python -m pip install python-docx
+  cd GoogleDoc
+  for source in Code.gs modules/*.gs; do node --check < "$source"; done
+  python -m json.tool appsscript.json >/dev/null
+  node tests/runtime_smoke.js
+  python -m unittest discover -s tests -v
+  python tools/build_assets.py --output-dir /tmp/vistatype-google-docs
+  ```
 - Mocked tests do not replace a live Google Workspace test deployment. Enable the Advanced Google Docs service and Google Docs API in a test Cloud project, use a duplicate document, and test representative content before release.
 
 ### LibreOffice Writer
