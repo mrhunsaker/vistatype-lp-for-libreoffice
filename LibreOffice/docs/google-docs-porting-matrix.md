@@ -1,11 +1,11 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 42 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 59 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
 | Apply large-print sizes (14–42 pt) | Partial | Body size input accepts 14–42; heading hierarchy and colors are applied. A separate selection-aware action sets the selected text range to a chosen size. |
-| Prepare document | Implemented, conservative | Applies large-print styles, whitespace/typographic cleanup, and yellow table banding. Intentional blank paragraphs are preserved. |
+| Prepare document | Implemented, conservative | Sets all four body margins to 0.75 inch, applies large-print styles, whitespace/typographic cleanup, and yellow table banding. Intentional blank paragraphs and existing tab stops are preserved. The separate Apply large-print styles action preserves existing margins. |
 | Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. Separate commands explicitly convert tabs to spaces, collapse repeated underscores, and remove square bullet glyphs. |
 | Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
 | Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |
@@ -13,26 +13,29 @@ This matrix compares LibreOffice Writer command families with the current native
 | White text visibility | Implemented, basic | Converts pure white text runs to black. |
 | Heading and paragraph spacing | Partial | Built-in heading spacing and body line/paragraph spacing; no complete UNO parity. |
 | Character tracking, small caps, italics conversion | Deferred | DocumentApp has no direct equivalent for several Writer character properties. |
-| Page setup presets | Partial | Margin presets only; no paper-size, mirrored margin, device-specific page geometry, or section style mapping. |
-| Headers, footers, page breaks, tab stops | Deferred | Some operations require Docs API requests or manual review. |
+| Page setup presets and columns | Partial | US Letter portrait/landscape and iPad 11-inch portrait/landscape page-size presets with margins, plus true one-, two-, and three-column section layouts through the Advanced Docs API. Other tablet sizes and mirrored/bound margins are not implemented; column changes apply across all sections in the first tab. |
+| Headers, footers, section breaks, page breaks, tab stops | Partial | Static text can be appended to document-level default headers/footers or to a selected section's own default header/footer using Docs API. Next-page and continuous section breaks can be appended at the end of the first tab. Dynamic page-number fields and first/even-page variants remain unavailable; the current createHeader/createFooter request exposes only the DEFAULT type. Tab-stop presets remain deferred. |
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
-| Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. |
-| Table conversion, transpose, fill cells, row conversion, column reflow | Partial | Accessible-text conversion, row-text conversion, column-header-labeled cell conversion, one-paragraph-per-cell conversion, and transpose operate on rectangular top-level tables. Two-/three-column reflow rebuilds a rectangular table in row-major order. Replacement conversions are text-only; ragged/merged tables and cells containing nested tables, images, and drawings are rejected. Rich formatting, image-aware grouping, native list styles, and transcriber notes are not preserved. |
+| Table banding and header formatting | Implemented, partial | DocumentApp row banding and first-row/first-column emphasis, plus Docs API first-table header styling (dark fill/white bold text/padding), row banding, evenly distributed column widths, configurable 0.5–3 pt solid-black borders on all first-table cell edges, row prevent-overflow pagination, and pin/unpin repeating header row. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. Complex merged-cell styling requires live verification. |
+| Table conversion, transpose, fill cells, column reflow | Partial | Text replacements use rectangular top-level tables. Operations preflight nested tables, inline images, drawings, hyperlinks, and unsupported embedded elements; accessible-text conversion checks all eligible tables before changing any. Replacement helpers roll back inserted content if source removal fails. Text and table formatting are not preserved; merged-cell semantics are not reconstructed. |
 | List materialization | Partial | Top-level body list items become visible paragraphs with the source bullet variant or sequential Arabic, Latin, or Roman numbering; exposed indentation is retained. Native list semantics, list restart rules, and advanced numbering formats are not preserved. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
 | Publisher $pg references | Partial | Append, candidate scan, and syntax validation; values outside 1–4 digits are flagged. No reliable page mapping or automatic retagging. |
 | Compatibility report | Expanded structural audit | Counts nested/ragged tables, inline images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections; pagination and floating objects remain manual checks. |
 | Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |
 
-## Deferred Writer workflows and API boundaries
-
-Writer-specific row-only and row/column-header table-to-list workflows, exact transcriber notes, image-aware table/list grouping, repeating table headers, keep-with-next table grouping, advanced header styling, border-weight scaling, image anchoring/styling, and true page-section columns are not reproduced by this adapter. Two-/three-column reflow creates a replacement table, not page columns. Text-only table replacements reject ragged/merged structures and embedded objects rather than silently dropping them. Some capabilities may be possible through the Advanced Google Docs API, but they are not implemented or validated.
-
 ## Planned follow-on work
-1. Add Advanced Docs API support for page size, section/page breaks, headers/footers, and table cell styling where the API supports it.
+1. Add live Workspace integration fixtures for section-specific headers/footers, merged-table styling, and document pagination; the new section-specific actions currently have mocked request-shape coverage only.
 2. Add fixture-based integration tests against representative Docs documents, including nested/merged tables and inline images.
 3. Add document-level undo/confirmation safeguards and broaden fixture-based integration coverage.
 4. Implement accessible list and table transformations with preservation tests.
 5. Revisit print-page tagging only if a stable publisher pagination source is available.
 
 Do not treat the status labels as proof of production readiness. The Apps Script source must be tested in a live Google Workspace test deployment before distribution.
+
+
+## Published documentation map
+
+- [Google Docs platform overview](google-docs.md).
+- [Complete Google Docs user guide](google-docs-user-guide.md).
+- [Table-conversion boundaries](google-docs-table-boundaries.md).
