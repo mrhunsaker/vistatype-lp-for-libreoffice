@@ -12,6 +12,22 @@ Choose the version for the application in which you edit documents:
 
 <small>These packages are not interchangeable. In particular, the LibreOffice and OpenOffice packages may share the filename `vistatype-lp.oxt`, but each is built for a different runtime.</small>
 
+## Choose your platform
+
+```mermaid
+flowchart TD
+ A[Choose document editor] --> B{Where do you edit?}
+ B -->|LibreOffice Writer| L[LibreOffice extension: Python 3 and UNO]
+ B -->|Apache OpenOffice Writer| O[OpenOffice extension: Python 2.7-compatible port]
+ B -->|Google Docs| G[Google Docs add-on: Apps Script]
+ L --> LU[LibreOffice user guide]
+ O --> OU[OpenOffice user guide]
+ G --> GU[Google Docs user guide]
+ O -. experimental; validate in app .-> OV[OpenOffice runtime check]
+ G -. test deployment required .-> GV[Workspace authorization and test]
+```
+
+
 ## Select an integration
 
 ### [LibreOffice Writer](libreoffice.md)
@@ -62,19 +78,3 @@ A feature is considered supported only within the boundaries documented for that
 ## License
 
 GPL-3.0-or-later. See the repository-root [LICENSE](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/LICENSE).
-
-
-## Choose your platform
-
-```mermaid
-flowchart TD
- A[Choose document editor] --> B{Where do you edit?}
- B -->|LibreOffice Writer| L[LibreOffice extension: Python 3 and UNO]
- B -->|Apache OpenOffice Writer| O[OpenOffice extension: Python 2.7-compatible port]
- B -->|Google Docs| G[Google Docs add-on: Apps Script]
- L --> LU[LibreOffice user guide]
- O --> OU[OpenOffice user guide]
- G --> GU[Google Docs user guide]
- O -. experimental; validate in app .-> OV[OpenOffice runtime check]
- G -. test deployment required .-> GV[Workspace authorization and test]
-```
