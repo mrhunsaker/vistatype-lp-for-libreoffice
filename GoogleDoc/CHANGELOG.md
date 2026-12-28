@@ -8,6 +8,9 @@
 - Added US Letter portrait/landscape and iPad 11-inch portrait/landscape page-size presets using `updateDocumentStyle`; the actions set page dimensions and margins on the first document tab.
 - Added mocked Docs API coverage for table start locations, tab-aware requests, pin/unpin behavior, section ranges, column counts, and unavailable-service errors.
 - Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
+- Added mocked coverage for header/footer segment creation and insertion, existing default-footer reuse, section-break request shapes, table-cell ranges, and high-contrast header text styling.
+- Added repository contribution, code-of-conduct, security, and support policies; issue and pull-request templates; and published documentation navigation to the community guidance.
+- Added default header/footer text insertion, next-page and continuous section breaks appended at the end of the first tab, high-contrast first-row table styling, and first-table row banding through Docs API requests.
 - Added mocked coverage for header/footer segment creation and insertion, existing footer reuse, section-break request shapes, table-cell ranges, and white-on-dark header text styling.
 
 - Separated large-print typography from page geometry: **Apply large-print styles** now preserves existing margins, while **Prepare document** explicitly applies the documented 0.75-inch body margins.
