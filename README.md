@@ -137,9 +137,9 @@ Use the [port status](LibreOffice/docs/port-status.md), [parity audit](LibreOffi
 
 The LibreOffice port is not a line-for-line copy of the Word product. Among the documented differences, it does not include the Word braille/Duxbury (DBT) workflows, uses Atkinson Hyperlegible Next, applies yellow caption/description backgrounds and direct cell table banding, includes tablet page presets, and presents commands through seven toolbar dialogs. Some Word workflows remain partial or unported; consult the [parity audit](LibreOffice/docs/parity-audit.md).
 
-## Apache OpenOffice
+## Apache OpenOffice Writer
 
-A separate, **experimental** build for Apache OpenOffice Writer, ported to the Python 2.7 that OpenOffice runs. It has its own user guide, build steps and tests.
+A separate, **experimental** extension for Apache OpenOffice Writer 4.1, ported to the Python 2.7-compatible runtime. It has its own OXT package, bundled template, seven-dialog toolbar, build scripts, tests, and [complete user guide](OpenOffice/Python27Version/docs/user-guide.md).
 
 - **Users:** [OpenOffice User's Guide](OpenOffice/OpenOffice-Users-Guide.odt) ([text version](OpenOffice/Python27Version/docs/user-guide.md))
 - **Start here:** [OpenOffice/README.md](OpenOffice/README.md)
@@ -157,16 +157,16 @@ Add `built-extension/vistatype-lp.oxt` with **Tools > Extension Manager**, then 
 
 Unit tests pass under Python 2.7, and the commands match the LibreOffice version when the Python 2.7 code drives LibreOffice through a test bridge. It has not been thoroughly tried inside Apache OpenOffice. Changes to the LibreOffice code are ported by hand.
 
-## Google Docs
+## Google Docs add-on
 
-The Google Docs port is an **active native Apps Script implementation in progress** in [GoogleDoc/](GoogleDoc/). It uses Google Docs-native APIs; LibreOffice UNO/Python and OpenOffice Python 2.7 code cannot run inside Google Docs.
+The Google Docs integration is an **active native Apps Script add-on** in [GoogleDoc/](GoogleDoc/). It is a separate Workspace product with its own manifest, deployment procedure, side panel, tests, and release assets. It uses Google Docs-native APIs; LibreOffice UNO/Python and OpenOffice Python 2.7 code cannot run inside Google Docs.
 
 ### Implemented scope
 
 - Large-print body sizing and semantic heading styles.
 - Conservative whitespace and typography cleanup. Default cleanup preserves intentional blank paragraphs and tab stops; removal of blank paragraphs and tab-to-space conversion are explicit actions.
 - Hyperlink handling (plain-text URL display, clickable URL display, and link removal), selection-aware 14–42 pt text sizing, white-text visibility, and paragraph/heading normalization.
-- Table banding, header styling, empty-cell fill, non-destructive table integrity reporting, rectangular table-to-text conversion, and first-table transpose.
+- Table banding, header styling, empty-cell fill, non-destructive table integrity reporting, accessible-text conversion, row-text and column-header-labeled conversion, one-paragraph-per-cell conversion, first-table transpose, and two-/three-column table reflow. Replacement transformations are text-only and reject unsupported embedded content.
 - Inline image resizing and alt-description captions; top-level list materialization.
 - Letter margin presets, page breaks before Heading 1, contents cleanup, and publisher `$pg` marker tools.
 - A structural compatibility report for nested/ragged tables, inline images without alt descriptions, and header/footer sections.
