@@ -1,6 +1,15 @@
 # Google Docs add-on changelog
 
-## Unreleased — row and column-header table conversion
+## Unreleased — Google Docs safety and parity audit
+
+- Separated large-print typography from page geometry: **Apply large-print styles** now preserves existing margins, while **Prepare document** explicitly applies the documented 0.75-inch body margins.
+- Hardened accessible-text conversion to preflight all eligible top-level tables before changing any of them; nested tables, inline images, and drawings stop the action without partial table replacement.
+- Hardened transpose with rectangularity and embedded-object preflight plus rollback if replacement-table insertion or source removal fails.
+- Routed one-paragraph-per-cell replacement through the rollback-safe paragraph replacement helper.
+- Corrected cell-text trailing carriage-return normalization.
+- Added regression tests for multi-table preflight, embedded drawings, and replacement rollback.
+
+## Previous — row and column-header table conversion
 
 - Added a row-text conversion for the first rectangular top-level table, joining nonempty cells in each row into a plain paragraph.
 - Added a column-header-labeled conversion that emits one text paragraph per data cell and identifies blank values.
