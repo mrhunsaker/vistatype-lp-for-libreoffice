@@ -3,7 +3,7 @@ name: Feature request
 about: Propose an improvement to VistaType
 title: "[Feature] "
 labels: enhancement
-assignees: ""
+assignees: []
 ---
 
 ## Platform(s)
