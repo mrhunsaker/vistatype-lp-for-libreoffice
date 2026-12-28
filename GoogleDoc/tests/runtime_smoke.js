@@ -319,6 +319,33 @@ run("text-only table conversion rejects image content before changing the source
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
+run("row-only table conversion emits one paragraph per nonempty row", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Ada", "36", ""], ["Linus", "55", "Engineer"], ["", "", ""]]);
+  assert.equal(context.vtTableRowsToText_(), "2 row paragraphs created; empty cells omitted");
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Ada — 36", "Linus — 55 — Engineer"]);
+});
+run("column-header table conversion emits one labeled paragraph per data cell", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["Name", "Age"], ["Ada", "36"], ["Linus", ""]]);
+  assert.equal(context.vtTableHeaderRowsToText_(), "4 header-labeled cell paragraphs created; empty cells identified");
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["Name: Ada", "Age: 36", "Name: Linus", "Age: (blank)"]);
+});
+run("column-header table conversion requires a header and data row without source mutation", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Name", "Age"]]);
+  assert.throws(() => context.vtTableHeaderRowsToText_(), /header row and at least one data row/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+run("row and column-header table conversions reject embedded objects before changing source", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
+  source.getRow(1).getCell(1).children.push({ getType: () => types.INLINE_DRAWING });
+  assert.throws(() => context.vtTableRowsToText_(), /images.*drawings/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
 run("transpose skips an empty table without throwing", () => {
   activeBody = new Body([]);
   activeBody.addTable([]);
