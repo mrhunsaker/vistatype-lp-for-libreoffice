@@ -818,6 +818,9 @@ run("true page-column actions update every section in the first document tab", (
   activeDocsApiRequests = [];
   assert.equal(context.vtSetPageColumns_(1), "1 page column applied to all sections in the first document tab");
   assert.deepEqual(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties, []);
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPageColumns_(3), "3 page columns applied to all sections in the first document tab");
+  assert.equal(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties.length, 3);
   assert.throws(() => context.vtSetPageColumns_(4), /one, two, or three/);
 });
 
