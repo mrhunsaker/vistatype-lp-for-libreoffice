@@ -21,7 +21,6 @@ function onHomepage(e){
   .addWidget(vtButton_("US Letter · 0.5 inch margins","pageLetterHalfInch")).addWidget(vtButton_("Insert page breaks before Heading 1","pageBreaksBeforeHeading1")).addWidget(vtButton_("Resize oversized images","graphicsResize"))
   .addWidget(vtButton_("Insert captions from image descriptions","graphicsShowDescriptions"))
   .addWidget(vtButton_("Set all sections to 2 page columns","pageSetTwoColumns")).addWidget(vtButton_("Set all sections to 3 page columns","pageSetThreeColumns")).addWidget(vtButton_("Restore 1 page column","pageSetOneColumn"))
-  .addWidget(vtButton_("US Letter — 1-inch margins","pageSetLetter1Inch")).addWidget(vtButton_("US Letter — 0.75-inch margins","pageSetLetter075Inch")).addWidget(vtButton_("US Letter — 0.5-inch margins","pageSetLetterHalfInch"))
   .addWidget(vtButton_("US Letter landscape","pageSetLetterLandscape")).addWidget(vtButton_("iPad 11-inch portrait","pageSetIpad11Portrait")).addWidget(vtButton_("iPad 11-inch landscape","pageSetIpad11Landscape"));
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
   .addWidget(CardService.newTextInput().setFieldName("pageNumber").setTitle("Print page number"))
@@ -49,7 +48,7 @@ function tableToColumnText(e){return vtRun_("Table to column text",vtTableToColu
 function tableColorYellowOnWhite(e){return vtRun_("Yellow table bands",function(){return vtBandTables_("yellow");});}function tableColorGrayScale(e){return vtRun_("Gray table bands",function(){return vtBandTables_("gray");});}function tableColorYellowOnBlack(e){return vtRun_("High-contrast bands",function(){return vtBandTables_("contrast");});}
 function tableFillEmptyCells(e){return vtRun_("Fill empty cells",vtFillEmptyCells_);}function tableHeaderSetup(e){return vtRun_("Table headers",vtFormatTableHeaders_);}
 function tableFirstColumnHeaders(e){return vtRun_("First-column row headers",vtFormatFirstColumnHeaders_);}function tableCheckIntegrity(e){return vtRun_("Table integrity report",vtTableIntegrityReport_);}function tableToAccessibleList(e){return vtRun_("Table conversion",vtTablesToAccessibleText_);}function tableTranspose(e){return vtRun_("Table transpose",vtTransposeFirstTable_);}
-function pageLetter1Inch(e){return vtRun_("Page margins",function(){return vtSetMargins_(72);});}function pageLetter075Inch(e){return vtRun_("Page margins",function(){return vtSetMargins_(54);});}function pageLetterHalfInch(e){return vtRun_("Page margins",function(){return vtSetMargins_(36);});}
+function pageLetter1Inch(e){return vtRun_("US Letter 1-inch page preset",function(){return vtSetPagePreset_("letter1");});}function pageLetter075Inch(e){return vtRun_("US Letter 0.75-inch page preset",function(){return vtSetPagePreset_("letter075");});}function pageLetterHalfInch(e){return vtRun_("US Letter 0.5-inch page preset",function(){return vtSetPagePreset_("letterHalf");});}
 function pageBreaksBeforeHeading1(e){return vtRun_("Page breaks before Heading 1",vtInsertBreaksBeforeH1_);}
 function graphicsResize(e){return vtRun_("Image resizing",vtResizeImages_);}function graphicsShowDescriptions(e){return vtRun_("Image captions",vtCaptionImages_);}function listsToText(e){return vtRun_("List conversion",vtListsToText_);}
 function refPagesTagParagraph(e){var n=String(vtInput_(e,"pageNumber","")).trim();if(!/^[0-9]{1,4}$/.test(n))return vtNotify_("Enter a page number with 1–4 digits.");return vtRun_("Page marker",function(){return vtAppendPageMarker_(n);});}
@@ -61,9 +60,6 @@ function pageSetOneColumn(e){return vtRun_("One-column page layout",function(){r
 function pageSetTwoColumns(e){return vtRun_("Two-column page layout",function(){return vtSetPageColumns_(2);});}
 function pageSetThreeColumns(e){return vtRun_("Three-column page layout",function(){return vtSetPageColumns_(3);});}
 
-function pageSetLetter1Inch(e){return vtRun_("US Letter 1-inch page preset",function(){return vtSetPagePreset_("letter1");});}
-function pageSetLetter075Inch(e){return vtRun_("US Letter 0.75-inch page preset",function(){return vtSetPagePreset_("letter075");});}
-function pageSetLetterHalfInch(e){return vtRun_("US Letter 0.5-inch page preset",function(){return vtSetPagePreset_("letterHalf");});}
 function pageSetLetterLandscape(e){return vtRun_("US Letter landscape page preset",function(){return vtSetPagePreset_("letterLandscape");});}
 function pageSetIpad11Portrait(e){return vtRun_("iPad 11-inch portrait page preset",function(){return vtSetPagePreset_("ipad11Portrait");});}
 function pageSetIpad11Landscape(e){return vtRun_("iPad 11-inch landscape page preset",function(){return vtSetPagePreset_("ipad11Landscape");});}
