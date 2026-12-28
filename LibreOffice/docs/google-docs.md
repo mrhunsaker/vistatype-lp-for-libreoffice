@@ -12,7 +12,7 @@ VistaType for Google Docs is a native Google Workspace add-on built with Apps Sc
 - **Document preparation:** conservative whitespace and punctuation cleanup with safe defaults that preserve blank paragraphs and tab stops.
 - **Explicit cleanup tools:** manual blank-paragraph removal, tab-to-space conversion, repeated-underscore collapsing, square-bullet removal, and hyperlink display/formatting controls.
 - **Selection-aware formatting:** apply a validated size to the current selection, including partial text runs.
-- **Tables:** banding, first-row/first-column emphasis, empty-cell fill, non-destructive integrity reporting, accessible-text conversion, transpose, one-paragraph-per-cell conversion, and two-/three-column table reflow.
+- **Tables:** banding, first-row/first-column emphasis, empty-cell fill, non-destructive integrity reporting, accessible-text conversion, row-text and column-header-labeled text conversion, transpose, one-paragraph-per-cell conversion, and two-/three-column table reflow.
 - **Lists and graphics:** materialize common bullet/numbered lists as text, resize oversized inline images, and insert captions from image descriptions.
 - **Page and publisher references:** Letter margin presets, page breaks before Heading 1, contents cleanup, candidate page-reference scanning, and `$pg` marker append/validation.
 - **Compatibility report:** structural counts and warnings for nested/ragged tables, images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections.
