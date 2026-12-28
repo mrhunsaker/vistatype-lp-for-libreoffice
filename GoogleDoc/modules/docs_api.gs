@@ -114,7 +114,7 @@ function vtFirstTableData_(){
  for(var i=0;i<resource.body.content.length;i++){
   var element=resource.body.content[i];
   if(element.table&&typeof element.startIndex==="number"){
-   return {documentId:resource.documentId,tabId:resource.tabId,startIndex:element.startIndex,table:element.table};
+   return {documentId:resource.documentId,tabId:resource.tabId,startIndex:element.startIndex,table:element.table,documentTab:resource.documentTab};
   }
  }
  return null;
@@ -201,7 +201,7 @@ function vtSetFirstTableRowsPreventOverflow_(enabled){
  if(typeof enabled!=="boolean")throw new Error("Row pagination setting must be true or false.");
  var data=vtFirstTableData_();
  if(!data)return "no top-level table found in the first document tab";
- if(vtDocsApiIsPageless_(vtDocsApiDocumentBody_()))throw new Error("Switch the document to Pages mode before changing table row pagination.");
+ if(vtDocsApiIsPageless_({documentTab:data.documentTab}))throw new Error("Switch the document to Pages mode before changing table row pagination.");
  var rows=data.table.tableRows||[];
  if(!rows.length)return "the first table has no rows";
  var indices=[];
