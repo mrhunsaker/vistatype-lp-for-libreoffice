@@ -141,7 +141,7 @@ function run(name, fn) {
 
 run("table text cleanup normalizes plain cells and skips nested/irregular content", () => {
   activeBody = new Body([]);
-  const simple = activeBody.addTable([["  A   value  ", "B\\tC"], ["D\\nE", "F"]]);
+  const simple = activeBody.addTable([["  A   value  ", "B\tC"], ["D\nE", "F"]]);
   const irregular = activeBody.addTable([["A", "B"], ["C"]]);
   const nested = activeBody.addTable([["Parent"]]);
   nested.getRow(0).getCell(0).children.push(new Table([[ "Nested  value" ]], nested.getRow(0).getCell(0)));
