@@ -46,6 +46,7 @@ class TableCell {
   constructor(value) { this.value = value; this.children = []; }
   getType() { return types.TABLE_CELL; }
   getText() { return this.value; }
+  setText(value) { this.value = value; this.children = []; return this; }
   setBackgroundColor(color) { this.backgroundColor = color; return this; }
   getNumChildren() { return this.children.length; }
   getChild(i) { return this.children[i]; }
@@ -137,6 +138,20 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("table text cleanup normalizes plain cells and skips nested/irregular content", () => {
+  activeBody = new Body([]);
+  const simple = activeBody.addTable([["  A   value  ", "B\\tC"], ["D\\nE", "F"]]);
+  const irregular = activeBody.addTable([["A", "B"], ["C"]]);
+  const nested = activeBody.addTable([["Parent"]]);
+  nested.getRow(0).getCell(0).children.push(new Table([[ "Nested  value" ]], nested.getRow(0).getCell(0)));
+  assert.equal(context.vtCleanSimpleTableText_(), "3 cell(s) normalized in 1 simple top-level table(s); 2 table(s) skipped");
+  assert.equal(simple.getRow(0).getCell(0).getText(), "A value");
+  assert.equal(simple.getRow(0).getCell(1).getText(), "B C");
+  assert.equal(simple.getRow(1).getCell(0).getText(), "D E");
+  assert.equal(irregular.getRow(0).getCell(0).getText(), "A");
+  assert.equal(nested.getRow(0).getCell(0).getText(), "Parent");
+});
 
 run("table cleanup removes only blank top-level paragraphs immediately before tables", () => {
   activeBody = new Body(["Intro", "", "  "]);
