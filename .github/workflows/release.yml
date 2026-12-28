@@ -176,6 +176,17 @@ jobs:
             done
           done
 
+      - name: Verify Google Docs release assets
+        working-directory: release
+        run: |
+          zip="VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip"
+          test -s "VistaType-Google-Docs-User-Guide.pdf"
+          test -s "VistaType-Google-Docs-Template.docx"
+          unzip -Z1 "$zip" | grep -Fxq "appsscript.json"
+          unzip -Z1 "$zip" | grep -Fxq "Code.gs"
+          unzip -Z1 "$zip" | grep -Fxq "CHANGELOG.md"
+          unzip -Z1 "$zip" | grep -Fxq "modules/compatibility.gs"
+
       - name: Create release or update its assets
         env:
           GH_TOKEN: ${{ github.token }}
