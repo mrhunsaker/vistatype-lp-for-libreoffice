@@ -2,6 +2,7 @@
 
 VistaType welcomes contributions, testing, documentation improvements, accessibility feedback, and bug reports across all three platform integrations.
 
+- [Project governance](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GOVERNANCE.md) — project structure, review decisions, and releases.
 - [Contributing guide](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/CONTRIBUTING.md) — development workflow, platform-specific tests, documentation expectations, and pull-request checklist.
 - [Code of Conduct](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/CODE_OF_CONDUCT.md) — expectations for respectful and inclusive participation.
 - [Security policy](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/SECURITY.md) — private vulnerability reporting and response process.
