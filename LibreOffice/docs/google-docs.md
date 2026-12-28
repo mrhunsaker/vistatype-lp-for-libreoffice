@@ -56,7 +56,7 @@ Important boundaries:
 
 Where the current DocumentApp API does not provide a dependable equivalent, the feature is documented as deferred rather than simulated. Some capabilities may be evaluated with the Advanced Google Docs API; that work is not included or validated here. Destructive operations should be tested on a copy.
 
-See [Google Docs porting matrix](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GoogleDoc/docs/porting-matrix.md) and [table conversion boundaries](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GoogleDoc/docs/table-conversion-boundaries.md).
+See the published [Google Docs porting matrix](google-docs-porting-matrix.md) and [table conversion boundaries](google-docs-table-boundaries.md).
 
 ## Release and validation
 
