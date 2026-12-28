@@ -1,6 +1,6 @@
 # Google Docs table-conversion boundaries
 
-This document records where the Google Docs add-on differs from the LibreOffice Writer table workflows. “Not implemented” means there is no equivalent in this adapter today. It does not mean the Google Docs API could never support the operation. A capability is described as unavailable through DocumentApp only where the current Apps Script document model does not expose a dependable equivalent; Advanced Docs API work would need a separate design and live integration tests.
+This document records where the Google Docs add-on differs from the LibreOffice Writer table workflows. “Not implemented” means there is no equivalent in this adapter today. It does not mean the Google Docs API could never support the operation. A capability is described as unavailable through DocumentApp only where the current Apps Script document model does not expose a dependable equivalent. Some operations are now implemented through the Advanced Docs API; any additional API-based port still requires separate design and live integration tests.
 
 ## Implemented, limited text transformations
 
@@ -14,6 +14,14 @@ This document records where the Google Docs add-on differs from the LibreOffice 
 | Transpose first table | First rectangular top-level table | Replacement table with rows and columns exchanged | Preflight rejects nested tables, inline images, drawings, hyperlinks, and unsupported embedded elements. Text-only cell values; merged-cell semantics and rich formatting are not preserved. Replacement is rolled back if source removal fails. |
 
 The rectangularity check detects inconsistent row widths; DocumentApp does not reliably expose every merged-cell condition. A merged layout that appears rectangular may therefore pass preflight, but its merge semantics are not reconstructed. These replacement operations should be run on a duplicate. Preflight rejection is intended to leave the original table unchanged when the input is outside the supported shape. A successful conversion is not evidence that the original table's full visual or semantic structure was preserved.
+
+## Page layout operation implemented separately
+
+### True page columns
+
+The add-on now exposes separate **Set all sections to 2 page columns**, **Set all sections to 3 page columns**, and **Restore 1 page column** actions. These use the Advanced Google Docs API `updateSectionStyle` request and actual `SectionStyle.columnProperties`; they change page-section layout across all sections in the first document tab. They do not create section breaks or target only the current selection.
+
+The table reflow actions remain different: they create a replacement table with two or three cells per row. They do not create page columns. Do not infer page-column behavior from the table reflow action names.
 
 ## Writer workflows not reproduced
 
@@ -35,19 +43,12 @@ Writer inserts a bold “Note” label, a conversion-specific sentence, and opti
 
 ### Image-aware and nested-table handling
 
-The Writer workflows distinguish inline graphics from anchored graphics and apply paragraph/list styling around inline images in cells. They also have explicit nested-table handling in some conversion paths. The Google Docs text-only replacement actions reject cells containing nested tables, inline images, or drawings. They do not attempt to flatten or relocate those objects.
-
-### True page columns
-
-The add-on now exposes separate **Set all sections to 2 page columns**, **Set all sections to 3 page columns**, and **Restore 1 page column** actions. These use the Advanced Google Docs API `updateSectionStyle` request and actual `SectionStyle.columnProperties`; they change page-section layout across all sections in the first document tab. They do not create section breaks or target only the current selection.
-
-The table reflow actions remain different: they create a replacement table with two or three cells per row. They do not create page columns. Do not infer page-column behavior from the table reflow action names.
+The Writer workflows distinguish inline graphics from anchored graphics and apply paragraph/list styling around inline images in cells. They also have explicit nested-table handling in some conversion paths. The Google Docs text-only replacement actions reject cells containing nested tables, inline images, drawings, hyperlinks, or unsupported embedded elements. They do not attempt to flatten or relocate those objects.
 
 ### Other Writer table controls
 
 The following parts of the Writer command families are still not implemented as equivalent Google Docs workflows:
 
-- Repeating the first table row on subsequent pages.
 - Keep-with-next grouping for table-cell paragraphs and row groups.
 - Configurable header case, color, and bold rules for row-only or row-and-column header modes.
 - Border-weight scaling based on the document's large-print size.
