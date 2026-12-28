@@ -2,6 +2,7 @@
 
 VistaType welcomes contributions, accessibility feedback, testing, and documentation improvements.
 
+- [Project governance](../../GOVERNANCE.md)
 - [Contributing guide](../../CONTRIBUTING.md)
 - [Code of Conduct](../../CODE_OF_CONDUCT.md)
 - [Security policy](../../SECURITY.md)
