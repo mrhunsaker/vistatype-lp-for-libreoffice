@@ -20,6 +20,8 @@ VistaType is a native Google Apps Script add-on that applies large-print typogra
 
 The release ZIP contains Apps Script source and a manifest. It is not an installable Marketplace package and does not deploy a script project to your account. Marketplace distribution requires separate Google Cloud project, OAuth verification, listing, and publisher steps.
 
+The API-backed features use Google's [`documents.batchUpdate` request model](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request), including [`pinTableHeaderRows`](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request#PinTableHeaderRowsRequest), [`updateSectionStyle`](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request#UpdateSectionStyleRequest), and [`updateDocumentStyle`](https://developers.google.com/workspace/docs/api/reference/rest/v1/documents/request#UpdateDocumentStyleRequest).
+
 ## Prepare a document
 Open the VistaType side panel. Enter a body size from 14 through 42 points (18 pt is the default), then choose **Prepare document** or **Apply large-print styles**. Both actions apply typography; only **Prepare document** changes all four body margins to 0.75 inch. **Apply large-print styles** preserves the document's existing margins.
 
