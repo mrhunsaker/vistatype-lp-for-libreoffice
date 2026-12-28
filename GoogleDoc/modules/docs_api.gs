@@ -81,8 +81,7 @@ function vtSetPagePreset_(key){
 function vtAppendHeaderFooterText_(kind,text){
  text=String(text||"").trim();
  if(!text)throw new Error("Enter the text to add to the "+kind+".");
- var resource=vtDocsApiDocumentBody_(),segments=kind==="header"?resource.headers:resource.footers;
- var ids=Object.keys(segments||{}),segmentId=ids.length?ids[0]:null;
+ var resource=vtDocsApiDocumentBody_(),style=resource.documentTab&&resource.documentTab.documentStyle||{},segmentId=kind==="header"?style.defaultHeaderId:style.defaultFooterId;
  if(!segmentId){
   var createRequest=kind==="header"?{createHeader:{type:"DEFAULT"}}:{createFooter:{type:"DEFAULT"}};
   var created=Docs.Documents.batchUpdate({requests:[createRequest]},resource.documentId);
