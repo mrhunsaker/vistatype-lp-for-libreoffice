@@ -154,7 +154,7 @@ Unit tests pass under Python 2.7, and the commands match the LibreOffice version
 
 ## Google Docs
 
-The Google Docs port has been **started** in [GoogleDoc/](GoogleDoc/). This is an early, actively developed native Google Apps Script implementation of selected VistaType workflows. It is separate from the LibreOffice Python/UNO and OpenOffice Python 2.7 implementations; those codebases cannot be run directly inside Google Docs.
+The Google Docs port is an **active native Apps Script implementation in progress** in [GoogleDoc/](GoogleDoc/). This is an early, actively developed native Google Apps Script implementation of selected VistaType workflows. It is separate from the LibreOffice Python/UNO and OpenOffice Python 2.7 implementations; those codebases cannot be run directly inside Google Docs.
 
 ### Initial port scope
 
