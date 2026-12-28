@@ -18,7 +18,7 @@ VistaType Large Print is a document-preparation toolset for creating readable la
 
 VistaType is intended to make the conversion process more consistent and less dependent on manually changing font sizes one paragraph at a time. It combines typography, paragraph and heading hierarchy, page layout, text cleanup, table and image handling, and publisher page-reference tools into a coordinated workflow inside the document editor.
 
-The project continues the work of the original VistaType LP for Microsoft Word. The Word/VBA implementation is the historical behavioral reference; the LibreOffice, OpenOffice, and Google Docs editions are separate implementations adapted to the document model and automation capabilities of each platform.
+The project continues the work of the original VistaType LP for Microsoft Word. The [Word edition's current documentation](https://vistatypelp.org/) describes the original implementation; its VBA behavior is the historical reference for the ports; the LibreOffice, OpenOffice, and Google Docs editions are separate implementations adapted to the document model and automation capabilities of each platform.
 
 ## Why VistaType exists
 
@@ -111,7 +111,7 @@ Each platform overview is a substantial product guide and links to the correspon
 
 - [Source repository](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice)
 - [Release downloads](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases)
-- [Original Microsoft Word implementation](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/tree/main/word)
+- [Original Microsoft Word edition — current product documentation](https://vistatypelp.org/)
 - [Project website](https://vistatypelp.org/)
 
 ## License

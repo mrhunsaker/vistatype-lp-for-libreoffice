@@ -1,6 +1,6 @@
 # VistaType Large Print for LibreOffice
 
-A port of the Word/VBA [VistaType LP](../word/) large-print tools to a LibreOffice Writer extension, based
+A port of the Word/VBA [VistaType LP](https://vistatypelp.org/) large-print tools to a LibreOffice Writer extension, based
 closely on the original implementation.
 
 ## Quick start
