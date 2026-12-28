@@ -1,5 +1,12 @@
 # Google Docs add-on changelog
 
+## Unreleased — parity audit follow-up
+
+- Added a clickable hyperlink-address conversion mode that preserves the destination URL after replacing the link label.
+- Added a non-destructive table integrity report for ragged rows, empty cells, nested tables, and empty rows/tables.
+- Added selection-aware 14–42 pt text sizing for selected text ranges.
+- Added runtime smoke coverage for selected-range sizing, clickable hyperlinks, and table integrity reporting.
+
 ## 2026-12-28 — Safety and structural audit expansion
 
 - Default document preparation no longer removes blank paragraphs; they can be intentional vertical spacing. A separate manual action exposes that destructive cleanup.

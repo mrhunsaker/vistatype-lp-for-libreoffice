@@ -12,6 +12,7 @@ class Text {
   getType() { return types.TEXT; }
   asText() { return this; }
   getText() { return this.value; }
+  setFontSize(start, end, size) { this.fontSizeRange = { start, end, size }; return this; }
   replaceText(pattern, replacement) {
     this.value = this.value.replace(new RegExp(pattern, "g"), replacement);
     return this;
@@ -96,6 +97,7 @@ class Body {
   getText() { return this.children.map(p => p.getText()).join("\n"); }
 }
 let activeBody;
+let activeSelection = null;
 let activeHeader = null;
 let activeFooter = null;
 let activeFootnotes = [];
@@ -104,7 +106,7 @@ const context = {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getBody: () => activeBody, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+    getActiveDocument: () => ({ getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
   console,
   isFinite,
@@ -502,4 +504,48 @@ run("show hyperlink addresses expands one URL across styled text segments once",
   assert.equal(context.vtLinks_("addresses"), 1);
   assert.equal(linked.getText(), "https://example.test/styled");
   assert.equal(linked.url, null);
+});
+
+run("show hyperlink addresses as clickable links preserves the original target", () => {
+  const linked = new LinkedText("Open site", "https://example.test/clickable");
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("clickable"), 1);
+  assert.equal(linked.getText(), "https://example.test/clickable");
+  assert.equal(linked.url, "https://example.test/clickable");
+});
+
+run("table integrity report is non-destructive and counts ragged rows and empty cells", () => {
+  activeBody = new Body([]);
+  const outer = activeBody.addTable([["Heading", ""], ["Short"]]);
+  const nested = new Table([["Nested"]], outer.getRow(0).getCell(0));
+  outer.getRow(0).getCell(0).children.push(nested);
+  const before = activeBody.getNumChildren() + ":" + outer.getNumRows() + ":" + outer.getRow(0).getCell(1).getText();
+  const report = context.vtTableIntegrityReport_();
+  assert.match(report, /2 tables checked/);
+  assert.match(report, /1 ragged rows/);
+  assert.match(report, /1 empty cells/);
+  assert.match(report, /1 nested tables/);
+  assert.match(report, /No content changed/);
+  assert.equal(activeBody.getNumChildren() + ":" + outer.getNumRows() + ":" + outer.getRow(0).getCell(1).getText(), before);
+});
+
+run("selected text sizing changes only the selected range", () => {
+  const text = new Text("abcdef");
+  activeSelection = {
+    getRangeElements: () => [{
+      getElement: () => text,
+      isPartial: () => true,
+      getStartOffset: () => 1,
+      getEndOffsetInclusive: () => 3
+    }]
+  };
+  assert.equal(context.vtSetSelectedTextSize_(24), "3 selected characters set to 24 pt");
+  assert.deepEqual(text.fontSizeRange, { start: 1, end: 3, size: 24 });
+  activeSelection = null;
+  assert.equal(context.vtSetSelectedTextSize_(18), "select text first; no content changed");
 });

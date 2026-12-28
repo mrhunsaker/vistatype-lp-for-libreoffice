@@ -1,10 +1,10 @@
 name: Release extensions
 
-# A pushed version tag builds both office-suite packages independently.
+# Every pushed Git tag builds the separate LibreOffice, OpenOffice, and Google Docs release packages.
 on:
   push:
     tags:
-      - "v*"
+      - "**"
 
 permissions:
   contents: read
@@ -46,7 +46,8 @@ jobs:
         run: |
           $PY -B LibreOffice/extension/build_extension.py
           mkdir -p release
-          zip -j "release/VistaType-LargePrint-LibreOffice-${GITHUB_REF_NAME}.zip" \
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          zip -j "release/VistaType-LargePrint-LibreOffice-${ASSET_VERSION}.zip" \
             LibreOffice/built-extension/vistatype-lp.oxt \
             LibreOffice/python/vistatype_lp/LargePrintTemplate.ott \
             LibreOffice/release/README.txt \
@@ -92,7 +93,8 @@ jobs:
         run: |
           $PY -B OpenOffice/Python27Version/extension/build_extension.py
           mkdir -p release
-          zip -j "release/VistaType-LargePrint-OpenOffice-${GITHUB_REF_NAME}.zip" \
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          zip -j "release/VistaType-LargePrint-OpenOffice-${ASSET_VERSION}.zip" \
             OpenOffice/Python27Version/built-extension/vistatype-lp.oxt \
             OpenOffice/Python27Version/python/vistatype_lp/LargePrintTemplate.ott \
             OpenOffice/Python27Version/release/README.txt \
@@ -136,13 +138,16 @@ jobs:
         run: |
           mkdir -p release
           soffice --headless --convert-to pdf --outdir release release/VistaType-Google-Docs-User-Guide.docx
-          rm release/VistaType-Google-Docs-User-Guide.docx
+          test -s release/VistaType-Google-Docs-User-Guide.pdf
+          test -s release/VistaType-Google-Docs-User-Guide.docx
+          test -s release/VistaType-Google-Docs-Template.docx
       - name: Package Google Docs add-on source
         run: |
           mkdir -p release
-          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" Code.gs modules appsscript.json README.md CHANGELOG.md docs/user-guide.md docs/porting-matrix.md tools/build_assets.py)
-          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" | grep -Fxq "appsscript.json"
-          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip" | grep -Fxq "modules/compatibility.gs"
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          (cd GoogleDoc && zip -r "../release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" Code.gs modules appsscript.json README.md CHANGELOG.md docs/user-guide.md docs/porting-matrix.md tools/build_assets.py)
+          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "appsscript.json"
+          unzip -Z1 "release/VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip" | grep -Fxq "modules/compatibility.gs"
       - uses: actions/upload-artifact@v4
         with:
           name: google-docs
@@ -167,8 +172,9 @@ jobs:
       - name: Verify both archives contain their required files
         working-directory: release
         run: |
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
           for suite in LibreOffice OpenOffice; do
-            zip="VistaType-LargePrint-${suite}-${GITHUB_REF_NAME}.zip"
+            zip="VistaType-LargePrint-${suite}-${ASSET_VERSION}.zip"
             guide="VistaType-Users-Guide.odt"
             if [ "$suite" = OpenOffice ]; then guide="OpenOffice-Users-Guide.odt"; fi
             for file in vistatype-lp.oxt LargePrintTemplate.ott README.txt LICENSE "$guide"; do
@@ -179,8 +185,10 @@ jobs:
       - name: Verify Google Docs release assets
         working-directory: release
         run: |
-          zip="VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip"
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          zip="VistaType-LargePrint-Google-Docs-Addon-${ASSET_VERSION}.zip"
           test -s "VistaType-Google-Docs-User-Guide.pdf"
+          test -s "VistaType-Google-Docs-User-Guide.docx"
           test -s "VistaType-Google-Docs-Template.docx"
           unzip -Z1 "$zip" | grep -Fxq "appsscript.json"
           unzip -Z1 "$zip" | grep -Fxq "Code.gs"
@@ -206,7 +214,7 @@ jobs:
           The two extensions and templates are not interchangeable.
 
           - **Google Docs add-on source:** `VistaType-LargePrint-Google-Docs-Addon-*.zip`
-          - **Google Docs user guide:** `VistaType-Google-Docs-User-Guide.pdf`
+          - **Google Docs user guide:** `VistaType-Google-Docs-User-Guide.pdf` (PDF) and `VistaType-Google-Docs-User-Guide.docx` (editable)
           - **Google Docs starter template:** `VistaType-Google-Docs-Template.docx`
 
           The Google Docs ZIP contains Apps Script source and a manifest. Copy these into an Apps Script

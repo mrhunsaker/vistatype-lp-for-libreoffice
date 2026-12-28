@@ -1,6 +1,6 @@
-# VistaType Large Print for LibreOffice and Apache OpenOffice
+# VistaType Large Print
 
-VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and ports for LibreOffice Writer and Apache OpenOffice.
+VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and three separate ports: LibreOffice Writer, Apache OpenOffice Writer, and a native Google Docs add-on. Each platform has its own code, build process, documentation, and release assets; the office-suite extensions are not interchangeable.
 
 **For most users of this repository, the LibreOffice Writer extension is the primary starting point.** It provides a native toolbar, a one-step large-print conversion workflow, individual cleanup and formatting commands, page-layout presets, and a substantial user and developer documentation set.
 
@@ -8,6 +8,7 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 - **LibreOffice user guide:** [HTML/Markdown guide](LibreOffice/docs/user-guide.md) · [ODT guide](LibreOffice/docs/VistaType-Users-Guide.odt)
 - **LibreOffice project overview:** [LibreOffice/README.md](LibreOffice/README.md)
 - **Apache OpenOffice users:** see [Apache OpenOffice](#apache-openoffice) below
+- **Google Docs users:** see the separate [Google Docs add-on](#google-docs) below
 
 ## What is included
 
@@ -16,6 +17,7 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
 | [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
 | [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice version (Python 2.7), with its own [user guide](OpenOffice/OpenOffice-Users-Guide.odt). |
+| [`GoogleDoc/`](GoogleDoc/) | Separate native Google Docs Workspace add-on (Apps Script), with its own [README](GoogleDoc/README.md), [user guide](GoogleDoc/docs/user-guide.md), [porting matrix](GoogleDoc/docs/porting-matrix.md), manifest, tests, and generated companion documents. |
 
 The LibreOffice port is based closely on Jerry Whittaker's original VistaType LP implementation for Microsoft Word. The Word routines, page sizes, colors, and formatting rules remain an important behavioral reference. The Word product has been in production use since 2015 ([vistatypelp.org](https://vistatypelp.org/)); the LibreOffice port is newer and should be evaluated against the validation notes below.
 
@@ -100,6 +102,7 @@ The [documentation site](https://mrhunsaker.github.io/vistatype-lp-for-libreoffi
 | Tests and validation | [Testing guide](LibreOffice/docs/testing.md) · [Manual test](LibreOffice/docs/manual-test.md) |
 | Port coverage and known issues | [Port status](LibreOffice/docs/port-status.md) · [Parity audit](LibreOffice/docs/parity-audit.md) |
 | Release history | [LibreOffice changelog](LibreOffice/CHANGELOG.md) |
+| Google Docs add-on | [Overview and deployment](GoogleDoc/README.md) · [Google Docs user guide](GoogleDoc/docs/user-guide.md) · [Feature/limitation matrix](GoogleDoc/docs/porting-matrix.md) · [Changelog](GoogleDoc/CHANGELOG.md) |
 
 ### Build and test the LibreOffice extension
 
@@ -159,8 +162,8 @@ The Google Docs port is an **active native Apps Script implementation in progres
 
 - Large-print body sizing and semantic heading styles.
 - Conservative whitespace and typography cleanup. Default cleanup preserves intentional blank paragraphs and tab stops; removal of blank paragraphs and tab-to-space conversion are explicit actions.
-- Hyperlink handling, white-text visibility, and paragraph/heading normalization.
-- Table banding, header styling, empty-cell fill, rectangular table-to-text conversion, and first-table transpose.
+- Hyperlink handling (plain-text URL display, clickable URL display, and link removal), selection-aware 14–42 pt text sizing, white-text visibility, and paragraph/heading normalization.
+- Table banding, header styling, empty-cell fill, non-destructive table integrity reporting, rectangular table-to-text conversion, and first-table transpose.
 - Inline image resizing and alt-description captions; top-level list materialization.
 - Letter margin presets, page breaks before Heading 1, contents cleanup, and publisher `$pg` marker tools.
 - A structural compatibility report for nested/ragged tables, inline images without alt descriptions, and header/footer sections.
@@ -176,7 +179,7 @@ These are Google Docs-native equivalents, not one-for-one replacements for Libre
 - [Apps Script source](GoogleDoc/Code.gs) and [modules](GoogleDoc/modules/)
 - [Google Docs CI workflow](.github/workflows/google-docs-ci.yml)
 
-CI checks JavaScript syntax, the manifest, mocked runtime behavior, source integrity, and generated DOCX assets. These checks do not substitute for a live Google Workspace test deployment. Validate with representative documents before production use.
+The tag-release workflow builds the Google Docs source ZIP, starter-template DOCX, and user guide in both PDF and editable DOCX formats for every pushed tag. The release also includes SHA-256 checksums. CI checks JavaScript syntax, the manifest, mocked runtime behavior, source integrity, and generated document assets. These checks do not substitute for a live Google Workspace test deployment. Validate with representative documents before production use.
 
 The repository contains Apps Script source, not a one-click installer. Create a script project, copy the files from `GoogleDoc/`, enable the supplied manifest, and use **Deploy → Test deployments** with a non-production document. Marketplace publication requires separate Google Cloud, OAuth, and publisher setup.
 
