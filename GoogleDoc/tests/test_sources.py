@@ -115,6 +115,7 @@ class SourceIntegrityTests(unittest.TestCase):
             self.assertTrue((ROOT.parent / path).is_file(), path)
         mkdocs = (ROOT.parent / "LibreOffice" / "mkdocs.yml").read_text(encoding="utf-8")
         self.assertIn("Contributing and project policies: community.md", mkdocs)
+        self.assertTrue((ROOT.parent / "LibreOffice" / "docs" / "community.md").is_file())
         index = (ROOT.parent / "LibreOffice" / "docs" / "index.md").read_text(encoding="utf-8")
         self.assertIn("Contributing guide", index)
 
