@@ -139,14 +139,15 @@ function run(name, fn) {
 }
 
 run("table cleanup removes only blank top-level paragraphs immediately before tables", () => {
-  activeBody = new Body(["Intro", "", "  ", "Before content"]);
+  activeBody = new Body(["Intro", "", "  "]);
   const table = activeBody.addTable([["A"]]);
-  activeBody.insertParagraph(4, "");
+  activeBody.insertParagraph(4, "After content");
+  activeBody.insertParagraph(5, "");
   assert.equal(context.vtRemoveBlankLinesBeforeTables_(), 2);
   assert.equal(activeBody.getNumChildren(), 4);
   assert.equal(activeBody.getChild(0).getText(), "Intro");
-  assert.equal(activeBody.getChild(1).getText(), "Before content");
-  assert.equal(activeBody.getChild(2), table);
+  assert.equal(activeBody.getChild(1), table);
+  assert.equal(activeBody.getChild(2).getText(), "After content");
   assert.equal(activeBody.getChild(3).getText(), "");
 });
 
