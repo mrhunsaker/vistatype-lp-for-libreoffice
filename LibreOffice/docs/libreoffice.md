@@ -55,3 +55,22 @@ See [port status](port-status.md), [parity audit](parity-audit.md), [table conve
 - [Toolbar reference](toolbar.md) · [All macro commands](macros.md)
 - [Building](building.md) · [Developer guide](developer.md)
 - [Architecture](architecture.md) · [Tests](testing.md)
+
+
+## First-document workflow
+
+```mermaid
+flowchart TD
+ A[Open source document] --> B[Save a working copy]
+ B --> C{Need different page geometry?}
+ C -->|Yes| D[Set page layout and margins]
+ C -->|No| E[Choose target print size]
+ D --> E
+ E --> F[Run Do everything at target size]
+ F --> G[Review tagged page-number candidates]
+ G --> H[Inspect headings, tables, images and page breaks]
+ H --> I{Output acceptable?}
+ I -->|No| J[Correct issues and rerun selected tools]
+ J --> H
+ I -->|Yes| K[Save and inspect PDF]
+```
