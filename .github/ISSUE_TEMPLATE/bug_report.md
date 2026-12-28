@@ -3,7 +3,7 @@ name: Bug report
 about: Report a reproducible problem in one VistaType platform integration
 title: "[Bug] "
 labels: bug
-assignees: ""
+assignees: []
 ---
 
 ## Platform and version
