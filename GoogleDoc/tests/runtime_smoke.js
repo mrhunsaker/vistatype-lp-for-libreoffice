@@ -104,13 +104,20 @@ let activeSelection = null;
 let activeHeader = null;
 let activeFooter = null;
 let activeFootnotes = [];
+let activeDocsApiResource = null;
+let activeDocsApiRequests = [];
+let activeDocsApiGetOptions = null;
 const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+    getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
+  Docs: { Documents: {
+    get: (id, options) => { assert.equal(id, "doc-1"); activeDocsApiGetOptions = options; return activeDocsApiResource; },
+    batchUpdate: (request, id) => { activeDocsApiRequests.push({ request, id }); return { replies: request.requests.map(() => ({})) }; }
+  } },
   console,
   isFinite,
   Number,
@@ -746,4 +753,77 @@ run("accessible-text conversion rolls back paragraphs when styling fails after i
   assert.throws(() => context.vtTablesToAccessibleText_(), /simulated paragraph styling failure/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
+});
+
+
+run("repeat-header action pins the first top-level table header through Docs API", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-1" },
+    documentTab: { body: { content: [
+      { startIndex: 0, endIndex: 1, sectionBreak: {} },
+      { startIndex: 1, endIndex: 12, table: { tableRows: [{}, {}] } }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtPinFirstTableHeaderRows_(1), "first table header row will repeat across pages");
+  assert.deepEqual(activeDocsApiGetOptions, { includeTabsContent: true });
+  assert.deepEqual(activeDocsApiRequests[0], {
+    id: "doc-1",
+    request: { requests: [{
+      pinTableHeaderRows: {
+        tableStartLocation: { index: 1, tabId: "tab-1" },
+        pinnedHeaderRowsCount: 1
+      }
+    }] }
+  });
+});
+
+run("repeat-header action unpins rows and reports when no top-level table exists", () => {
+  activeDocsApiResource = { body: { content: [
+    { startIndex: 0, endIndex: 1, sectionBreak: {} },
+    { startIndex: 1, endIndex: 20, table: {} }
+  ] } };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtPinFirstTableHeaderRows_(0), "first table header row is no longer pinned");
+  assert.equal(activeDocsApiRequests[0].request.requests[0].pinTableHeaderRows.pinnedHeaderRowsCount, 0);
+  activeDocsApiResource = { body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] } };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtPinFirstTableHeaderRows_(1), "no top-level table found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
+run("true page-column actions update every section in the first document tab", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-2" },
+    documentTab: { body: { content: [
+      { startIndex: 0, endIndex: 1, sectionBreak: {} },
+      { startIndex: 1, endIndex: 80, paragraph: {} }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPageColumns_(2), "2 page columns applied to all sections in the first document tab");
+  assert.deepEqual(activeDocsApiRequests[0].request.requests[0], {
+    updateSectionStyle: {
+      range: { startIndex: 0, endIndex: 80, tabId: "tab-2" },
+      sectionStyle: {
+        columnProperties: [
+          { paddingEnd: { magnitude: 18, unit: "PT" } },
+          { paddingEnd: { magnitude: 18, unit: "PT" } }
+        ],
+        columnSeparatorStyle: "NONE"
+      },
+      fields: "columnProperties,columnSeparatorStyle"
+    }
+  });
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPageColumns_(1), "1 page column applied to all sections in the first document tab");
+  assert.deepEqual(activeDocsApiRequests[0].request.requests[0].updateSectionStyle.sectionStyle.columnProperties, []);
+  assert.throws(() => context.vtSetPageColumns_(4), /one, two, or three/);
+});
+
+run("Advanced Docs API helpers fail clearly when the service is unavailable", () => {
+  const service = context.Docs;
+  context.Docs = undefined;
+  assert.throws(() => context.vtPinFirstTableHeaderRows_(1), /Advanced Google Docs service is unavailable/);
+  context.Docs = service;
 });
