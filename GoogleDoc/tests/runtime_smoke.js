@@ -315,7 +315,7 @@ run("text-only table conversion rejects image content before changing the source
   activeBody = new Body([]);
   const source = activeBody.addTable([["A", "B"]]);
   source.getRow(0).getCell(1).children.push({ getType: () => types.INLINE_IMAGE });
-  assert.throws(() => context.vtTableToColumnText_(), /images.*drawings/);
+  assert.throws(() => context.vtTableToColumnText_(), /inline images/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
@@ -342,7 +342,7 @@ run("row and column-header table conversions reject embedded objects before chan
   activeBody = new Body([]);
   const source = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
   source.getRow(1).getCell(1).children.push({ getType: () => types.INLINE_DRAWING });
-  assert.throws(() => context.vtTableRowsToText_(), /images.*drawings/);
+  assert.throws(() => context.vtTableRowsToText_(), /inline images/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
