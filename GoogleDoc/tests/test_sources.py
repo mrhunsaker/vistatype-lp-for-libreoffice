@@ -29,7 +29,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_"]:
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
