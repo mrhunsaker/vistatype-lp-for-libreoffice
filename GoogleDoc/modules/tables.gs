@@ -19,7 +19,7 @@ function vtTableIntegrityReport_(){
    if(width===null)width=cells;else if(cells!==width)ragged++;
    if(!cells)zero++;
    for(var c=0;c<cells;c++){
-    if(row.getCell(c).getText().replace(/[\\s\\u00A0]/g,"")==="")empty++;
+    if(row.getCell(c).getText().replace(/[\s\u00A0]/g,"")==="")empty++;
    }
   }
  });
