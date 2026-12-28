@@ -830,3 +830,55 @@ run("Advanced Docs API helpers fail clearly when the service is unavailable", ()
   assert.throws(() => context.vtPinFirstTableHeaderRows_(1), /Advanced Google Docs service is unavailable/);
   context.Docs = service;
 });
+
+
+run("page-size preset applies US Letter dimensions and margins through updateDocumentStyle", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-size" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      documentStyle: { documentFormat: { documentMode: "PAGES" } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetPagePreset_("letter075"), "US Letter with 0.75-inch margins applied to the first document tab");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateDocumentStyle: {
+      documentStyle: {
+        pageSize: { width: { magnitude: 612, unit: "PT" }, height: { magnitude: 792, unit: "PT" } },
+        marginTop: { magnitude: 54, unit: "PT" },
+        marginBottom: { magnitude: 54, unit: "PT" },
+        marginLeft: { magnitude: 54, unit: "PT" },
+        marginRight: { magnitude: 54, unit: "PT" }
+      },
+      fields: "pageSize,marginTop,marginBottom,marginLeft,marginRight",
+      tabId: "tab-size"
+    }
+  });
+});
+
+run("page-size presets support landscape and tablet dimensions and reject pageless documents", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-size" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      documentStyle: { documentFormat: { documentMode: "PAGES" } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  context.vtSetPagePreset_("letterLandscape");
+  const landscape = activeDocsApiRequests[0].request.requests[0].updateDocumentStyle.documentStyle.pageSize;
+  assert.equal(landscape.width.magnitude, 792);
+  assert.equal(landscape.height.magnitude, 612);
+  activeDocsApiRequests = [];
+  context.vtSetPagePreset_("ipad11Portrait");
+  const tablet = activeDocsApiRequests[0].request.requests[0].updateDocumentStyle.documentStyle;
+  assert.equal(tablet.pageSize.width.magnitude, 6.21 * 72);
+  assert.equal(tablet.pageSize.height.magnitude, 8.94 * 72);
+  assert.equal(tablet.marginTop.magnitude, 14.4);
+  assert.throws(() => context.vtSetPagePreset_("unknown"), /Unknown page preset/);
+  activeDocsApiResource.tabs[0].documentTab.documentStyle.documentFormat.documentMode = "PAGELESS";
+  activeDocsApiRequests = [];
+  assert.throws(() => context.vtSetPagePreset_("letter1"), /Pages mode/);
+  assert.equal(activeDocsApiRequests.length, 0);
+});
