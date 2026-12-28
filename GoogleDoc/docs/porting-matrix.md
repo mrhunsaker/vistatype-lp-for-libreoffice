@@ -32,3 +32,7 @@ This matrix compares LibreOffice Writer command families with the current native
 5. Revisit print-page tagging only if a stable publisher pagination source is available.
 
 Do not treat the status labels as proof of production readiness. The Apps Script source must be tested in a live Google Workspace test deployment before distribution.
+
+
+## Google Docs starter-template formatting
+The generated `VistaType-Google-Docs-Template.docx` is built to the Google Docs add-on's 18 pt default rather than the former 16 pt baseline. It uses Atkinson Hyperlegible Next, 1.2 line spacing, 8 pt paragraph-after spacing, US Letter geometry, 0.75-inch margins, and the same title/heading sizes and heading colors used by the add-on at 18 pt. It also includes large-print list styles, a yellow/white banded example table with a repeating header row, an image placeholder/caption, and static header/footer branding. The DOCX is a conversion starter, not a native Google Docs template-library item. Font substitution, pagination, dynamic page-number fields, and section-specific header/footer behavior must be reviewed after importing it into Google Docs.
