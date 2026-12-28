@@ -21,8 +21,8 @@
     "working_branch": "feat/google-docs-template-parity",
     "working_branch_state": "Based on current main; PR #22 is open and mergeable. Do not merge without user approval.",
     "pull_request_created_for_this_task": true,
-    "implementation_status": "Template parity, all tablet page presets, header/footer removal, and source-derived command inventory implemented. Google Docs CI passed. Live Google Workspace validation and further feature parity work remain.",
-    "working_branch_head": "bc5abe00ee9d109d4cbc1ba876a87f1f7304a280",
+    "implementation_status": "Template parity, tablet page presets, header/footer removal, heading pagination protection, table border/background/spacing actions, and source-derived command inventory implemented. Latest Google Docs CI passed. Live Google Workspace validation and further feature parity work remain.",
+    "working_branch_head": "48fb75bc8895d1959084b2541326e6d8cda659c6",
     "pull_request_number": 22
   },
   "existing_google_docs_files": [
@@ -157,7 +157,7 @@
       "status": "implemented_and_ci_passed",
       "notes": [
         "DOCX tests verify body typography, heading sizes/colors, paragraph spacing, margins, table shading, repeating header metadata, table header/body sizes, lists, captions, and header/footer content.",
-        "Google Docs CI passed; the latest runtime and source checks include tablet page presets and header/footer removal."
+        "Latest Google Docs CI run #52403029436 passed, including Apps Script syntax/manifest, mocked runtime tests, source integrity, documentation asset tests, and DOCX generation."
       ]
     },
     {
@@ -175,10 +175,10 @@
       ],
       "status": "completed_initial_inventory",
       "notes": [
-        "Extracted and compared the LibreOffice and OpenOffice g_exportedScripts lists: 191 entries each, identical names.",
-        "Verified 62 unique Google Docs side-panel actions and confirmed each action has a handler.",
+        "Extracted and compared LibreOffice and OpenOffice g_exportedScripts lists: 191 entries each, identical names.",
+        "Verified 66 unique Google Docs side-panel actions and confirmed each action has a handler; source tests now prevent duplicate action buttons.",
         "Added GoogleDoc/docs/command-parity-audit.json with per-macro status, mapped Google action, and parity notes.",
-        "Current per-macro classifications: 44 implemented equivalents, 94 partial equivalents, 39 not implemented, and 14 platform-limited."
+        "Current per-macro classifications: 45 implemented equivalents, 98 partial equivalents, 33 not implemented, and 15 platform-limited."
       ]
     },
     {
@@ -199,6 +199,8 @@
       "notes": [
         "Added all ten tablet form factors in portrait and landscape using Google Docs updateDocumentStyle and a side-panel dropdown.",
         "Added a Docs API action to remove all header/footer segments in the first document tab.",
+        "Added a Docs API action to keep title/heading paragraphs with the next paragraph and keep heading lines together; this is a document-wide heading policy, not a per-paragraph toggle.",
+        "Added an all-top-level-table border-width action, a white-fill table background clearing action, and blank-paragraph removal immediately before top-level tables.",
         "Further high-value missing commands remain for subsequent passes."
       ]
     },
@@ -217,7 +219,8 @@
       "status": "updated",
       "notes": [
         "Updated GoogleDoc/README.md, docs/user-guide.md, docs/porting-matrix.md, and CHANGELOG.md.",
-        "Added the machine-readable 191-command parity audit at GoogleDoc/docs/command-parity-audit.json."
+        "Added the machine-readable 191-command parity audit at GoogleDoc/docs/command-parity-audit.json.",
+        "Documentation records the limits of white-fill background clearing, top-level table scope, read-only tab stops, mirrored margins, and other platform differences."
       ]
     },
     {
@@ -234,20 +237,20 @@
         "Report completed work, test outcomes, remaining gaps, and live Workspace validation still required.",
         "No unauthorized merge occurs."
       ],
-      "status": "pr_open_ci_passed",
+      "status": "pr_open_latest_ci_passed",
       "notes": [
         "PR #22 is open and mergeable; no merge has been performed.",
-        "Google Docs CI passed for template generation, Apps Script syntax/manifest, mocked runtime tests, source integrity, and documentation asset tests.",
+        "Latest Google Docs CI run #52403029436 passed after correcting the table-spacing cleanup fixture and whitespace regex.",
         "Live Google Workspace import and visual validation remain outstanding."
       ]
     }
   ],
   "immediate_next_actions": [
-    "Continue implementing high-value commands from GoogleDoc/docs/command-parity-audit.json that have reliable Google Docs API equivalents.",
-    "Prioritize paragraph pagination controls, document header/footer and page-layout utilities, table/list parity gaps, and cleanup rules that can be safely ported.",
-    "For each added action, add mocked Docs API/runtime tests, update the command parity JSON, user guide, porting matrix, README, and changelog.",
+    "Continue from GoogleDoc/docs/command-parity-audit.json; do not repeat the completed template or command-inventory audit.",
+    "Prioritize safely portable remaining commands such as table-scoped text cleanup, list indentation normalization, and fill-in-line insertion where the Google Docs API supports them.",
+    "For each added action, add mocked runtime/source tests, update the command parity JSON, user guide, porting matrix, README, and changelog.",
     "Run Google Docs CI after each coherent implementation batch.",
-    "Validate the template and API actions in a live Google Workspace test document before production distribution."
+    "Validate the template, tablet page presets, header/footer deletion, heading pagination, and table operations in a live Google Workspace test document before distribution."
   ],
   "related_pull_requests_last_known": [
     {
@@ -283,24 +286,27 @@
       "Added and passed focused template formatting tests; inspected generated artifact and PDF rendering.",
       "Added all ten tablet form factors in portrait and landscape to the Google Docs page preset dropdown.",
       "Added Docs API removal of all header/footer segments in the first tab.",
-      "Audited all 191 LibreOffice/OpenOffice exported macro entry points against 62 Google Docs UI actions and added machine-readable parity audit.",
+      "Added heading pagination protection for title and Heading 1–6 paragraphs.",
+      "Added all-top-level-table border width setting, white-fill table background clearing, and blank-paragraph removal before tables.",
+      "Audited all 191 LibreOffice/OpenOffice exported macro entry points against 66 Google Docs UI actions and added machine-readable parity audit.",
       "Updated Google Docs documentation and project-root continuity JSON."
     ],
     "not_completed": [
-      "Full implementation of all remaining not-implemented and partial parity commands.",
+      "Implementation of all remaining not-implemented and partial parity commands.",
       "Live Google Workspace import/visual validation of the generated DOCX template.",
-      "Live validation of all tablet page-size presets and header/footer deletion against representative documents."
+      "Live validation of all tablet page-size presets and header/footer deletion against representative documents.",
+      "Live validation of heading pagination and table border/background/spacing actions."
     ],
-    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. The template work, tablet presets, header/footer removal, and command inventory are implemented and Google Docs CI has passed. Continue from the audit's not_implemented/partial entries; do not rebuild the add-on or repeat the completed template audit. Do not merge PR #22 without explicit user approval."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit 48fb75bc8895d1959084b2541326e6d8cda659c6. The template, tablet presets, header/footer removal, heading pagination, table border/background/spacing actions, and 191-command inventory are implemented; latest Google Docs CI passed. Continue from the remaining entries in command-parity-audit.json. Do not rebuild the add-on or repeat completed audits. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
       "date": "2026-12-28",
       "branch": "feat/google-docs-template-parity",
-      "commit": "bc5abe00ee9d109d4cbc1ba876a87f1f7304a280",
+      "commit": "48fb75bc8895d1959084b2541326e6d8cda659c6",
       "pull_request": "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/pull/22",
-      "summary": "Template parity, tablet page presets, header/footer removal, 191-command parity audit, and documentation updates.",
-      "validation": "Google Docs CI passed. Generated DOCX OOXML inspected and PDF rendering checked. Live Workspace validation remains outstanding."
+      "summary": "Template parity, tablet presets, header/footer removal, heading pagination protection, table border/background/spacing operations, and 191-command parity audit.",
+      "validation": "Latest Google Docs CI run #52403029436 passed. Generated DOCX OOXML inspected and PDF rendering checked. Live Workspace validation remains outstanding."
     },
     {
       "date": "2026-12-28",
