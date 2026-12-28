@@ -25,3 +25,52 @@ function vtTableIntegrityReport_(){
  });
  return a.length+" tables checked; "+ragged+" ragged rows; "+empty+" empty cells; "+nested+" nested tables; "+zero+" empty rows or tables. No content changed.";
 }
+
+function vtFirstTopLevelTable_(){
+ var b=vtBody_();
+ for(var i=0;i<b.getNumChildren();i++)if(b.getChild(i).getType()===DocumentApp.ElementType.TABLE)return {body:b,table:b.getChild(i).asTable(),index:i};
+ return null;
+}
+function vtTableTextMatrix_(table){
+ var rows=table.getNumRows(),cols=rows?table.getRow(0).getNumCells():0;
+ if(!rows||!cols)throw new Error("Table is empty; no content changed.");
+ var matrix=[];
+ for(var r=0;r<rows;r++){
+  var row=table.getRow(r);
+  if(row.getNumCells()!==cols)throw new Error("Merged or ragged tables are not supported; no content changed.");
+  var values=[];
+  for(var c=0;c<cols;c++){
+   var cell=row.getCell(c),unsupported=false;
+   vtWalk_(cell,function(e){var type=e.getType();if(type===DocumentApp.ElementType.TABLE||type===DocumentApp.ElementType.INLINE_IMAGE||type===DocumentApp.ElementType.INLINE_DRAWING)unsupported=true;});
+   if(unsupported)throw new Error("Tables containing nested tables, images, or drawings are not supported by this text-only conversion; no content changed.");
+   values.push(cell.getText().replace(/\\r+$/g,""));
+  }
+  matrix.push(values);
+ }
+ return matrix;
+}
+function vtTableToColumnText_(){
+ var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
+ var matrix=vtTableTextMatrix_(source.table),lines=[];
+ for(var r=0;r<matrix.length;r++)for(var c=0;c<matrix[r].length;c++)lines.push(matrix[r][c]);
+ for(var i=0;i<lines.length;i++)source.body.insertParagraph(source.index+i,lines[i]).setSpacingAfter(6);
+ source.body.removeChild(source.table);
+ return lines.length+" cell paragraphs created; empty cells retained";
+}
+function vtReflowTable_(requestedColumns){
+ if(requestedColumns!==2&&requestedColumns!==3)throw new Error("Only two- or three-column reflow is supported.");
+ var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
+ var matrix=vtTableTextMatrix_(source.table),values=[];
+ matrix.forEach(function(row){row.forEach(function(value){values.push(value);});});
+ var rowCount=Math.ceil(values.length/requestedColumns),reflow=[];
+ for(var r=0;r<rowCount;r++){var row=[];for(var c=0;c<requestedColumns;c++){var index=r*requestedColumns+c;row.push(index<values.length?values[index]:"");}reflow.push(row);}
+ var replacement=null;
+ try{
+  replacement=source.body.insertTable(source.index,reflow);
+  source.body.removeChild(source.table);
+ }catch(err){
+  if(replacement){try{source.body.removeChild(replacement);}catch(ignore){}}
+  throw err;
+ }
+ return "table reflowed to "+requestedColumns+" columns; "+values.length+" text cells retained";
+}
