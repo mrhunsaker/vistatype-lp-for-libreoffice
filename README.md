@@ -13,6 +13,18 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 - **Unified documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
 - **Release downloads:** https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases
 
+```mermaid
+flowchart TD
+ A[Choose the editor used for document preparation] --> B{Editor}
+ B -->|LibreOffice Writer| L[Install LibreOffice OXT]
+ B -->|Apache OpenOffice Writer| O[Install OpenOffice OXT]
+ B -->|Google Docs| G[Deploy Apps Script add-on]
+ L --> LD[Follow LibreOffice guide]
+ O --> OD[Follow OpenOffice guide; experimental]
+ G --> GD[Follow Google Docs guide; test deployment]
+```
+
+
 ## What is included
 
 | Folder | Purpose |
