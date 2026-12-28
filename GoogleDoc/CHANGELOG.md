@@ -1,6 +1,7 @@
 # Google Docs add-on changelog
 
 ## Unreleased — Google Docs starter-template formatting parity
+- Added a Docs API action to apply a uniform 0.5–3 pt solid-black border to every top-level table in the first document tab, with mocked coverage for multiple tables, invalid widths, and no-table documents.
 - Added a Docs API heading-pagination action that applies keep-with-next and keep-lines-together to title and Heading 1–6 paragraphs, including table-cell headings.
 - Added a Docs API action to remove all header and footer segments in the first document tab, with mocked coverage for multiple segments and the no-op case.
 - Added Google Docs API page-size presets for every LibreOffice/OpenOffice tablet form factor: iPad mini, iPad 11-inch, iPad Pro 11-inch, iPad Air/Pro 13-inch, and legacy 9.7–11-inch tablets, each in portrait and landscape.
