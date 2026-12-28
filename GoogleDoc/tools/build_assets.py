@@ -221,7 +221,7 @@ def add_styled_table(doc):
                 paragraph.paragraph_format.space_after = Pt(2)
                 paragraph.paragraph_format.line_spacing = 1.15
                 for run in paragraph.runs:
-                    set_run_font(run, 16, bold=(row_index == 0))
+                    set_run_font(run, 16 if row_index == 0 else BODY_SIZE, bold=(row_index == 0))
     return table
 
 
