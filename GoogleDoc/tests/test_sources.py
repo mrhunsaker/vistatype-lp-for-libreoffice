@@ -27,6 +27,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("tableCheckIntegrity", actions)
         self.assertIn("tableColorRemove", actions)
         self.assertIn("tableRemoveBlankLinesBefore", actions)
+        self.assertIn("tableCleanText", actions)
         self.assertIn("tableToColumnText", actions)
         self.assertIn("tableRowsToText", actions)
         self.assertIn("tableHeaderRowsToText", actions)
