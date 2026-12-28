@@ -6,7 +6,7 @@ This matrix compares LibreOffice Writer command families with the current native
 |---|---|---|
 | Apply large-print sizes (14–42 pt) | Partial | Body size input accepts 14–42; heading hierarchy and colors are applied. |
 | Prepare document | Implemented, conservative | Applies large-print styles, whitespace/typographic cleanup, and yellow table banding. Intentional blank paragraphs are preserved. |
-| Spaces, tabs, zero-width and nonbreaking spaces | Partial | Collapses repeated whitespace, removes zero-width spaces, converts nonbreaking spaces, and trims paragraph edges. Default cleanup preserves blank paragraphs. |
+| Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. A separate command explicitly converts tabs to spaces. |
 | Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
 | Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |
 | Hyperlinks | Implemented, basic | Can replace linked display text with URL or remove link targets. |
