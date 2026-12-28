@@ -4,7 +4,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 
 ## Contents
 - Code.gs — Workspace add-on card, user actions, and operation dispatch.
-- modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, and compatibility reporting.
+- modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, compatibility reporting, and Advanced Docs API helpers for pinned table headers and section columns.
 - appsscript.json — Docs add-on manifest and minimum OAuth scopes.
 - docs/user-guide.md — complete end-user guide.
 - docs/porting-matrix.md — command-family parity status.
@@ -22,9 +22,9 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
 | Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, explicit page breaks before Heading 1, margin presets |
-| Page layout | Letter margin presets only; page dimensions and mirrored margins unsupported |
+| Page layout | Letter margin presets; true 1/2/3-column section layouts through Advanced Docs API; page dimensions and mirrored margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
-| Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column headers |
+| Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column formatting; pin/unpin repeating header row via Docs API |
 | Table conversion | Labeled-paragraph, row-text, column-header-labeled, and one-paragraph-per-cell conversion; first-table transpose and text-only two-/three-column reflow; preflight rejects nested tables, inline images/drawings, hyperlinks, and unsupported embedded objects and replacement helpers roll back inserted content on failure |
 | Lists | Materialize top-level list items as paragraphs preserving common bullet variants and sequential Arabic, Latin, or Roman numbering; retain exposed indentation |
 | TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
@@ -47,7 +47,7 @@ python3 GoogleDoc/tools/build_assets.py --output-dir /tmp/vistatype-google-docs
 The script creates `VistaType-Google-Docs-User-Guide.docx` and `VistaType-Google-Docs-Template.docx`. The Google Docs CI workflow publishes both as a workflow artifact. On every pushed Git tag, the release workflow independently runs the Apps Script checks, regenerates both DOCX files, converts the user guide to PDF, packages the add-on source, and publishes the source ZIP, PDF guide, editable DOCX guide, starter-template DOCX, and SHA-256 checksums as GitHub Release assets. Tag names do not need a `v` prefix.
 
 ## Important API boundaries
-The add-on primarily works on the document body. The selected-text-size action is selection-aware and applies only to the current text range; most other actions are document-level. **Apply large-print styles** preserves existing margins; **Prepare document** sets all four body margins to 0.75 inch. Some operations replace structures (table-to-text, transpose, list materialization); use a copy first. Table replacements preflight unsupported embedded objects and roll back newly inserted content if replacement fails, but these safeguards do not preserve rich formatting or guarantee lossless conversion. DocumentApp does not expose dependable paper-size, mirrored-margin, pagination, floating drawing, text-box, or all paragraph-keep controls. These are documented as limitations rather than silently approximated.
+The add-on primarily works on the document body. The manifest enables the Advanced Google Docs service (`Docs`) for native repeating table headers and page-section columns; the associated Google Cloud project must have the Google Docs API enabled. The selected-text-size action is selection-aware and applies only to the current text range; most other actions are document-level. **Apply large-print styles** preserves existing margins; **Prepare document** sets all four body margins to 0.75 inch. Some operations replace structures (table-to-text, transpose, list materialization); use a copy first. Table replacements preflight unsupported embedded objects and roll back newly inserted content if replacement fails, but these safeguards do not preserve rich formatting or guarantee lossless conversion. DocumentApp does not expose dependable paper-size, mirrored-margin, pagination, floating drawing, text-box, or all paragraph-keep controls. These are documented as limitations rather than silently approximated.
 
 The code has not been run inside a live Google Workspace account. CI validates syntax, mocked behavior, source integrity, and generated release documents, but does not deploy or authorize the add-on in a user's account. Validate a test deployment against representative documents before production use.
 
