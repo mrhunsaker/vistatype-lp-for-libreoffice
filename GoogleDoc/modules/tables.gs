@@ -79,7 +79,7 @@ function vtTableTextMatrix_(table){
  var matrix=[];
  for(var r=0;r<rows;r++){
   var row=table.getRow(r);
-  if(row.getNumCells()!==cols)throw new Error("Merged or ragged tables are not supported; no content changed.");
+  if(row.getNumCells()!==cols)throw new Error("Ragged table structures are not supported; no content changed. Merged-cell structure may not be exposed reliably by DocumentApp.");
   var values=[];
   for(var c=0;c<cols;c++){
    var cell=row.getCell(c),unsupported=false;
