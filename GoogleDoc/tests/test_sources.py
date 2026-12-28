@@ -29,6 +29,8 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
+        for action in ["docsAppendHeader", "docsAppendFooter", "docsAppendNextPageSection", "docsAppendContinuousSection", "docsStyleTableHeader", "docsBandTableRows"]:
+            self.assertIn(action, actions)
         for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_"]:
             self.assertIn(required, modules + source)
 
@@ -99,8 +101,6 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("vtReplaceFirstTableWithParagraphs_(source,lines)", tables)
         self.assertIn("source.body.removeChild(replacement)", tables)
 
-if __name__ == "__main__":
-    unittest.main()
 
     def test_repository_community_policies_and_templates_exist(self):
         for path in [
@@ -117,3 +117,6 @@ if __name__ == "__main__":
         self.assertIn("Contributing and project policies: community.md", mkdocs)
         index = (ROOT.parent / "LibreOffice" / "docs" / "index.md").read_text(encoding="utf-8")
         self.assertIn("Contributing guide", index)
+
+if __name__ == "__main__":
+    unittest.main()
