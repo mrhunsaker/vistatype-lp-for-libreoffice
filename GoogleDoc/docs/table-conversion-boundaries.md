@@ -7,13 +7,13 @@ This document records where the Google Docs add-on differs from the LibreOffice 
 | Google Docs action | Input accepted | Output | Preservation boundary |
 |---|---|---|---|
 | Convert tables to accessible text | Rectangular top-level tables | A header-label line followed by one labeled paragraph per data row | All eligible tables are preflighted before any replacement. Nested tables, inline images, drawings, hyperlinks, and unsupported embedded elements cause the action to stop without changing any eligible table. Text only; merged-cell semantics are not reconstructed. |
-| Table to one paragraph per cell | First rectangular top-level table | One paragraph per cell, in row-major order; empty cells remain empty paragraphs | Text only. Rejects ragged tables and cells containing nested tables, inline images, or drawings. |
+| Table to one paragraph per cell | First rectangular top-level table | One paragraph per cell, in row-major order; empty cells remain empty paragraphs | Text only. Rejects ragged tables and cells containing nested tables, inline images, drawings, hyperlinks, or unsupported embedded elements. |
 | Convert first table to row text | First rectangular top-level table | One paragraph per nonempty source row; nonempty cell values joined by an em dash | Text only. Empty cells are omitted. Does not create native list items or preserve Writer paragraph styles. |
 | Convert first table with column labels | Rectangular top-level table with a header row and at least one data row | One paragraph per data cell prefixed with its column heading; blank values labeled `(blank)` | Text only. Does not reproduce Writer List/List 2 styles, first-column bolding, image grouping, or transcriber notes. |
-| Reflow first table to 2 or 3 columns | First rectangular top-level table | A replacement table populated row-major; final row padded with empty cells | Text only. Does not create page columns. Rejects ragged tables and cells containing nested tables, inline images, or drawings. |
-| Transpose first table | First rectangular top-level table | Replacement table with rows and columns exchanged | Preflight rejects nested tables, inline images, and drawings. Text-only cell values; merged-cell semantics and rich formatting are not preserved. Replacement is rolled back if source removal fails. |
+| Reflow first table to 2 or 3 columns | First rectangular top-level table | A replacement table populated row-major; final row padded with empty cells | Text only. Does not create page columns. Rejects ragged tables and cells containing nested tables, inline images, drawings, hyperlinks, or unsupported embedded elements. |
+| Transpose first table | First rectangular top-level table | Replacement table with rows and columns exchanged | Preflight rejects nested tables, inline images, drawings, hyperlinks, and unsupported embedded elements. Text-only cell values; merged-cell semantics and rich formatting are not preserved. Replacement is rolled back if source removal fails. |
 
-The rectangularity check detects inconsistent row widths; DocumentApp does not reliably expose every merged-cell condition. A merged layout that appears rectangular may therefore pass preflight, but its merge semantics are not reconstructed. The rectangularity check detects inconsistent row widths; DocumentApp does not reliably expose every merged-cell condition. A merged layout that appears rectangular may therefore pass preflight, but its merge semantics are not reconstructed. These replacement operations should be run on a duplicate. Preflight rejection is intended to leave the original table unchanged when the input is outside the supported shape. A successful conversion is not evidence that the original table's full visual or semantic structure was preserved.
+The rectangularity check detects inconsistent row widths; DocumentApp does not reliably expose every merged-cell condition. A merged layout that appears rectangular may therefore pass preflight, but its merge semantics are not reconstructed. These replacement operations should be run on a duplicate. Preflight rejection is intended to leave the original table unchanged when the input is outside the supported shape. A successful conversion is not evidence that the original table's full visual or semantic structure was preserved.
 
 ## Writer workflows not reproduced
 
@@ -61,7 +61,7 @@ DocumentApp provides basic table, paragraph, text, and inline-image operations. 
 
 Before marking a deferred feature implemented, require:
 1. A documented mapping from the Writer operation to Google Docs document structures and API requests.
-2. Preflight checks for merged/ragged tables, nested tables, images, drawings, links, and other embedded content.
+2. Preflight checks for ragged rows, nested tables, inline images/drawings, hyperlinks, and unsupported embedded elements. Merged-cell detection is not reliable.
 3. Destination-first replacement or another rollback strategy that leaves source content intact on failure.
 4. Mocked tests for transformation rules and a live Google Workspace test document for API behavior.
 5. Documentation of content and formatting that cannot be preserved.
@@ -83,7 +83,7 @@ flowchart TD
  A[Choose a table action] --> B[Locate first top-level table]
  B --> C{Rectangular table?}
  C -->|No| X[Reject without source mutation]
- C -->|Yes| D{Nested table, image or drawing in cells?}
+ C -->|Yes| D{Nested table, image, drawing, link or unsupported object?}
  D -->|Yes| X
  D -->|No| E{Action requires header row?}
  E -->|Yes| F{Header and data row present?}
