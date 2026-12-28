@@ -8,7 +8,7 @@ function vtRemoveBlankLinesBeforeTables_(){
   for(var j=i-1;j>=0;j--){
    var previous=body.getChild(j);
    if(previous.getType()!==DocumentApp.ElementType.PARAGRAPH)break;
-   if(previous.getText().replace(/[\\s\\u00A0]/g,"")!=="")break;
+   if(previous.getText().replace(/[\s\u00A0]/g,"")!=="")break;
    body.removeChild(previous);removed++;
   }
  }
