@@ -33,9 +33,10 @@ The preparation action:
 ## Available tools
 
 ### Text cleanup
-- **Run all safe cleanup:** removes repeated spaces/tabs, leading/trailing paragraph whitespace, zero-width spaces, and nonbreaking spaces; normalizes punctuation spacing; changes common fractions, ellipses, and double hyphens. It preserves blank paragraphs because they may be intentional visual spacing.
+- **Run all safe cleanup:** removes repeated spaces, leading/trailing spaces, zero-width spaces, and nonbreaking spaces; normalizes punctuation spacing; changes common fractions, ellipses, and double hyphens. It preserves blank paragraphs and tab stops because they may carry intentional layout information.
 - **Remove empty paragraphs (manual):** separately removes blank body paragraphs. This can change layout; use only on a copy and review the result.
-- **Clean spacing and tabs:** focuses on repeated spaces, tabs, and whitespace artifacts.
+- **Clean repeated spaces:** normalizes repeated spaces, paragraph-edge spaces, and punctuation spacing without changing tab stops.
+- **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, double hyphens, and spaced hyphens.
 - **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
 - **Remove hyperlink formatting:** removes hyperlink targets while preserving visible text.
