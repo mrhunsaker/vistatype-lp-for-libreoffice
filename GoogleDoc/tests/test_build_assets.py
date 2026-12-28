@@ -61,6 +61,8 @@ class AssetTests(unittest.TestCase):
             self.assertEqual(cell_fill(table.rows[0].cells[0]), "FFFF5B")
             self.assertEqual(cell_fill(table.rows[1].cells[0]), "FFFFFF")
             self.assertEqual(cell_fill(table.rows[2].cells[0]), "FFFF5B")
+            self.assertEqual(table.rows[0].cells[0].paragraphs[0].runs[0].font.size.pt, 16)
+            self.assertEqual(table.rows[1].cells[0].paragraphs[0].runs[0].font.size.pt, 18)
             self.assertIsNotNone(
                 table.rows[0]._tr.get_or_add_trPr().find(qn("w:tblHeader"))
             )
