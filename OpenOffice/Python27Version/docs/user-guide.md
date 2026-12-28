@@ -358,3 +358,22 @@ To remove VistaType: Tools > Extension Manager, select it, choose Remove.
 # Reporting a problem
 
 Open an issue at github.com/mrhunsaker/vistatype-lp-for-libreoffice. Include your OpenOffice version, operating system, the command, and the full error text. Do not attach documents you are not allowed to share.
+
+
+## Install and first-use decision flow
+
+```mermaid
+flowchart TD
+ A[Obtain OpenOffice-specific OXT] --> B{Running Apache OpenOffice Writer 4.1?}
+ B -->|No| C[Choose matching LibreOffice or Google Docs integration]
+ B -->|Yes| D[Install font]
+ D --> E[Close OpenOffice and Quickstarter]
+ E --> F[Install OXT through Extension Manager]
+ F --> G[Restart OpenOffice completely]
+ G --> H{Toolbar appears?}
+ H -->|No| I[Check package, runtime and extension status]
+ I --> G
+ H -->|Yes| J[Save a duplicate document]
+ J --> K[Run conversion and inspect output]
+ K --> L[Record runtime validation; port remains experimental]
+```
