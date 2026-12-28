@@ -916,6 +916,7 @@ run("Docs API appends footer text to an existing footer without creating a dupli
     insertText: { endOfSegmentLocation: { segmentId: "existing-footer", tabId: "tab-hf" }, text: "Draft copy\n" }
   });
   assert.throws(() => context.vtAppendHeaderFooterText_("footer", "   "), /Enter the text/);
+  assert.throws(() => context.vtAppendHeaderFooterText_("firstPageHeader", "Title"), /Choose header or footer/);
 });
 
 run("Docs API appends next-page and continuous section breaks to the first tab", () => {
