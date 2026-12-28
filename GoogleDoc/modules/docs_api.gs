@@ -64,8 +64,26 @@ function vtSetPagePreset_(key){
   letter075:{label:"US Letter with 0.75-inch margins",width:8.5,height:11,margin:0.75},
   letterHalf:{label:"US Letter with 0.5-inch margins",width:8.5,height:11,margin:0.5},
   letterLandscape:{label:"US Letter landscape with 0.75-inch margins",width:11,height:8.5,margin:0.75},
+  ipadMiniPortrait:{label:"iPad mini portrait",width:4.64,height:7.10,margin:0.2},
+  ipadMiniLandscape:{label:"iPad mini landscape",width:7.10,height:4.64,margin:0.2},
   ipad11Portrait:{label:"iPad 11-inch portrait",width:6.21,height:8.94,margin:0.2},
-  ipad11Landscape:{label:"iPad 11-inch landscape",width:8.94,height:6.21,margin:0.2}
+  ipad11Landscape:{label:"iPad 11-inch landscape",width:8.94,height:6.21,margin:0.2},
+  ipadPro11Portrait:{label:"iPad Pro 11-inch portrait",width:6.32,height:9.17,margin:0.2},
+  ipadPro11Landscape:{label:"iPad Pro 11-inch landscape",width:9.17,height:6.32,margin:0.2},
+  ipadAir13Portrait:{label:"iPad Air 13-inch portrait",width:7.76,height:10.35,margin:0.2},
+  ipadAir13Landscape:{label:"iPad Air 13-inch landscape",width:10.35,height:7.76,margin:0.2},
+  ipadPro13Portrait:{label:"iPad Pro 13-inch portrait",width:7.82,height:10.42,margin:0.2},
+  ipadPro13Landscape:{label:"iPad Pro 13-inch landscape",width:10.42,height:7.82,margin:0.2},
+  tablet97Portrait:{label:"9.7-inch tablet portrait",width:5.82,height:7.76,margin:0.2},
+  tablet97Landscape:{label:"9.7-inch tablet landscape",width:7.76,height:5.82,margin:0.2},
+  tablet101Portrait:{label:"10.1-inch tablet portrait",width:5.33,height:8.52,margin:0.2},
+  tablet101Landscape:{label:"10.1-inch tablet landscape",width:8.52,height:5.33,margin:0.2},
+  tablet102Portrait:{label:"10.2-inch tablet portrait",width:6.14,height:8.18,margin:0.2},
+  tablet102Landscape:{label:"10.2-inch tablet landscape",width:8.18,height:6.14,margin:0.2},
+  tablet105Portrait:{label:"10.5-inch tablet portrait",width:6.32,height:8.42,margin:0.2},
+  tablet105Landscape:{label:"10.5-inch tablet landscape",width:8.42,height:6.32,margin:0.2},
+  tablet11Portrait:{label:"11-inch tablet portrait",width:6.30,height:9.01,margin:0.2},
+  tablet11Landscape:{label:"11-inch tablet landscape",width:9.01,height:6.30,margin:0.2}
  };
  var preset=presets[key];
  if(!preset)throw new Error("Unknown page preset.");
