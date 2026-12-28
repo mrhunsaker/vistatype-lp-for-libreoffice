@@ -6,3 +6,19 @@ function vtSetMargins_(p){var b=vtBody_();b.setMarginTop(p).setMarginBottom(p).s
 function vtMarkCaption_(p){p.setSpacingBefore(6).setSpacingAfter(10).setAlignment(DocumentApp.HorizontalAlignment.CENTER);p.editAsText().setItalic(true).setFontSize(14).setForegroundColor("#555555");}
 
 function vtInsertBreaksBeforeH1_(){var b=vtBody_(),indices=[];for(var i=1;i<b.getNumChildren();i++){var e=b.getChild(i);if(e.getType()===DocumentApp.ElementType.PARAGRAPH&&e.asParagraph().getHeading()===DocumentApp.ParagraphHeading.HEADING1)indices.push(i);}for(var j=indices.length-1;j>=0;j--)b.insertPageBreak(indices[j]);return indices.length;}
+
+function vtSetSelectedTextSize_(size){
+ var selection=DocumentApp.getActiveDocument().getSelection();
+ if(!selection)return "select text first; no content changed";
+ var ranges=selection.getRangeElements(),characters=0;
+ for(var i=0;i<ranges.length;i++){
+  var range=ranges[i],element=range.getElement();
+  if(element.getType()!==DocumentApp.ElementType.TEXT)continue;
+  var text=element.asText(),start=range.isPartial()?range.getStartOffset():0;
+  var end=range.isPartial()?range.getEndOffsetInclusive():text.getText().length-1;
+  if(end<start)continue;
+  text.setFontSize(start,end,size);
+  characters+=end-start+1;
+ }
+ return characters?characters+" selected characters set to "+size+" pt":"selection contains no text; no content changed";
+}
