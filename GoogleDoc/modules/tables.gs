@@ -2,8 +2,50 @@ function vtTables_(){var a=[];vtWalk_(vtBody_(),function(e){if(e.getType()===Doc
 function vtBandTables_(scheme){var a=vtTables_();a.forEach(function(t){for(var r=0;r<t.getNumRows();r++){var row=t.getRow(r),bg=scheme==="gray"?(r===0?"#BFBFBF":(r%2?"#D9D9D9":"#FFFFFF")):scheme==="contrast"?(r%2?VT_CONFIG.colors.yellow:"#000000"):(r%2?"#FFFFFF":VT_CONFIG.colors.yellow),fg=scheme==="contrast"?(r%2?"#000000":"#FFFF00"):null;for(var c=0;c<row.getNumCells();c++){var cell=row.getCell(c);cell.setBackgroundColor(bg);if(fg)cell.editAsText().setForegroundColor(fg);}}});return a.length;}
 function vtFillEmptyCells_(){var a=vtTables_(),n=0;a.forEach(function(t){for(var r=0;r<t.getNumRows();r++){var row=t.getRow(r);for(var c=0;c<row.getNumCells();c++){var cell=row.getCell(c);if(cell.getText().replace(/[\s\u00A0]/g,"")===""){cell.setText(" ");n++;}}}});return n;}
 function vtFormatTableHeaders_(){var a=vtTables_(),n=0;a.forEach(function(t){if(!t.getNumRows())return;var row=t.getRow(0);for(var c=0;c<row.getNumCells();c++){var cell=row.getCell(c);cell.setBackgroundColor(VT_CONFIG.colors.h3);cell.editAsText().setBold(true).setForegroundColor("#FFFFFF").setFontSize(16);}n++;});return n;}
-function vtTablesToAccessibleText_(){var b=vtBody_(),a=[];for(var i=0;i<b.getNumChildren();i++)if(b.getChild(i).getType()===DocumentApp.ElementType.TABLE)a.push(b.getChild(i).asTable());var n=0;for(var k=a.length-1;k>=0;k--){var t=a[k],rows=t.getNumRows(),parent=t.getParent(),idx=parent.getChildIndex(t);if(!rows)continue;var cols=t.getRow(0).getNumCells();if(!cols)continue;var rectangular=true;for(var r=1;r<rows;r++)if(t.getRow(r).getNumCells()!==cols){rectangular=false;break;}if(!rectangular)continue;var headers=[];for(var h=0;h<cols;h++){var label=t.getRow(0).getCell(h).getText().trim();headers.push(label||("Column "+(h+1)));}var lines=["Headers: "+headers.join("; ")];for(var r=1;r<rows;r++){var row=t.getRow(r),parts=[];for(var c=0;c<cols;c++){var v=row.getCell(c).getText().trim();parts.push(headers[c]+": "+(v||"(blank)"));}lines.push(parts.join("; "));}lines.forEach(function(line,j){parent.insertParagraph(idx+j,line).setIndentStart(18).setSpacingAfter(6);});parent.removeChild(t);n++;}return n;}
-function vtTransposeFirstTable_(){var b=vtBody_(),t=null;for(var i=0;i<b.getNumChildren();i++)if(b.getChild(i).getType()===DocumentApp.ElementType.TABLE){t=b.getChild(i).asTable();break;}if(!t)return "no top-level table found";var nr=t.getNumRows();if(!nr)return "table has no rows; transpose skipped";var nc=t.getRow(0).getNumCells();if(!nc)return "table has no columns; transpose skipped";var m=[];for(var check=1;check<nr;check++)if(t.getRow(check).getNumCells()!==nc)return "table is not rectangular; transpose skipped";for(var c=0;c<nc;c++){m[c]=[];for(var r=0;r<nr;r++)m[c][r]=t.getRow(r).getCell(c).getText();}var p=t.getParent(),idx=p.getChildIndex(t);p.insertTable(idx,m);p.removeChild(t);return "one table transposed";}
+function vtTablesToAccessibleText_(){
+ var b=vtBody_(),sources=[],n=0;
+ for(var i=0;i<b.getNumChildren();i++){
+  var element=b.getChild(i);if(element.getType()!==DocumentApp.ElementType.TABLE)continue;
+  var table=element.asTable(),rows=table.getNumRows();
+  if(!rows)continue;
+  var width=table.getRow(0).getNumCells();
+  if(!width)continue;
+  var rectangular=true;
+  for(var r=1;r<rows;r++)if(table.getRow(r).getNumCells()!==width){rectangular=false;break;}
+  if(!rectangular)continue;
+  // Preflight every eligible table before replacing any table, so unsupported
+  // embedded objects cannot cause a partially converted document.
+  sources.push({body:b,table:table,index:i,matrix:vtTableTextMatrix_(table)});
+ }
+ for(var k=sources.length-1;k>=0;k--){
+  var source=sources[k],matrix=source.matrix,headers=[];
+  for(var h=0;h<matrix[0].length;h++)headers.push(matrix[0][h].trim()||("Column "+(h+1)));
+  var lines=["Headers: "+headers.join("; ")];
+  for(var r=1;r<matrix.length;r++){
+   var parts=[];
+   for(var c=0;c<headers.length;c++){var value=matrix[r][c].trim();parts.push(headers[c]+": "+(value||"(blank)"));}
+   lines.push(parts.join("; "));
+  }
+  var inserted=[];
+  try{
+   for(var j=0;j<lines.length;j++)inserted.push(source.body.insertParagraph(source.index+j,lines[j]).setIndentStart(18).setSpacingAfter(6));
+   source.body.removeChild(source.table);n++;
+  }catch(err){
+   for(var q=inserted.length-1;q>=0;q--){try{source.body.removeChild(inserted[q]);}catch(ignore){}}
+   throw err;
+  }
+ }
+ return n;
+}
+function vtTransposeFirstTable_(){
+ var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
+ var matrix=vtTableTextMatrix_(source.table),transposed=[];
+ for(var c=0;c<matrix[0].length;c++){var row=[];for(var r=0;r<matrix.length;r++)row.push(matrix[r][c]);transposed.push(row);}
+ var replacement=null;
+ try{replacement=source.body.insertTable(source.index,transposed);source.body.removeChild(source.table);}
+ catch(err){if(replacement){try{source.body.removeChild(replacement);}catch(ignore){}}throw err;}
+ return "one table transposed; "+(matrix.length*matrix[0].length)+" text cells retained";
+}
 
 function vtFormatFirstColumnHeaders_(){var a=vtTables_(),n=0;a.forEach(function(t){for(var r=0;r<t.getNumRows();r++){var row=t.getRow(r);if(!row.getNumCells())continue;var cell=row.getCell(0);cell.setBackgroundColor(VT_CONFIG.colors.h2);cell.editAsText().setBold(true).setForegroundColor("#FFFFFF").setFontSize(16);}n++;});return n;}
 
@@ -43,7 +85,7 @@ function vtTableTextMatrix_(table){
    var cell=row.getCell(c),unsupported=false;
    vtWalk_(cell,function(e){var type=e.getType();if(type===DocumentApp.ElementType.TABLE||type===DocumentApp.ElementType.INLINE_IMAGE||type===DocumentApp.ElementType.INLINE_DRAWING)unsupported=true;});
    if(unsupported)throw new Error("Tables containing nested tables, images, or drawings are not supported by this text-only conversion; no content changed.");
-   values.push(cell.getText().replace(/\\r+$/g,""));
+   values.push(cell.getText().replace(/\r+$/g,""));
   }
   matrix.push(values);
  }
@@ -53,9 +95,8 @@ function vtTableToColumnText_(){
  var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
  var matrix=vtTableTextMatrix_(source.table),lines=[];
  for(var r=0;r<matrix.length;r++)for(var c=0;c<matrix[r].length;c++)lines.push(matrix[r][c]);
- for(var i=0;i<lines.length;i++)source.body.insertParagraph(source.index+i,lines[i]).setSpacingAfter(6);
- source.body.removeChild(source.table);
- return lines.length+" cell paragraphs created; empty cells retained";
+ var count=vtReplaceFirstTableWithParagraphs_(source,lines);
+ return count+" cell paragraphs created; empty cells retained";
 }
 function vtReflowTable_(requestedColumns){
  if(requestedColumns!==2&&requestedColumns!==3)throw new Error("Only two- or three-column reflow is supported.");
