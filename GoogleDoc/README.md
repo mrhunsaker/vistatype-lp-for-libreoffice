@@ -5,7 +5,8 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 ## Contents
 - Code.gs — Workspace add-on card, user actions, and operation dispatch.
 - modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, compatibility reporting, and Advanced Docs API helpers for pinned table headers and section columns.
-- appsscript.json — Docs add-on manifest and minimum OAuth scopes.
+- appsscript.json — Docs add-on manifest, minimum OAuth scopes, and enabled Advanced Google Docs service.
+- modules/docs_api.gs — native pinned table-header and page-section column requests through the Docs API.
 - docs/user-guide.md — complete end-user guide.
 - docs/porting-matrix.md — command-family parity status.
 - docs/table-conversion-boundaries.md — supported text-only table transformations and Writer table workflows not reproduced by this adapter.
@@ -35,7 +36,8 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 2. Add Code.gs and each script in modules/ as separate .gs files.
 3. Enable the manifest in Project Settings and copy appsscript.json.
 4. Use Deploy → Test deployments, selecting Google Docs.
-5. Open the test deployment in a Google Doc and open VistaType in the Workspace side panel.
+5. Enable the Google Docs API in the Apps Script project's associated Google Cloud project if it is not already enabled. The manifest declares the Advanced Google Docs service as `Docs`.
+6. Open the test deployment in a Google Doc and open VistaType in the Workspace side panel.
 
 The release ZIP is source code, not a Marketplace installation. Marketplace publication needs separate Cloud/OAuth and publisher configuration.
 
