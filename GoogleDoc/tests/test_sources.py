@@ -52,7 +52,7 @@ class SourceIntegrityTests(unittest.TestCase):
 
     def test_readme_describes_port_as_in_progress(self):
         readme = (ROOT.parent / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Google Docs port has been **started**", readme)
+        self.assertIn("Google Docs port is an **active native Apps Script implementation in progress**", readme)
         self.assertIn("not a one-click installer", readme)
 
 if __name__ == "__main__":
