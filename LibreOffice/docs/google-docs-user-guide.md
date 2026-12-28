@@ -119,3 +119,22 @@ Every pushed Git tag (regardless of whether its name starts with `v`) runs the G
 
 ## License
 GPL-3.0-or-later. See the repository-root LICENSE.
+
+
+## Google Docs preparation and review workflow
+
+```mermaid
+flowchart TD
+ A[Make a copy of the source document] --> B[Open VistaType side panel]
+ B --> C[Choose body size and preparation scope]
+ C --> D{Run Prepare document?}
+ D -->|Yes| E[Apply large-print styles, spacing, cleanup and table bands]
+ D -->|No| F[Run only the required individual actions]
+ E --> G[Inspect tables, lists, images and links]
+ F --> G
+ G --> H{Replacement action required?}
+ H -->|Yes| I[Review compatibility report and preconditions]
+ H -->|No| J[Review full document]
+ I --> J
+ J --> K[Export PDF and inspect pagination]
+```
