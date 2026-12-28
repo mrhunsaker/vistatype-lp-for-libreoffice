@@ -4,9 +4,9 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 
 ## Contents
 - Code.gs — Workspace add-on card, user actions, and operation dispatch.
-- modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, compatibility reporting, and Advanced Docs API helpers for pinned table headers and section columns.
+- modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, compatibility reporting, and Advanced Docs API helpers for pinned table headers, section columns, and page-size presets.
 - appsscript.json — Docs add-on manifest, minimum OAuth scopes, and enabled Advanced Google Docs service.
-- modules/docs_api.gs — native pinned table-header and page-section column requests through the Docs API.
+- modules/docs_api.gs — native pinned table-header, page-section column, and page-size requests through the Docs API.
 - docs/user-guide.md — complete end-user guide.
 - docs/porting-matrix.md — command-family parity status.
 - docs/table-conversion-boundaries.md — supported text-only table transformations and Writer table workflows not reproduced by this adapter.
