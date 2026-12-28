@@ -85,7 +85,7 @@ def run_macro(name):
     except ValueError as problem:  # expected: nothing selected, not in a table, ...
         _message(label(name), str(problem))
     except Exception:  # noqa: BLE001 - show it rather than a silent failure
-        _message(label(name), traceback.format_exc()[-2500:]  # the last frames matter)
+        _message(label(name), traceback.format_exc(limit=3))
     else:
         if name not in REPORTS and not name.startswith("PrepareDocument"):
             _message(label(name), "Done.")
