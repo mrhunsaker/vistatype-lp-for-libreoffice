@@ -1007,7 +1007,7 @@ run("Docs API distributes first-table columns evenly", () => {
     }] } }
   }] };
   activeDocsApiRequests = [];
-  assert.match(context.vtDistributeFirstTableColumnsEvenly_(), /3 first-table columns/);
+  assert.match(context.vtDistributeFirstTableColumnsEvenly_(), /3 first-table column/);
   assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
     updateTableColumnProperties: {
       tableStartLocation: { index: 4, tabId: "tab-columns" },
