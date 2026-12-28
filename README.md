@@ -1,6 +1,6 @@
 # VistaType Large Print for LibreOffice and Apache OpenOffice
 
-VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and ports for LibreOffice Writer, Apache OpenOffice, and Google Docs.
+VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and ports for LibreOffice Writer and Apache OpenOffice.
 
 **For most users of this repository, the LibreOffice Writer extension is the primary starting point.** It provides a native toolbar, a one-step large-print conversion workflow, individual cleanup and formatting commands, page-layout presets, and a substantial user and developer documentation set.
 
@@ -16,7 +16,6 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
 | [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
 | [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice version (Python 2.7), with its own [user guide](OpenOffice/OpenOffice-Users-Guide.odt). |
-| [`GoogleDoc/`](GoogleDoc/) | Native Google Apps Script add-on, modular tools, local README and user guide, and release asset generator. |
 
 The LibreOffice port is based closely on Jerry Whittaker's original VistaType LP implementation for Microsoft Word. The Word routines, page sizes, colors, and formatting rules remain an important behavioral reference. The Word product has been in production use since 2015 ([vistatypelp.org](https://vistatypelp.org/)); the LibreOffice port is newer and should be evaluated against the validation notes below.
 
@@ -154,36 +153,32 @@ Unit tests pass under Python 2.7, and the commands match the LibreOffice version
 
 ## Google Docs
 
-The Google Docs port is an **active native Apps Script implementation in progress** in [GoogleDoc/](GoogleDoc/). This is an early, actively developed native Google Apps Script implementation of selected VistaType workflows. It is separate from the LibreOffice Python/UNO and OpenOffice Python 2.7 implementations; those codebases cannot be run directly inside Google Docs.
+The Google Docs port is an **active native Apps Script implementation in progress** in [GoogleDoc/](GoogleDoc/). It uses Google Docs-native APIs; LibreOffice UNO/Python and OpenOffice Python 2.7 code cannot run inside Google Docs.
 
-### Initial port scope
-
-The first implementation pass establishes the Apps Script add-on structure and begins porting these feature groups:
+### Implemented scope
 
 - Large-print body sizing and semantic heading styles.
-- Basic text cleanup, including whitespace, common fractions, dashes, and link handling.
-- Table banding and basic header formatting, with limited table/list transformations.
-- Inline image resizing and captions based on image descriptions.
-- Basic page-margin controls, page-break insertion, and publisher `$pg` marker helpers.
-- A compatibility report and local developer/user documentation.
+- Conservative whitespace and typography cleanup. Default cleanup preserves intentional blank paragraphs and tab stops; removal of blank paragraphs and tab-to-space conversion are explicit actions.
+- Hyperlink handling, white-text visibility, and paragraph/heading normalization.
+- Table banding, header styling, empty-cell fill, rectangular table-to-text conversion, and first-table transpose.
+- Inline image resizing and alt-description captions; top-level list materialization.
+- Letter margin presets, page breaks before Heading 1, contents cleanup, and publisher `$pg` marker tools.
+- A structural compatibility report for nested/ragged tables, inline images without alt descriptions, and header/footer sections.
 
-These are initial equivalents, not confirmed one-for-one replacements for the LibreOffice commands. Some operations are intentionally limited to simple document structures; complex tables, nested lists, floating images, headers/footers, and exact print pagination need additional implementation and testing.
+These are Google Docs-native equivalents, not one-for-one replacements for LibreOffice. Destructive table/list transformations should be run only on a copy. See the [porting matrix](GoogleDoc/docs/porting-matrix.md) for precise boundaries.
 
 ### Google Docs resources
 
-- **Port folder overview:** [GoogleDoc/README.md](GoogleDoc/README.md)
-- **User guide:** [Google Docs user guide](GoogleDoc/docs/user-guide.md)
-- **Feature coverage:** [Google Docs porting matrix](GoogleDoc/docs/porting-matrix.md)
-- **Apps Script source:** [GoogleDoc/Code.gs](GoogleDoc/Code.gs) and [GoogleDoc/modules/](GoogleDoc/modules/)
-- **Automated checks:** [Google Docs CI workflow](.github/workflows/google-docs-ci.yml)
+- [Port overview and installation](GoogleDoc/README.md)
+- [User guide](GoogleDoc/docs/user-guide.md)
+- [Feature coverage and limitations](GoogleDoc/docs/porting-matrix.md)
+- [Change history](GoogleDoc/CHANGELOG.md)
+- [Apps Script source](GoogleDoc/Code.gs) and [modules](GoogleDoc/modules/)
+- [Google Docs CI workflow](.github/workflows/google-docs-ci.yml)
 
-The CI workflow checks Apps Script JavaScript syntax, validates the Apps Script manifest, runs documentation/source-integrity tests, and builds editable DOCX guide/template artifacts. These checks do not substitute for testing in a live Google Workspace account.
+CI checks JavaScript syntax, the manifest, mocked runtime behavior, source integrity, and generated DOCX assets. These checks do not substitute for a live Google Workspace test deployment. Validate with representative documents before production use.
 
-### Current status and installation boundary
-
-The Google Docs port is **in progress**. It has not yet achieved full LibreOffice feature parity, and live behavior against representative Google Docs still requires validation. Work on a copy of each document and manually inspect the result, particularly after table/list conversions and formatting operations.
-
-The repository contains Apps Script source, not a one-click installer. To try it, create a script project bound to a Google Doc, copy in the files from `GoogleDoc/`, enable the supplied manifest, and test with a non-production document. Google Workspace deployment and Marketplace publication are separate steps.
+The repository contains Apps Script source, not a one-click installer. Create a script project, copy the files from `GoogleDoc/`, enable the supplied manifest, and use **Deploy → Test deployments** with a non-production document. Marketplace publication requires separate Google Cloud, OAuth, and publisher setup.
 
 ## Microsoft Word: original implementation
 
