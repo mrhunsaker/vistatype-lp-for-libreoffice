@@ -9,14 +9,14 @@ This matrix compares LibreOffice Writer command families with the current native
 | Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. A separate command explicitly converts tabs to spaces. |
 | Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
 | Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |
-| Hyperlinks | Implemented, basic | Can replace linked display text with URL or remove link targets. |
+| Hyperlinks | Partial | Can replace linked display text with a URL and either retain or remove the target; can also remove link targets while preserving labels. Does not yet reproduce every Writer link-formatting mode. |
 | White text visibility | Implemented, basic | Converts pure white text runs to black. |
 | Heading and paragraph spacing | Partial | Built-in heading spacing and body line/paragraph spacing; no complete UNO parity. |
 | Character tracking, small caps, italics conversion | Deferred | DocumentApp has no direct equivalent for several Writer character properties. |
 | Page setup presets | Partial | Margin presets only; no paper-size, mirrored margin, device-specific page geometry, or section style mapping. |
 | Headers, footers, page breaks, tab stops | Deferred | Some operations require Docs API requests or manual review. |
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
-| Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. |
+| Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. |
 | Table conversion, transpose, fill cells | Partial | Accessible-text conversion retains the first-row labels and all cells in rectangular top-level tables; ragged/empty tables are left unchanged. Nested tables and merged-cell semantics are not reconstructed. Transpose remains limited to rectangular top-level tables. |
 | List materialization | Partial | Top-level body list items become visible bullet paragraphs; indentation is retained where exposed by DocumentApp, but native list semantics and glyph choices are lost. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
