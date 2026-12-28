@@ -1,5 +1,13 @@
 # Google Docs add-on changelog
 
+## Unreleased — Google Docs starter-template formatting parity
+
+- Raised the generated starter template body baseline from 16 pt to the add-on's default 18 pt Atkinson Hyperlegible Next.
+- Added US Letter page geometry with 0.75-inch margins, 1.2 line spacing, 8 pt paragraph-after spacing, and title/heading sizes and colors aligned with the Google Docs add-on.
+- Added large-print list styles, a yellow/white banded example table with a repeating header row, an image placeholder and caption, and static header/footer branding.
+- Expanded DOCX tests to verify typography, page geometry, heading hierarchy, table shading, repeating header metadata, lists, captions, and header/footer content.
+- Documented the template's import workflow and remaining Google Docs conversion boundaries, including font substitution, pagination, and dynamic page numbers.
+
 ## Unreleased — Google Docs Advanced Docs API table border formatting
 
 - Added a first-table border-width action that applies a configurable 0.5–3 pt solid-black border to all four edges of every cell using `updateTableCellStyle`.
