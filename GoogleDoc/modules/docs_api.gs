@@ -317,6 +317,31 @@ function vtSetFirstTableBorderWidth_(width){
  return "first table cell borders set to "+width+" pt solid black";
 }
 
+function vtSetAllTableBorderWidths_(width){
+ width=Number(width);
+ if(!isFinite(width)||width<0.5||width>3)throw new Error("Enter a table border width from 0.5 through 3 pt.");
+ var resource=vtDocsApiDocumentBody_(),requests=[],count=0;
+ var border={
+  color:{color:{rgbColor:{red:0,green:0,blue:0}}},
+  width:{magnitude:width,unit:"PT"},
+  dashStyle:"SOLID"
+ };
+ (resource.body.content||[]).forEach(function(element){
+  if(!element.table||typeof element.startIndex!=="number")return;
+  var location={index:element.startIndex};
+  if(resource.tabId)location.tabId=resource.tabId;
+  requests.push({updateTableCellStyle:{
+   tableStartLocation:location,
+   tableCellStyle:{borderRight:border,borderLeft:border,borderBottom:border,borderTop:border},
+   fields:"borderRight,borderLeft,borderBottom,borderTop"
+  }});
+  count++;
+ });
+ if(!count)return "no top-level tables found in the first document tab";
+ Docs.Documents.batchUpdate({requests:requests},resource.documentId);
+ return count+" top-level table(s) set to "+width+" pt solid black borders";
+}
+
 function vtSetFirstTableRowsPreventOverflow_(enabled){
  if(typeof enabled!=="boolean")throw new Error("Row pagination setting must be true or false.");
  var data=vtFirstTableData_();
