@@ -74,10 +74,10 @@
     ]
   },
   "status_counts": {
-    "partial_equivalent": 97,
+    "partial_equivalent": 94,
     "implemented_equivalent": 43,
     "not_implemented": 40,
-    "platform_limited": 11
+    "platform_limited": 14
   },
   "status_definitions": {
     "implemented_equivalent": "A Google Docs action covers the same core user goal, though parameterization or platform behavior may differ.",
@@ -1251,9 +1251,9 @@
     {
       "source_macro": "PageLetter1InchBound",
       "family": "Page presets",
-      "status": "partial_equivalent",
+      "status": "platform_limited",
       "google_action": null,
-      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
+      "parity_note": "Mirrored/bound-book margins require inside/outside page-side behavior; Google Docs does not expose an equivalent in the current add-on."
     },
     {
       "source_macro": "PageLetter075Inch",
@@ -1265,9 +1265,9 @@
     {
       "source_macro": "PageLetter075InchBound",
       "family": "Page presets",
-      "status": "partial_equivalent",
+      "status": "platform_limited",
       "google_action": null,
-      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
+      "parity_note": "Mirrored/bound-book margins require inside/outside page-side behavior; Google Docs does not expose an equivalent in the current add-on."
     },
     {
       "source_macro": "PageLetterHalfInch",
@@ -1279,9 +1279,9 @@
     {
       "source_macro": "PageLetterHalfInchBound",
       "family": "Page presets",
-      "status": "partial_equivalent",
+      "status": "platform_limited",
       "google_action": null,
-      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
+      "parity_note": "Mirrored/bound-book margins require inside/outside page-side behavior; Google Docs does not expose an equivalent in the current add-on."
     },
     {
       "source_macro": "PageIpadMiniPortrait",
