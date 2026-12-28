@@ -82,3 +82,6 @@ flowchart TD
 
 ### Section-specific headers and footers
 The Advanced Docs API actions can append static text to a selected section's default header or footer. Enter a 1-based section number; section 1 is the document's first section, and later sections are identified by their section breaks. Dynamic page-number fields and distinct first-page/even-page header/footer variants remain unsupported because the current Docs API createHeader/createFooter request only accepts the DEFAULT type. See the [user guide](docs/user-guide.md#page-layout-and-graphics) and [porting matrix](docs/porting-matrix.md).
+
+
+The Advanced Docs API also supports setting a uniform 0.5–3 pt solid-black border width on every cell edge in the first top-level table. This is intentionally narrower than Writer's document-wide border-weight scaling; see the [Google Docs porting matrix](docs/porting-matrix.md).
