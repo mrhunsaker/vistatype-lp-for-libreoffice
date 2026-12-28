@@ -877,6 +877,26 @@ run("page-size presets support landscape and tablet dimensions and reject pagele
   assert.equal(tablet.pageSize.width.magnitude, 6.21 * 72);
   assert.equal(tablet.pageSize.height.magnitude, 8.94 * 72);
   assert.equal(tablet.marginTop.magnitude, 14.4);
+  const tabletPresets = {
+    ipadMiniPortrait: [4.64, 7.10], ipadMiniLandscape: [7.10, 4.64],
+    ipad11Portrait: [6.21, 8.94], ipad11Landscape: [8.94, 6.21],
+    ipadPro11Portrait: [6.32, 9.17], ipadPro11Landscape: [9.17, 6.32],
+    ipadAir13Portrait: [7.76, 10.35], ipadAir13Landscape: [10.35, 7.76],
+    ipadPro13Portrait: [7.82, 10.42], ipadPro13Landscape: [10.42, 7.82],
+    tablet97Portrait: [5.82, 7.76], tablet97Landscape: [7.76, 5.82],
+    tablet101Portrait: [5.33, 8.52], tablet101Landscape: [8.52, 5.33],
+    tablet102Portrait: [6.14, 8.18], tablet102Landscape: [8.18, 6.14],
+    tablet105Portrait: [6.32, 8.42], tablet105Landscape: [8.42, 6.32],
+    tablet11Portrait: [6.30, 9.01], tablet11Landscape: [9.01, 6.30]
+  };
+  Object.keys(tabletPresets).forEach(key => {
+    activeDocsApiRequests = [];
+    context.vtSetPagePreset_(key);
+    const style = activeDocsApiRequests[0].request.requests[0].updateDocumentStyle.documentStyle;
+    assert.equal(style.pageSize.width.magnitude, tabletPresets[key][0] * 72, key + " width");
+    assert.equal(style.pageSize.height.magnitude, tabletPresets[key][1] * 72, key + " height");
+    assert.equal(style.marginTop.magnitude, 14.4, key + " margin");
+  });
   assert.throws(() => context.vtSetPagePreset_("unknown"), /Unknown page preset/);
   activeDocsApiResource.tabs[0].documentTab.documentStyle.documentFormat.documentMode = "PAGELESS";
   activeDocsApiRequests = [];
