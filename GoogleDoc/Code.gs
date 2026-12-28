@@ -15,11 +15,12 @@ function onHomepage(e){
   .addWidget(vtButton_("Yellow-on-white table bands","tableColorYellowOnWhite")).addWidget(vtButton_("Grayscale table bands","tableColorGrayScale"))
   .addWidget(vtButton_("High-contrast table bands","tableColorYellowOnBlack")).addWidget(vtButton_("Fill empty table cells","tableFillEmptyCells"))
   .addWidget(vtButton_("Format table headers","tableHeaderSetup")).addWidget(vtButton_("Format first-column row headers","tableFirstColumnHeaders")).addWidget(vtButton_("Check table integrity","tableCheckIntegrity")).addWidget(vtButton_("Convert tables to accessible text","tableToAccessibleList"))
-  .addWidget(vtButton_("Transpose first table","tableTranspose")).addWidget(vtButton_("Table to one paragraph per cell","tableToColumnText")).addWidget(vtButton_("Convert first table to row text","tableRowsToText")).addWidget(vtButton_("Convert first table with column labels","tableHeaderRowsToText")).addWidget(vtButton_("Reflow first table to 2 columns","tableReflowTwoColumns")).addWidget(vtButton_("Reflow first table to 3 columns","tableReflowThreeColumns")).addWidget(vtButton_("Convert list items to plain text","listsToText"));
+  .addWidget(vtButton_("Transpose first table","tableTranspose")).addWidget(vtButton_("Table to one paragraph per cell","tableToColumnText")).addWidget(vtButton_("Convert first table to row text","tableRowsToText")).addWidget(vtButton_("Convert first table with column labels","tableHeaderRowsToText")).addWidget(vtButton_("Reflow first table to 2 columns","tableReflowTwoColumns")).addWidget(vtButton_("Reflow first table to 3 columns","tableReflowThreeColumns")).addWidget(vtButton_("Repeat first table header row","tableRepeatHeaderRow")).addWidget(vtButton_("Stop repeating first table header row","tableUnpinHeaderRows")).addWidget(vtButton_("Convert list items to plain text","listsToText"));
  var layout=CardService.newCardSection().setHeader("Page layout and graphics")
   .addWidget(vtButton_("US Letter · 1 inch margins","pageLetter1Inch")).addWidget(vtButton_("US Letter · 0.75 inch margins","pageLetter075Inch"))
   .addWidget(vtButton_("US Letter · 0.5 inch margins","pageLetterHalfInch")).addWidget(vtButton_("Insert page breaks before Heading 1","pageBreaksBeforeHeading1")).addWidget(vtButton_("Resize oversized images","graphicsResize"))
-  .addWidget(vtButton_("Insert captions from image descriptions","graphicsShowDescriptions"));
+  .addWidget(vtButton_("Insert captions from image descriptions","graphicsShowDescriptions"))
+  .addWidget(vtButton_("Set all sections to 2 page columns","pageSetTwoColumns")).addWidget(vtButton_("Set all sections to 3 page columns","pageSetThreeColumns")).addWidget(vtButton_("Restore 1 page column","pageSetOneColumn"));
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
   .addWidget(CardService.newTextInput().setFieldName("pageNumber").setTitle("Print page number"))
   .addWidget(vtButton_("Append $pg marker","refPagesTagParagraph")).addWidget(vtButton_("Find likely page references","refPagesFindCandidates"))
@@ -51,3 +52,9 @@ function pageBreaksBeforeHeading1(e){return vtRun_("Page breaks before Heading 1
 function graphicsResize(e){return vtRun_("Image resizing",vtResizeImages_);}function graphicsShowDescriptions(e){return vtRun_("Image captions",vtCaptionImages_);}function listsToText(e){return vtRun_("List conversion",vtListsToText_);}
 function refPagesTagParagraph(e){var n=String(vtInput_(e,"pageNumber","")).trim();if(!/^[0-9]{1,4}$/.test(n))return vtNotify_("Enter a page number with 1–4 digits.");return vtRun_("Page marker",function(){return vtAppendPageMarker_(n);});}
 function refPagesFindCandidates(e){return vtRun_("Page candidates",vtFindPageCandidates_);}function refPagesValidate(e){return vtRun_("Page marker validation",vtValidatePageTags_);}function tocCleanText(e){return vtRun_("TOC cleanup",vtCleanToc_);}function reportCompatibility(e){return vtRun_("Compatibility report",vtCompatibilityReport_);}
+
+function tableRepeatHeaderRow(e){return vtRun_("Repeat first table header row",function(){return vtPinFirstTableHeaderRows_(1);});}
+function tableUnpinHeaderRows(e){return vtRun_("Unpin first table header row",function(){return vtPinFirstTableHeaderRows_(0);});}
+function pageSetOneColumn(e){return vtRun_("One-column page layout",function(){return vtSetPageColumns_(1);});}
+function pageSetTwoColumns(e){return vtRun_("Two-column page layout",function(){return vtSetPageColumns_(2);});}
+function pageSetThreeColumns(e){return vtRun_("Three-column page layout",function(){return vtSetPageColumns_(3);});}
