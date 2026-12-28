@@ -70,7 +70,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Clean table of contents:** normalizes repeated spaces and paragraph spacing in native Google Docs table-of-contents elements. For manually typed contents, it limits cleanup to detected entries with dotted leaders or tab-separated page numbers, preserves tab leaders, and stops at the first non-entry paragraph. It does not regenerate a live table of contents.
 - **Append $pg marker:** appends a red/pink $pg N marker to the end of the document. Move it manually to the intended location.
 - **Find likely page references:** lists paragraphs that resemble numeric or Roman-numeral page references. This is a candidate scan, not automatic page detection.
-- **Validate $pg markers:** counts markers and identifies markers without a numeric value.
+- **Validate $pg markers:** counts markers and flags missing values or numbers outside the supported 1–4 digit range.
 
 ### Compatibility report
 The report counts body paragraphs, list items, text elements, tables, nested and ragged tables, inline images with missing alt descriptions, and the presence of header/footer sections. It cannot determine final pagination or reliably inspect floating drawings and text boxes; review those manually.
@@ -81,7 +81,7 @@ Google Docs does not expose every UNO capability through Apps Script DocumentApp
 - Reliable keep-with-next / keep-lines-together controls, section-break conversion, or automatic page-number/pagination detection.
 - Floating image/text-box conversion, automatic text-frame extraction, or advanced image anchoring.
 - All LibreOffice table operations: complex row/column-header interpretation, table reflow into multiple columns, table border-weight controls, repeated header-row behavior, table picture handling, and transcriber-note insertion.
-- Full hyperlink display-address conversion, small-caps conversion, italic-to-dashed-underline conversion, white-text cleanup, ABBYY-specific style repair, or all legacy Word/Writer artifact cleanup.
+- Complete hyperlink display-address conversion, small-caps conversion, italic-to-dashed-underline conversion, ABBYY-specific style repair, or all legacy Word/Writer artifact cleanup. White-text cleanup is available for text runs explicitly colored pure white.
 - Automatic template attachment, hidden page-number fields, or Word/LibreOffice compatibility repair.
 
 The add-on intentionally avoids destructive approximations for unsupported features. Google Docs may change pagination independently of VistaType.
