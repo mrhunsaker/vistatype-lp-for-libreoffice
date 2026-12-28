@@ -2,13 +2,16 @@
 
 VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and three separate ports: LibreOffice Writer, Apache OpenOffice Writer, and a native Google Docs add-on. Each platform has its own code, build process, documentation, and release assets; the office-suite extensions are not interchangeable.
 
-**For most users of this repository, the LibreOffice Writer extension is the primary starting point.** It provides a native toolbar, a one-step large-print conversion workflow, individual cleanup and formatting commands, page-layout presets, and a substantial user and developer documentation set.
+**Choose the integration that matches the document editor you use.** LibreOffice Writer, Apache OpenOffice Writer, and Google Docs are maintained as three separate platform integrations. Their packages, runtimes, installation procedures, and feature coverage differ.
 
-- **Documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
-- **LibreOffice user guide:** [HTML/Markdown guide](LibreOffice/docs/user-guide.md) · [ODT guide](LibreOffice/docs/VistaType-Users-Guide.odt)
-- **LibreOffice project overview:** [LibreOffice/README.md](LibreOffice/README.md)
-- **Apache OpenOffice users:** see [Apache OpenOffice](#apache-openoffice) below
-- **Google Docs users:** see the separate [Google Docs add-on](#google-docs) below
+**Choose your platform — documentation and user guides:**
+
+| LibreOffice Writer | Apache OpenOffice Writer | Google Docs |
+|---|---|---|
+| [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/libreoffice/) · [User guide](LibreOffice/docs/user-guide.md) | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/openoffice/) · [User guide](OpenOffice/Python27Version/docs/user-guide.md) | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/google-docs/) · [User guide](GoogleDoc/docs/user-guide.md) |
+
+- **Unified documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
+- **Release downloads:** https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases
 
 ## What is included
 
@@ -16,8 +19,8 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 |---|---|
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
 | [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
-| [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice version (Python 2.7), with its own [user guide](OpenOffice/OpenOffice-Users-Guide.odt). |
-| [`GoogleDoc/`](GoogleDoc/) | Separate native Google Docs Workspace add-on (Apps Script), with its own [README](GoogleDoc/README.md), [user guide](GoogleDoc/docs/user-guide.md), [porting matrix](GoogleDoc/docs/porting-matrix.md), manifest, tests, and generated companion documents. |
+| [`OpenOffice/`](OpenOffice/) | Separate experimental Apache OpenOffice Writer extension (Python 2.7-compatible port), with its own package, template, tests, build process, and [complete user guide](OpenOffice/Python27Version/docs/user-guide.md). |
+| [`GoogleDoc/`](GoogleDoc/) | Separate native Google Docs Workspace add-on (Apps Script), with its own manifest, deployment process, tests, release assets, [platform overview](GoogleDoc/README.md), and [complete user guide](GoogleDoc/docs/user-guide.md). |
 
 The LibreOffice port is based closely on Jerry Whittaker's original VistaType LP implementation for Microsoft Word. The Word routines, page sizes, colors, and formatting rules remain an important behavioral reference. The Word product has been in production use since 2015 ([vistatypelp.org](https://vistatypelp.org/)); the LibreOffice port is newer and should be evaluated against the validation notes below.
 
@@ -134,9 +137,9 @@ Use the [port status](LibreOffice/docs/port-status.md), [parity audit](LibreOffi
 
 The LibreOffice port is not a line-for-line copy of the Word product. Among the documented differences, it does not include the Word braille/Duxbury (DBT) workflows, uses Atkinson Hyperlegible Next, applies yellow caption/description backgrounds and direct cell table banding, includes tablet page presets, and presents commands through seven toolbar dialogs. Some Word workflows remain partial or unported; consult the [parity audit](LibreOffice/docs/parity-audit.md).
 
-## Apache OpenOffice
+## Apache OpenOffice Writer
 
-A separate, **experimental** build for Apache OpenOffice Writer, ported to the Python 2.7 that OpenOffice runs. It has its own user guide, build steps and tests.
+A separate, **experimental** extension for Apache OpenOffice Writer 4.1, ported to the Python 2.7-compatible runtime. It has its own OXT package, bundled template, seven-dialog toolbar, build scripts, tests, and [complete user guide](OpenOffice/Python27Version/docs/user-guide.md).
 
 - **Users:** [OpenOffice User's Guide](OpenOffice/OpenOffice-Users-Guide.odt) ([text version](OpenOffice/Python27Version/docs/user-guide.md))
 - **Start here:** [OpenOffice/README.md](OpenOffice/README.md)
@@ -154,16 +157,16 @@ Add `built-extension/vistatype-lp.oxt` with **Tools > Extension Manager**, then 
 
 Unit tests pass under Python 2.7, and the commands match the LibreOffice version when the Python 2.7 code drives LibreOffice through a test bridge. It has not been thoroughly tried inside Apache OpenOffice. Changes to the LibreOffice code are ported by hand.
 
-## Google Docs
+## Google Docs add-on
 
-The Google Docs port is an **active native Apps Script implementation in progress** in [GoogleDoc/](GoogleDoc/). It uses Google Docs-native APIs; LibreOffice UNO/Python and OpenOffice Python 2.7 code cannot run inside Google Docs.
+The Google Docs integration is an **active native Apps Script add-on** in [GoogleDoc/](GoogleDoc/). It is a separate Workspace product with its own manifest, deployment procedure, side panel, tests, and release assets. It uses Google Docs-native APIs; LibreOffice UNO/Python and OpenOffice Python 2.7 code cannot run inside Google Docs.
 
 ### Implemented scope
 
 - Large-print body sizing and semantic heading styles.
 - Conservative whitespace and typography cleanup. Default cleanup preserves intentional blank paragraphs and tab stops; removal of blank paragraphs and tab-to-space conversion are explicit actions.
 - Hyperlink handling (plain-text URL display, clickable URL display, and link removal), selection-aware 14–42 pt text sizing, white-text visibility, and paragraph/heading normalization.
-- Table banding, header styling, empty-cell fill, non-destructive table integrity reporting, rectangular table-to-text conversion, and first-table transpose.
+- Table banding, header styling, empty-cell fill, non-destructive table integrity reporting, accessible-text conversion, row-text and column-header-labeled conversion, one-paragraph-per-cell conversion, first-table transpose, and two-/three-column table reflow. Replacement transformations are text-only and reject unsupported embedded content.
 - Inline image resizing and alt-description captions; top-level list materialization.
 - Letter margin presets, page breaks before Heading 1, contents cleanup, and publisher `$pg` marker tools.
 - A structural compatibility report for nested/ragged tables, inline images without alt descriptions, and header/footer sections.

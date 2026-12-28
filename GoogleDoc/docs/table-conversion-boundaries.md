@@ -8,6 +8,8 @@ This document records where the Google Docs add-on differs from the LibreOffice 
 |---|---|---|---|
 | Convert tables to accessible text | Rectangular top-level tables | A header-label line followed by one labeled paragraph per data row | Text only. Empty values are represented explicitly. Nested tables and merged-cell semantics are not reconstructed. |
 | Table to one paragraph per cell | First rectangular top-level table | One paragraph per cell, in row-major order; empty cells remain empty paragraphs | Text only. Rejects ragged tables and cells containing nested tables, inline images, or drawings. |
+| Convert first table to row text | First rectangular top-level table | One paragraph per nonempty source row; nonempty cell values joined by an em dash | Text only. Empty cells are omitted. Does not create native list items or preserve Writer paragraph styles. |
+| Convert first table with column labels | Rectangular top-level table with a header row and at least one data row | One paragraph per data cell prefixed with its column heading; blank values labeled `(blank)` | Text only. Does not reproduce Writer List/List 2 styles, first-column bolding, image grouping, or transcriber notes. |
 | Reflow first table to 2 or 3 columns | First rectangular top-level table | A replacement table populated row-major; final row padded with empty cells | Text only. Does not create page columns. Rejects ragged tables and cells containing nested tables, inline images, or drawings. |
 | Transpose first table | First rectangular top-level table | Replacement table with rows and columns exchanged | Text-only cell values; merged-cell semantics, rich formatting, images, and nested content are not preserved. |
 
@@ -19,13 +21,13 @@ These replacement operations should be run on a duplicate. Preflight rejection i
 
 The Writer workflow is more than flattening cell strings. The legacy process prepares paragraph boundaries around inline images, applies list paragraph styles to image-containing groups, can keep related paragraphs together, can insert blank group separators, handles nested-table text, inserts a transcriber note, and replaces the source table.
 
-The Google Docs add-on does not implement this orchestration. The accessible-text action is not equivalent: it emits labeled text and does not preserve inline images, nested tables, rich formatting, or Writer list-style behavior.
+The Google Docs add-on now offers a limited **Convert first table to row text** action: it joins nonempty cell text from each row into a plain paragraph. It is not equivalent to the Writer orchestration: it does not preserve inline images, nested tables, rich formatting, list paragraph styles, keep-with-next grouping, or transcriber notes.
 
 ### Row-and-column-header table to list
 
 The Writer workflow expects a header row and data rows. It prefixes data values with their column headings, appends a colon to first-column values, applies distinct first-column and remaining-column styles, removes the original header row, and inserts a transcriber note.
 
-The Google Docs add-on does not implement this conversion or its formatting rules. The first-row/first-column color and bold actions are only basic emphasis; they are not semantic row/column header interpretation.
+The Google Docs add-on now offers **Convert first table with column labels**, a text-only approximation that prefixes each data cell with its first-row heading. It does not apply List/List 2 paragraph styles, bold the first-column value, preserve image/nested content, or insert a transcriber note. The first-row/first-column color and bold actions remain only basic emphasis; they are not semantic Writer header formatting.
 
 ### Transcriber-note insertion
 
@@ -41,7 +43,7 @@ Writer's “table to column text” command first emits one paragraph per cell; 
 
 ### Other Writer table controls
 
-The following Writer command families are not currently implemented as equivalent Google Docs workflows:
+The following parts of the Writer command families are still not implemented as equivalent Google Docs workflows:
 
 - Repeating the first table row on subsequent pages.
 - Keep-with-next grouping for table-cell paragraphs and row groups.

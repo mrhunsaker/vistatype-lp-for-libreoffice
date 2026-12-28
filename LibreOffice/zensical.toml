@@ -1,33 +1,45 @@
 [project]
 nav = [
   { "Home" = "index.md" },
-  { "Getting started" = "getting-started.md" },
-  { "API reference" = [
-    { "Conversion functions" = "api/conversions.md" },
-    { "Ported legacy routines" = "api/legacy-ports.md" },
-    { "Large-print layout" = "api/large-print.md" }
+  { "LibreOffice Writer" = "libreoffice.md" },
+  { "Apache OpenOffice Writer" = "openoffice.md" },
+  { "Google Docs Add-on" = "google-docs.md" },
+  { "Google Docs references" = [
+    { "Feature and parity matrix" = "google-docs-porting-matrix.md" },
+    { "Table conversion boundaries" = "google-docs-table-boundaries.md" }
   ] },
-  { "User guide" = "user-guide.md" },
-  { "Developer guide" = "developer.md" },
-  { "Building" = "building.md" },
-  { "Installing" = "installing.md" },
-  { "Toolbar extension" = "toolbar.md" },
-  { "Macro reference" = "macros.md" },
-  { "Apache OpenOffice" = "openoffice.md" },
-  { "Guides" = [
-    { "Table conversions" = "guides/table-conversions.md" }
+  { "User guides" = [
+    { "LibreOffice" = "user-guide.md" },
+    { "Apache OpenOffice" = "openoffice-user-guide.md" },
+    { "Google Docs" = "google-docs-user-guide.md" }
   ] },
-  { "Development" = [
-    { "Architecture" = "architecture.md" },
-    { "Testing" = "testing.md" },
-    { "Manual test" = "manual-test.md" },
-    { "Port status" = "port-status.md" },
-    { "Parity audit" = "parity-audit.md" }
+  { "LibreOffice reference" = [
+    { "Getting started" = "getting-started.md" },
+    { "Building" = "building.md" },
+    { "Installing" = "installing.md" },
+    { "Toolbar extension" = "toolbar.md" },
+    { "Macro reference" = "macros.md" },
+    { "API reference" = [
+      { "Conversion functions" = "api/conversions.md" },
+      { "Ported legacy routines" = "api/legacy-ports.md" },
+      { "Large-print layout" = "api/large-print.md" }
+    ] },
+    { "Guides" = [
+      { "Table conversions" = "guides/table-conversions.md" }
+    ] },
+    { "Development" = [
+      { "Developer guide" = "developer.md" },
+      { "Architecture" = "architecture.md" },
+      { "Testing" = "testing.md" },
+      { "Manual test" = "manual-test.md" },
+      { "Port status" = "port-status.md" },
+      { "Parity audit" = "parity-audit.md" }
+    ] }
   ] }
 ]
 
-site_name = "VistaType Large Print for LibreOffice"
-site_description = "Native LibreOffice Writer large-print conversion library and developer reference."
+site_name = "VistaType Large Print"
+site_description = "Large-print document preparation for LibreOffice Writer, Apache OpenOffice Writer, and Google Docs."
 site_url = "https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/"
 repo_url = "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice"
 repo_name = "mrhunsaker/vistatype-lp-for-libreoffice"

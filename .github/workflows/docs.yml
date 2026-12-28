@@ -1,4 +1,4 @@
-name: Build and publish LibreOffice documentation
+name: Build and publish VistaType platform documentation
 
 on:
   push:

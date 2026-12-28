@@ -1,6 +1,21 @@
 # Google Docs add-on changelog
 
-## Unreleased — table conversion and reflow parity\n\n- Added text-only conversion of the first top-level table into one paragraph per cell, retaining empty-cell positions.\n- Added two- and three-column pseudo-column reflow using row-major cell order and padding the final row as needed. These create replacement tables, not page-section columns.\n- Added preflight rejection for ragged tables and cells containing nested tables, inline images, or drawings so unsupported content is not silently discarded.\n- Added mocked runtime tests for cell ordering, empty-cell retention, reflow padding, and rejection without source mutation.\n- Updated the user guide, README, and porting matrix to distinguish implemented text-only transformations from Writer-only table workflows that remain unsupported or deferred.\n\n## Previous list and cleanup parity
+## Unreleased — row and column-header table conversion
+
+- Added a row-text conversion for the first rectangular top-level table, joining nonempty cells in each row into a plain paragraph.
+- Added a column-header-labeled conversion that emits one text paragraph per data cell and identifies blank values.
+- Both actions use text-only preflight checks and reject ragged tables or cells containing nested tables, inline images, or drawings before source replacement.
+- Added mocked runtime coverage for row order, empty-cell handling, header labels, and rejection without source mutation. These are limited text conversions, not full Writer list-style or transcriber-note workflows.
+
+## Previous table conversion and reflow parity
+
+- Added text-only conversion of the first top-level table into one paragraph per cell, retaining empty-cell positions.
+- Added two- and three-column pseudo-column reflow using row-major cell order and padding the final row as needed. These create replacement tables, not page-section columns.
+- Added preflight rejection for ragged tables and cells containing nested tables, inline images, or drawings so unsupported content is not silently discarded.
+- Added mocked runtime tests for cell ordering, empty-cell retention, reflow padding, and rejection without source mutation.
+- Updated the user guide, README, and porting matrix to distinguish implemented text-only transformations from Writer-only table workflows that remain unsupported or deferred.
+
+## Previous list and cleanup parity
 
 - Improved list materialization to retain bullet variants and convert common Arabic, Latin, and Roman numbering to typed prefixes while preserving exposed nesting indentation. Native list semantics are intentionally removed by this conversion.
 - Added separate cleanup actions to collapse repeated underscores and remove square bullet glyphs; neither is included in the default safe-cleanup pipeline.

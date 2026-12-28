@@ -25,7 +25,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Page layout | Letter margin presets only; page dimensions and mirrored margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
 | Table colors and headers | Yellow, grayscale, high-contrast bands; first-row and first-column headers |
-| Table conversion | Labeled-paragraph conversion, text-only one-paragraph-per-cell conversion, first-table transpose, and text-only two-/three-column pseudo-column reflow; rectangular top-level tables only for replacement actions |
+| Table conversion | Labeled-paragraph, row-text, column-header-labeled, and one-paragraph-per-cell conversion; first-table transpose and text-only two-/three-column reflow; rectangular top-level tables only for replacement actions |
 | Lists | Materialize top-level list items as paragraphs preserving common bullet variants and sequential Arabic, Latin, or Roman numbering; retain exposed indentation |
 | TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
 | Compatibility | Structural audit of nested/ragged tables, images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections |
