@@ -906,7 +906,7 @@ run("Docs API appends footer text to an existing footer without creating a dupli
     tabProperties: { tabId: "tab-hf" },
     documentTab: {
       body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
-      headers: {}, footers: { "existing-footer": { content: [] } }
+      headers: {}, footers: { "existing-footer": { content: [] } }, documentStyle: { defaultFooterId: "existing-footer" }
     }
   }] };
   activeDocsApiRequests = [];
