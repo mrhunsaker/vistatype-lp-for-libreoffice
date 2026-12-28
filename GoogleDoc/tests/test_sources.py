@@ -23,6 +23,9 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("setSelectedTextSize", actions)
         self.assertIn("linksShowAddressesClickable", actions)
         self.assertIn("tableCheckIntegrity", actions)
+        self.assertIn("tableToColumnText", actions)
+        self.assertIn("tableReflowTwoColumns", actions)
+        self.assertIn("tableReflowThreeColumns", actions)
         for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtSetSelectedTextSize_"]:
             self.assertIn(required, modules + source)
 
@@ -35,7 +38,7 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_expected_modules_and_local_docs_exist(self):
         for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs"]:
             self.assertTrue((ROOT / "modules" / name).is_file(), name)
-        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md"]:
+        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md", "docs/table-conversion-boundaries.md"]:
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_line_spacing_uses_documentapp_multiplier(self):
