@@ -27,7 +27,7 @@ function vtCleanSimpleTableText_(){
     }
     if(!simple)break;
     var current=cell.getText();
-    var normalized=current.replace(/[\\r\\n\\t]+/g," ").replace(/ {2,}/g," ").replace(/^ +| +$/g,"");
+    var normalized=current.replace(/[\r\n\t]+/g," ").replace(/ {2,}/g," ").replace(/^ +| +$/g,"");
     if(normalized!==current)cells.push({cell:cell,text:normalized});
    }
   }
