@@ -1,0 +1,74 @@
+# Google Docs table-conversion boundaries
+
+This document records where the Google Docs add-on differs from the LibreOffice Writer table workflows. “Not implemented” means there is no equivalent in this adapter today. It does not mean the Google Docs API could never support the operation. A capability is described as unavailable through DocumentApp only where the current Apps Script document model does not expose a dependable equivalent; Advanced Docs API work would need a separate design and live integration tests.
+
+## Implemented, limited text transformations
+
+| Google Docs action | Input accepted | Output | Preservation boundary |
+|---|---|---|---|
+| Convert tables to accessible text | Rectangular top-level tables | A header-label line followed by one labeled paragraph per data row | Text only. Empty values are represented explicitly. Nested tables and merged-cell semantics are not reconstructed. |
+| Table to one paragraph per cell | First rectangular top-level table | One paragraph per cell, in row-major order; empty cells remain empty paragraphs | Text only. Rejects ragged tables and cells containing nested tables, inline images, or drawings. |
+| Reflow first table to 2 or 3 columns | First rectangular top-level table | A replacement table populated row-major; final row padded with empty cells | Text only. Does not create page columns. Rejects ragged tables and cells containing nested tables, inline images, or drawings. |
+| Transpose first table | First rectangular top-level table | Replacement table with rows and columns exchanged | Text-only cell values; merged-cell semantics, rich formatting, images, and nested content are not preserved. |
+
+These replacement operations should be run on a duplicate. Preflight rejection is intended to leave the original table unchanged when the input is outside the supported shape. A successful conversion is not evidence that the original table's full visual or semantic structure was preserved.
+
+## Writer workflows not reproduced
+
+### Row-only table to list
+
+The Writer workflow is more than flattening cell strings. The legacy process prepares paragraph boundaries around inline images, applies list paragraph styles to image-containing groups, can keep related paragraphs together, can insert blank group separators, handles nested-table text, inserts a transcriber note, and replaces the source table.
+
+The Google Docs add-on does not implement this orchestration. The accessible-text action is not equivalent: it emits labeled text and does not preserve inline images, nested tables, rich formatting, or Writer list-style behavior.
+
+### Row-and-column-header table to list
+
+The Writer workflow expects a header row and data rows. It prefixes data values with their column headings, appends a colon to first-column values, applies distinct first-column and remaining-column styles, removes the original header row, and inserts a transcriber note.
+
+The Google Docs add-on does not implement this conversion or its formatting rules. The first-row/first-column color and bold actions are only basic emphasis; they are not semantic row/column header interpretation.
+
+### Transcriber-note insertion
+
+Writer inserts a bold “Note” label, a conversion-specific sentence, and optional disclosure text when empty cells were replaced. It applies the Box Blue paragraph style and a keep-with-next setting. The Google Docs add-on does not currently insert this note, track the empty-cell replacement state across operations, or reproduce its placement and paragraph styling.
+
+### Image-aware and nested-table handling
+
+The Writer workflows distinguish inline graphics from anchored graphics and apply paragraph/list styling around inline images in cells. They also have explicit nested-table handling in some conversion paths. The Google Docs text-only replacement actions reject cells containing nested tables, inline images, or drawings. They do not attempt to flatten or relocate those objects.
+
+### True page columns
+
+Writer's “table to column text” command first emits one paragraph per cell; page-section column layout is a separate operation. Google Docs' new two-/three-column reflow commands instead create a replacement table with two or three cells per row. They do not set page-section columns or create section boundaries. Page columns must not be inferred from the action names.
+
+### Other Writer table controls
+
+The following Writer command families are not currently implemented as equivalent Google Docs workflows:
+
+- Repeating the first table row on subsequent pages.
+- Keep-with-next grouping for table-cell paragraphs and row groups.
+- Configurable header case, color, and bold rules for row-only or row-and-column header modes.
+- Border-weight scaling based on the document's large-print size.
+- Image anchoring and image-aware cell paragraph styling.
+- Full table cleanup sequence for paragraph marks, tabs, manual line breaks, and emphasis removal with cell-scoped options.
+- Exact legacy empty-cell detection and conditional transcriber-note disclosures.
+
+Some table formatting can be approximated with basic Google Docs cell background and text formatting, but the current adapter does not claim parity for these workflows.
+
+## API and validation boundary
+
+DocumentApp provides basic table, paragraph, text, and inline-image operations. It does not provide dependable equivalents for all UNO Writer properties and conversion orchestration. Some deferred controls may be achievable with the Advanced Google Docs API or a different document-processing architecture. No such implementation is included in this release.
+
+Before marking a deferred feature implemented, require:
+1. A documented mapping from the Writer operation to Google Docs document structures and API requests.
+2. Preflight checks for merged/ragged tables, nested tables, images, drawings, links, and other embedded content.
+3. Destination-first replacement or another rollback strategy that leaves source content intact on failure.
+4. Mocked tests for transformation rules and a live Google Workspace test document for API behavior.
+5. Documentation of content and formatting that cannot be preserved.
+
+## Recommended user workflow
+
+1. Duplicate the Google Doc before any table replacement action.
+2. Run the non-destructive table integrity report first.
+3. Review each table for merged cells, uneven rows, nested tables, inline images, drawings, and links.
+4. Use a text-only replacement action only when the table contains ordinary text and its structure matches the action's stated preconditions.
+5. Compare the converted result with the source, including empty cells and reading order.
+6. Export to PDF and inspect the rendered result before distribution.
