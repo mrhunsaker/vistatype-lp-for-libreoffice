@@ -342,7 +342,7 @@ run("row and column-header table conversions reject embedded objects before chan
   activeBody = new Body([]);
   const source = activeBody.addTable([["Name", "Age"], ["Ada", "36"]]);
   source.getRow(1).getCell(1).children.push({ getType: () => types.INLINE_DRAWING });
-  assert.throws(() => context.vtTableRowsToText_(), /inline images/);
+  assert.throws(() => context.vtTableRowsToText_(), /inline drawings/);
   assert.equal(activeBody.children.length, 1);
   assert.equal(activeBody.children[0], source);
 });
