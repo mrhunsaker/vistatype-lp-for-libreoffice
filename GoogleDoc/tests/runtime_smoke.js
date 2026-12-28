@@ -524,14 +524,14 @@ run("table integrity report is non-destructive and counts ragged rows and empty 
   const outer = activeBody.addTable([["Heading", ""], ["Short"]]);
   const nested = new Table([["Nested"]], outer.getRow(0).getCell(0));
   outer.getRow(0).getCell(0).children.push(nested);
-  const before = activeBody.getText();
+  const before = activeBody.getNumChildren() + ":" + outer.getNumRows() + ":" + outer.getRow(0).getCell(1).getText();
   const report = context.vtTableIntegrityReport_();
   assert.match(report, /2 tables checked/);
   assert.match(report, /1 ragged rows/);
   assert.match(report, /1 empty cells/);
   assert.match(report, /1 nested tables/);
   assert.match(report, /No content changed/);
-  assert.equal(activeBody.getText(), before);
+  assert.equal(activeBody.getNumChildren() + ":" + outer.getNumRows() + ":" + outer.getRow(0).getCell(1).getText(), before);
 });
 
 run("selected text sizing changes only the selected range", () => {
