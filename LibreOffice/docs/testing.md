@@ -69,3 +69,23 @@ At the 2026-12-21 audit 0 of 28 checks passed while all 104 unit tests passed; a
 - **UNO-validated** — exercised against a real Writer UNO runtime.
 - **Document-validated** — verified against representative ODT/DOCX fixtures.
 - **Deferred** — intentionally not implemented yet.
+
+
+## Validation evidence decision flow
+
+```mermaid
+flowchart TD
+ A[Change code or package] --> B[Static checks and unit tests]
+ B --> C{Pure helper behavior passes?}
+ C -->|No| X[Fix and rerun]
+ C -->|Yes| D[Mocked adapter tests]
+ D --> E{API calls and failure paths valid?}
+ E -->|No| X
+ E -->|Yes| F[Run inside real LibreOffice UNO]
+ F --> G{Live runtime checks pass?}
+ G -->|No| X
+ G -->|Yes| H[Open, save, reopen representative documents]
+ H --> I{Structure and appearance acceptable?}
+ I -->|No| X
+ I -->|Yes| J[Record OS, version and fixture evidence]
+```
