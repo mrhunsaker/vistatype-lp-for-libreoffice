@@ -588,6 +588,7 @@ def toggle_page_color(doc):
 
 
 def iter_cell_paragraphs(cell):
+    """The paragraphs of one table cell, including nested tables."""
     from .writer_util import walk_text
     return list(walk_text(cell))
 
@@ -1516,6 +1517,7 @@ def attach_template_and_convert(doc, template_url=None,
 
 
 def collapse_blank_paragraphs_for_attach(doc):
+    """Collapse runs of blank paragraphs while a template is attached."""
     from .conversions import collapse_blank_paragraphs
     return collapse_blank_paragraphs(doc)
 

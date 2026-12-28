@@ -1,5 +1,7 @@
 # Ported legacy routines
 
+This page is a selection. Every function is listed in the [function reference](../reference.md#function-reference).
+
 Functions in `vistatype_lp.legacy_ports` (and `cleanup_text_artifacts` in `vistatype_lp.conversions`) that port
 VBA routines which had no Python counterpart. Word's modal dialogs and selection/temporary-document handling are
 replaced by explicit parameters: pass the paragraphs or table to work on (`writer_util.selected_paragraphs(doc)` gives the

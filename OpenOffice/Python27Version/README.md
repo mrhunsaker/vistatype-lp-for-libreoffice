@@ -8,6 +8,8 @@ building.
 
 Users want the [OpenOffice User's Guide](../OpenOffice-Users-Guide.odt). This page is for building and editing.
 
+**[Complete reference](docs/reference.md):** every button, command, the template and each function, with diagrams.
+
 ## Build and install
 
 From this folder. Refresh the bundled template first so the extension contains the OpenOffice-compatible ODF 1.2 version:

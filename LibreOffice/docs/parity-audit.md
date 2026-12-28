@@ -1,5 +1,8 @@
 # Parity audit (2026-12-21)
 
+> **Historical record.** Kept for reference; it does not describe the current add-on. See the
+> [complete reference](reference.md) for current behavior.
+
 This page records the first audit that ran the port against a **real LibreOffice Writer** instead of mocks, and compared every Word/VBA routine with its Python counterpart. For current user-facing documentation of the original Word edition, see [vistatypelp.org](https://vistatypelp.org/); the source path below is retained only to identify the VBA routines used for this technical audit. The machine-readable version, written as a prompt for the bug-fixing work, is [`bug_remediation.json`](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/LibreOffice/bug_remediation.json).
 
 !!! success "Status after fix pass 1 (2026-12-22)"

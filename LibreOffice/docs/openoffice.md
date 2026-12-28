@@ -8,6 +8,8 @@ VistaType for Apache OpenOffice is a separate extension for Apache OpenOffice Wr
 
 <badge color="warning">Experimental — in-application validation is limited</badge>
 
+Every button, command, the template and each function are defined in the [complete reference](openoffice-reference.md).
+
 ## Purpose and intended use
 
 The OpenOffice edition is for users who prepare large-print documents in Apache OpenOffice Writer and need a native Writer toolbar rather than a Google Docs add-on or LibreOffice extension. Its command families follow the same broad VistaType workflow: large-print typography, text cleanup, paragraph styles, page setup, graphics, contents and page references, tables, lists, and production utilities.
@@ -39,13 +41,13 @@ The OpenOffice source is under `OpenOffice/Python27Version/`. It includes the ex
 
 - Apache OpenOffice 4.1 Writer.
 - The OpenOffice-specific `vistatype-lp.oxt` package from [GitHub Releases](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases).
-- Atkinson Hyperlegible Next recommended.
+- Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (see the repository's `fonts` folder).
 - A working copy of the document to convert.
 
 **Install**
 
 1. Download the OpenOffice-specific release package. Do not install the LibreOffice OXT.
-2. Install Atkinson Hyperlegible Next and restart OpenOffice.
+2. Install both Atkinson Hyperlegible fonts and restart OpenOffice.
 3. Close all OpenOffice windows and the Quickstarter.
 4. Open **Tools → Extension Manager** in Writer. Remove an older VistaType version if necessary.
 5. Choose **Add** and select the OpenOffice-specific OXT.

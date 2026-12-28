@@ -1,5 +1,14 @@
 # VistaType Large Print for Google Docs — User Guide
 
+## Known defect in the cleanup rules
+
+Some cleanup rules use `$1` and `$2` with `replaceText`, and Google documents that capture groups are not
+supported there. Punctuation preceded by a space, and typed fractions such as 1/2, may be replaced wrongly by
+**Prepare document**, **Run all safe cleanup**, **Clean repeated spaces** and **Normalize dashes and fractions**.
+Try them on a copy and check the punctuation. This has not yet been run in Google Docs.
+
+Every button and function is defined in the [complete reference](reference.md).
+
 ## Purpose and scope
 VistaType is a native Google Apps Script add-on that applies large-print typography and provides document cleanup, table, image, list, page-margin, contents, and print-page-reference tools. It is a port of selected LibreOffice functionality, not an execution environment for LibreOffice UNO macros. Google Docs has a different document model and pagination engine.
 
@@ -7,7 +16,7 @@ VistaType is a native Google Apps Script add-on that applies large-print typogra
 1. Use **File → Make a copy** and work on the copy. Most operations affect the document body; **Set selected text size** is the exception and affects only the current selection.
 2. Keep the original unchanged until you have reviewed the result.
 3. Check the whole document after formatting. Google Docs can repaginate when fonts, margins, or text sizes change.
-4. Install Atkinson Hyperlegible Next if available in your Google Docs font picker. If not, select another readable sans-serif font.
+4. Add Atkinson Hyperlegible Next if available in your Google Docs font picker. If not, select another readable sans-serif font.
 
 ## Install from source
 1. Open [Google Apps Script](https://script.google.com/) and create a project.

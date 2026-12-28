@@ -103,6 +103,9 @@ The editions share design goals and selected behavior, not executable code. The 
 
 ## Documentation map
 
+Complete references, one for each add-on (buttons, every command, templates, functions, diagrams):
+[LibreOffice](reference.md) · [Apache OpenOffice](openoffice-reference.md) · [Google Docs](google-docs-reference.md)
+
 Each platform overview is a substantial product guide and links to the corresponding detailed user guide and technical references.
 
 - [LibreOffice overview](libreoffice.md) · [complete user guide](user-guide.md) · [toolbar reference](toolbar.md) · [command reference](macros.md) · [build and installation](building.md) · [testing and validation](testing.md)

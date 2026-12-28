@@ -8,6 +8,12 @@ See [manual-test.md](manual-test.md) for a test document and a checklist for eve
 
 Live tests check the font name set on styles and text. Appearance needs the font installed.
 
+## Documentation checks
+
+From the repository root, `python3 tools/test_docs.py` checks that the generated references are current and that
+every button and link is right. After changing commands, buttons or templates run
+`python3 tools/build_reference.py`.
+
 ## Unit tests
 
 Run the test suite from `LibreOffice/` (from the repository root, use `-s LibreOffice/tests`). No `PYTHONPATH` setting is needed; each test module adds `python/` itself:

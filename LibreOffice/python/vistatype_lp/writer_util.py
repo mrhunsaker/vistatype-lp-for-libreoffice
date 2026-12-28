@@ -243,14 +243,17 @@ def border_line(color: int = 0x000000, width: int = 0, none: bool = False) -> An
 
 
 def line_width(line: Any) -> int:
+    """The width of a UNO border line of either type."""
     return getattr(line, "LineWidth", line.OuterLineWidth)
 
 
 def table_border_name(table: Any) -> str:
+    """The table border property this office offers (TableBorder2 or TableBorder)."""
     return "TableBorder2" if hasattr(table, "TableBorder2") else "TableBorder"
 
 
 def has_property(target: Any, name: str) -> bool:
+    """True when a UNO object has the named property."""
     return bool(target.getPropertySetInfo().hasPropertyByName(name))
 
 

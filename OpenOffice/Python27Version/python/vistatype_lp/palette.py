@@ -164,6 +164,7 @@ def _color_borders(table, color):
 
 
 def band_all_tables(doc, scheme="yellow"):
+    """Apply one color scheme to every table and return the number of tables."""
     tables = doc.getTextTables()
     for name in tables.getElementNames():
         band_table(tables.getByName(name), scheme)

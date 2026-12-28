@@ -390,12 +390,14 @@ def collapse_multiple_blank_paragraphs(paragraphs: Any) -> tuple[list[str], int]
 
 
 def remove_tabs_before_after_paragraph_marks(doc: Any) -> int:
+    """Remove tabs at the start and end of every paragraph."""
     count = _replace_all(doc, "\t+$", "", regex=True)
     count += _replace_all(doc, "^\t+", "", regex=True)
     return count
 
 
 def replace_tabs_with_single_space(doc: Any) -> int:
+    """Replace each run of tabs with one space."""
     return _replace_all(doc, "\t+", " ", regex=True)
 
 
@@ -405,6 +407,7 @@ def replace_manual_line_breaks(doc: Any, replacement: str = " ") -> int:
 
 
 def delete_zero_width_spaces(doc: Any) -> int:
+    """Delete invisible zero-width space characters."""
     return _replace_all(doc, "\u200b", "", regex=False)
 
 
@@ -604,10 +607,12 @@ def convert_small_caps_to_uppercase(doc: Any) -> int:
 
 
 def small_caps_case_map() -> int:
+    """The Writer value that means small capitals."""
     return uno_constant("com.sun.star.style.CaseMap.SMALLCAPS")
 
 
 def no_case_map() -> int:
+    """The Writer value that means no case effect."""
     return uno_constant("com.sun.star.style.CaseMap.NONE")
 
 
@@ -1349,6 +1354,7 @@ def remove_tab_space_combinations(doc: Any) -> int:
 
 
 def delete_square_bullet_characters(doc: Any) -> int:
+    """Delete square bullet characters typed into the text."""
     count = 0
     for char in ("▪", "▫", "■", "□", "◾", "◽", "\uf0b7"):
         count += _replace_all(doc, char, "", regex=False)

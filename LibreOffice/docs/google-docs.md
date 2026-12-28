@@ -8,6 +8,15 @@ VistaType for Google Docs is a native Workspace add-on for preparing Google Docs
 
 <badge color="warning">Test deployment required — live Workspace validation remains separate from CI</badge>
 
+## Known defect in the cleanup rules
+
+Some cleanup rules use `$1` and `$2` with `replaceText`, and Google documents that capture groups are not
+supported there. Punctuation preceded by a space, and typed fractions such as 1/2, may be replaced wrongly by
+**Prepare document**, **Run all safe cleanup**, **Clean repeated spaces** and **Normalize dashes and fractions**.
+Try them on a copy and check the punctuation. This has not yet been run in Google Docs.
+
+Every button and function is defined in the [complete reference](google-docs-reference.md).
+
 ## Purpose and intended use
 
 The Google Docs edition makes selected VistaType large-print preparation workflows available to people who work in Google Docs rather than a desktop Writer application. It is a separate native Apps Script implementation, not a browser wrapper around LibreOffice or OpenOffice and not a runtime for Python/UNO macros.

@@ -1,11 +1,5 @@
----
-title: "VistaType Large Print for Apache OpenOffice"
-subtitle: "User’s Guide"
----
+<!-- Copy of OpenOffice/Python27Version/docs/user-guide.md made by tools/build_reference.py. -->
 
-# VistaType Large Print for Apache OpenOffice — User Guide
-
-This published copy mirrors the OpenOffice project guide. See the [OpenOffice platform overview](openoffice.md).
 
 # Read this first
 
@@ -23,13 +17,15 @@ A conversion changes styles, and undo cannot reliably reverse it.
 - The file **vistatype-lp.oxt** for OpenOffice. The LibreOffice file of the same name does not work here.
 - The free **Atkinson Hyperlegible Next** font, from Google Fonts or the Braille Institute.
 
-## The font
+## The fonts
 
-1. Download the font and unzip it.
-2. Install the files in its static folder. On Windows select them, right-click and choose Install. On Linux copy them to `~/.fonts` and run `fc-cache -f`.
+Two fonts are needed: **Atkinson Hyperlegible Next** for text and **Atkinson Hyperlegible Mono** for preformatted and code text. Copies with the grave accent repaired are in the fonts folder of the source code.
+
+1. Unzip both downloads.
+2. Install the .otf files. On Windows select them, right-click and choose Install. On Linux copy them to `~/.fonts` and run `fc-cache -f`.
 3. Restart OpenOffice.
 
-If the font is missing, commands still run and a message tells you.
+If a font is missing, commands still run and a message tells you.
 
 ## The extension
 
@@ -69,13 +65,13 @@ After installing you should see seven pink buttons. If not, choose **View > Tool
 
 | Button | Dialog |
 |---|---|
-| ![](https://raw.githubusercontent.com/mrhunsaker/vistatype-lp-for-libreoffice/main/OpenOffice/Python27Version/docs/images/convert_26.png) | Convert |
-| ![](images/cleanup_26.png) | Text cleanup |
-| ![](images/styles_26.png) | Paragraph and styles |
-| ![](images/page_26.png) | Page and graphics |
-| ![](images/contents_26.png) | Contents and page numbers |
-| ![](images/tables_26.png) | Tables and lists |
-| ![](images/tools_26.png) | Tools |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/convert_26.png) | Convert |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/cleanup_26.png) | Text cleanup |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/styles_26.png) | Paragraph and styles |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/page_26.png) | Page and graphics |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/contents_26.png) | Contents and page numbers |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/tables_26.png) | Tables and lists |
+| ![](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/OpenOffice/Python27Version/docs/images/tools_26.png) | Tools |
 
 Click a button, choose a command and press **Run**. A message says “Done.” or explains what was wrong.
 
@@ -90,6 +86,10 @@ Click a button, choose a command and press **Run**. A message says “Done.” o
 5. Save.
 
 “Do everything” tags page numbers, cleans up the text, applies the font, sizes and colors, stripes tables, makes page number bars, adds picture descriptions and repeats table header rows. It leaves the page size and margins alone.
+
+# Fonts and imported styles
+
+A conversion puts preformatted text, and anything typed in Courier, Consolas or another fixed-width font, in Atkinson Hyperlegible Mono. Paragraphs in unknown or Body Text styles become normal text; unknown heading styles stay headings, and unknown fixed-width styles become Preformatted Text. No paragraph text is left smaller than the size you chose. Cleanup also reduces repeated spaces inside preformatted text, so check code and columns lined up with spaces.
 
 # Page size and margins
 
@@ -186,7 +186,7 @@ Paragraph commands act on the paragraph holding the cursor. Table commands act o
 
 | Command | What it does |
 |------------|--------------------|
-| Normalize Large Print Styles | Imported Body Text styles become the default style, set to 18 pt in the large-print font. |
+| Normalize Large Print Styles | Turns Body Text and unknown styles into normal text at 18 pt; fixed-width text goes to the Mono font. |
 | Set Large Print Styles 18pt | Sets the styles to 18 pt (headings larger) in the large-print font. Hand-applied formatting stays. |
 | Set Large Print Styles 20pt | Sets the styles to 20 pt (headings larger) in the large-print font. Hand-applied formatting stays. |
 | Set Large Print Styles 22pt | Sets the styles to 22 pt (headings larger) in the large-print font. Hand-applied formatting stays. |
@@ -364,19 +364,20 @@ To remove VistaType: Tools > Extension Manager, select it, choose Remove.
 Open an issue at github.com/mrhunsaker/vistatype-lp-for-libreoffice. Include your OpenOffice version, operating system, the command, and the full error text. Do not attach documents you are not allowed to share.
 
 
-## First-document workflow and validation decision
+## Install and first-use decision flow
 
 ```mermaid
 flowchart TD
- A[Open source document] --> B[Save a copy]
- B --> C{Need page geometry adjustment?}
- C -->|Yes| D[Set page size and margins]
- C -->|No| E[Select target print size]
- D --> E
- E --> F[Run Do everything]
- F --> G[Inspect page-number candidates, headings, tables and images]
- G --> H[Save and export PDF]
- H --> I{Tested in Apache OpenOffice itself?}
- I -->|No| J[Keep status experimental; record issue]
- I -->|Yes| K[Review output and report validation evidence]
+ A[Obtain OpenOffice-specific OXT] --> B{Running Apache OpenOffice Writer 4.1?}
+ B -->|No| C[Choose matching LibreOffice or Google Docs integration]
+ B -->|Yes| D[Install font]
+ D --> E[Close OpenOffice and Quickstarter]
+ E --> F[Install OXT through Extension Manager]
+ F --> G[Restart OpenOffice completely]
+ G --> H{Toolbar appears?}
+ H -->|No| I[Check package, runtime and extension status]
+ I --> G
+ H -->|Yes| J[Save a duplicate document]
+ J --> K[Run conversion and inspect output]
+ K --> L[Record runtime validation; port remains experimental]
 ```

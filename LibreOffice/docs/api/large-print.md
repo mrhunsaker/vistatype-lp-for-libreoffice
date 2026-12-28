@@ -1,5 +1,7 @@
 # Large-print layout API
 
+This page is a selection. Every function is listed in the [function reference](../reference.md#function-reference).
+
 The implementation lives in `python/vistatype_lp/large_print.py`.
 
 | Function | Purpose |

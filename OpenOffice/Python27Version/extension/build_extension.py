@@ -29,7 +29,7 @@ def build(target=TARGET):
             package.write(icon, "icons/" + os.path.basename(icon))
         for source in sorted(glob.glob(os.path.join(ROOT, "python", "vistatype_lp", "*.py"))):
             package.write(source, PACKAGE_IN_OXT + os.path.basename(source))
-        template = os.path.join(ROOT, "python", "vistatype_lp", "LargePrintTemplate.ott")
+        template = os.path.join(ROOT, "python", "vistatype_lp", "LargePrintTemplate_OO.ott")
         package.write(template, PACKAGE_IN_OXT + "LargePrintTemplate_OO.ott")
     return target
 

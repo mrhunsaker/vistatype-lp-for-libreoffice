@@ -8,6 +8,8 @@ Large-print tools for Apache OpenOffice Writer. **Experimental:** work on copies
 [text version](Python27Version/docs/user-guide.md)). It covers installing, the toolbar, every command and
 problems.
 
+Every button, command, the template and each function: [complete reference](Python27Version/docs/reference.md).
+
 In short: get `vistatype-lp.oxt` for OpenOffice, add it with **Tools > Extension Manager**, restart OpenOffice
 completely, and use the pink toolbar. The LibreOffice extension has the same file name but does not work here.
 
@@ -26,5 +28,3 @@ The result is `Python27Version/built-extension/vistatype-lp.oxt`. Everything nee
 | Folder | Approach |
 |---|---|
 | [`Python27Version/`](Python27Version/) | The LibreOffice Python code ported to Python 2.7, which Apache OpenOffice 4.1 runs |
-
-An OpenOffice Basic version is being developed on a separate branch, to compare the two.

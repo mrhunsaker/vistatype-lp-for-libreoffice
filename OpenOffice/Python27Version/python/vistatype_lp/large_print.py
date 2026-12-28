@@ -34,9 +34,11 @@ PAGE_PRESETS = {
 }
 
 def inches_to_hundredth_mm(value):
+    """Convert inches to hundredths of a millimetre, the unit UNO uses."""
     return compat_round(value * 2540)
 
 def validate_font_size(points):
+    """Return the size as a number, refusing values outside the supported range."""
     value = float(points)
     if not 12 <= value <= 72:
         raise ValueError("Base font size must be between 12 and 72 points.")
@@ -105,6 +107,7 @@ def apply_large_print(doc, font_size=18, page_preset="letter", font_name=LARGE_P
     return {"font_size": size, "font_name": font_name, "page_preset": preset.name, "line_spacing_percent": int(line_spacing_percent)}
 
 def inspect_document(doc):
+    """Report the default font, size and page size of a document."""
     styles = doc.getStyleFamilies().getByName("ParagraphStyles")
     normal = styles.getByName(resolve_paragraph_style(doc, "Normal"))
     page_name = doc.getCurrentController().getViewCursor().getPropertyValue("PageStyleName")
@@ -112,6 +115,7 @@ def inspect_document(doc):
     return {"default_font": normal.getPropertyValue("CharFontName"), "default_font_size": normal.getPropertyValue("CharHeight"), "page_style": page_name, "page_width_in": page.getPropertyValue("Width") / 2540, "page_height_in": page.getPropertyValue("Height") / 2540}
 
 def set_selected_text_size(doc, font_size):
+    """Set the size of the selected text; refuses an empty selection."""
     size = validate_font_size(font_size)
     selection = doc.getCurrentController().getSelection()
     items = [selection.getByIndex(i) for i in range(selection.getCount())]

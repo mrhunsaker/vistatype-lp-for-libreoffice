@@ -3,6 +3,8 @@
 A port of the Word/VBA [VistaType LP](https://vistatypelp.org/) large-print tools to a LibreOffice Writer extension, based
 closely on the original implementation.
 
+**[Complete reference](docs/reference.md):** every button, command, the template and each function, with diagrams.
+
 ## Quick start
 
 ```bash

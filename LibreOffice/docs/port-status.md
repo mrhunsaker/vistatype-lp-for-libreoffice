@@ -1,5 +1,8 @@
 # Port status
 
+> **Historical record.** Kept for reference; it does not describe the current add-on. See the
+> [complete reference](reference.md) for current behavior.
+
 !!! warning "Live audit, 2026-12-21"
     Against LibreOffice 24.2.7, 0 of 28 live checks passed at that audit; after fix pass 1 and port pass 1 (2026-12-22) 29 of 29 pass. Rows without a live test in `tests/test_live.py` are still unverified. See the [parity audit](parity-audit.md).
 

@@ -1,5 +1,8 @@
 # LibreOffice Large-Print Port Status
 
+> **Historical record.** Kept for reference; it does not describe the current add-on. See the
+> [complete reference](docs/reference.md) for current behavior.
+
 > **Update, 2026-12-24.** Menu commands, a toolbar extension and the Atkinson Hyperlegible Next default have been added since the notes below. See `docs/developer.md` for current known limits.
 
 This inventory tracks functional parity against the Word/VBA large-print macros.

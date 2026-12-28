@@ -7,6 +7,7 @@
 | `python/vistatype_lp/conversions.py` | Cleanup, style, table, list, contents and fill-in functions |
 | `python/vistatype_lp/legacy_ports.py` | Later ports of VBA routines: page, template, page tags, table workflows |
 | `python/vistatype_lp/large_print.py` | Page presets and the base layout pass |
+| `python/vistatype_lp/fonts.py`, `palette.py`, `page_layout.py`, `prepare.py` | Fonts and unknown styles; colors and tables; page sizes and page number bars; the one-step command |
 | `python/vistatype_lp/writer_util.py` | Shared helpers, style name resolution, `LARGE_PRINT_FONT` |
 | `python/vistatype_lp/macros.py` | The only macro entry points |
 | `extension/` | Toolbar, dialogs, icons and the `.oxt` build script |

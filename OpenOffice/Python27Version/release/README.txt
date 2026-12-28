@@ -5,13 +5,16 @@ EXPERIMENTAL: not yet thoroughly tried in Apache OpenOffice. Work on copies.
 
 In this zip
   vistatype-lp.oxt            the extension (keep this exact file name)
-  LargePrintTemplate_OO.ott      the large-print template
+  LargePrintTemplate_OO.ott  the large-print template
   OpenOffice-Users-Guide.odt  the user's guide
   LICENSE                     GNU General Public License v3
 
-1. Install the font
-  Download "Atkinson Hyperlegible Next" (Google Fonts or the Braille Institute)
-  and install the files in its "static" folder.
+1. Install the fonts
+  Two are needed: "Atkinson Hyperlegible Next" (text) and "Atkinson
+  Hyperlegible Mono" (preformatted and code text). Use the copies with the
+  grave accent repaired, in the fonts folder of the source code:
+    github.com/mrhunsaker/vistatype-lp-for-libreoffice/tree/main/fonts
+  Unzip each and install the .otf files, then restart the office.
 
 2. Install the extension
   In Writer: Tools > Extension Manager > Add, then choose vistatype-lp.oxt.

@@ -60,6 +60,7 @@ def _hmm(inches):
 
 
 def text_width_hmm(page):
+    """Width between the margins (less any binding margin) in hundredths of a millimetre."""
     gutter = page.GutterMargin if has_property(page, "GutterMargin") else 0
     return int(page.Width - page.LeftMargin - page.RightMargin - gutter)
 

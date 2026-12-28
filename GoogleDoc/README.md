@@ -2,6 +2,15 @@
 
 This directory is a separate VistaType product adapter for Google Docs, implemented with Google Apps Script and the Google Docs document model. It is not part of the LibreOffice or Apache OpenOffice extension: UNO/Python code cannot run inside Google Docs, and the Google Docs add-on has its own source package, deployment process, documentation, and release assets.
 
+## Known defect in the cleanup rules
+
+Some cleanup rules use `$1` and `$2` with `replaceText`, and Google documents that capture groups are not
+supported there. Punctuation preceded by a space, and typed fractions such as 1/2, may be replaced wrongly by
+**Prepare document**, **Run all safe cleanup**, **Clean repeated spaces** and **Normalize dashes and fractions**.
+Try them on a copy and check the punctuation. This has not yet been run in Google Docs.
+
+Every button and function is defined in the [complete reference](docs/reference.md).
+
 ## Contents
 - Code.gs — Workspace add-on card, user actions, and operation dispatch.
 - modules/ — formatting, cleanup, tables, images/lists, reference-page helpers, compatibility reporting, and Advanced Docs API helpers for pinned table headers, section columns, and page-size presets.

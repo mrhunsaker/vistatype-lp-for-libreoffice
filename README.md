@@ -26,6 +26,16 @@ flowchart TD
 ```
 
 
+## Complete references
+
+Each add-on has its own reference defining every button and command, its template and its functions, with diagrams.
+
+| Add-on | Complete reference |
+|---|---|
+| LibreOffice Writer | [LibreOffice/docs/reference.md](LibreOffice/docs/reference.md) |
+| Apache OpenOffice Writer (experimental) | [OpenOffice/Python27Version/docs/reference.md](OpenOffice/Python27Version/docs/reference.md) |
+| Google Docs | [GoogleDoc/docs/reference.md](GoogleDoc/docs/reference.md) |
+
 ## What is included
 
 | Folder | Purpose |

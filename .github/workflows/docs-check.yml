@@ -1,0 +1,27 @@
+name: Documentation checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: References current, buttons defined, links valid
+        run: python3 -B tools/test_docs.py -v
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Mermaid diagrams parse
+        run: |
+          npm install --no-save --no-package-lock mermaid@11 jsdom@24 dompurify
+          node tools/check_mermaid.mjs

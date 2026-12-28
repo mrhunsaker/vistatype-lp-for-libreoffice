@@ -41,7 +41,9 @@ largest size, watching headings, tables and page breaks.
 
 ## Font
 
-After any conversion, body, heading and table text is Atkinson Hyperlegible Next; the Preformatted Text line is not.
+After any conversion, body, heading and table text is Atkinson Hyperlegible Next. The Preformatted Text line, the
+Courier text and the "Imported Listing" paragraph are Atkinson Hyperlegible Mono. The two "Imported" paragraphs
+are no longer in their unknown styles.
 
 ## Expected non-changes
 

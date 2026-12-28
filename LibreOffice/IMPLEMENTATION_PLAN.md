@@ -1,5 +1,8 @@
 # VistaType LP for LibreOffice — Implementation Plan
 
+> **Historical record.** Kept for reference; it does not describe the current add-on. See the
+> [complete reference](docs/reference.md) for current behavior.
+
 **Status:** Planning baseline  
 **Target application:** LibreOffice Writer  
 **Initial platforms:** Windows and Linux  

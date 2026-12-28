@@ -38,7 +38,7 @@ The LibreOffice implementation is the principal maintained Writer port. The Open
 
 - LibreOffice Writer.
 - The LibreOffice-specific OXT package.
-- Atkinson Hyperlegible Next is recommended. If it is unavailable, Writer substitutes another font and the conversion can still run.
+- Atkinson Hyperlegible Next (text) and Atkinson Hyperlegible Mono (fixed-width text); repaired copies are in the repository's `fonts` folder. If either is unavailable, Writer substitutes another font and a message says so.
 - A working copy of the source document.
 
 **Install a release package**
@@ -99,6 +99,8 @@ The standard body-size commands run from 18 through 42 points in 2-point increme
 **Do everything at [size]** is the coordinated preparation command. It tags likely publisher page-number lines, runs the large-print conversion and supported cleanup, applies typography and paragraph styling, bands tables, displays available picture descriptions as captions, repeats table header rows, formats tagged page-number bars, and refreshes contents/fields where supported.
 
 This command **does not choose page size or margins**. Set page geometry separately before conversion. Review automatically tagged page-number candidates; number-only paragraphs can be misidentified.
+
+Imported fixed-width text moves to Atkinson Hyperlegible Mono, and unknown or Body Text styles become normal text. The [complete reference](reference.md) defines every button, command, the template and each function, with diagrams.
 
 ## Toolbar and command reference
 

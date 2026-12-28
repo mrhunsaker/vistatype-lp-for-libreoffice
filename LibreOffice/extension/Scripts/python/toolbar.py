@@ -104,30 +104,37 @@ def _open(group):
 
 
 def Convert(*args):
+    """Toolbar button: open the Convert dialog."""
     _open("Convert")
 
 
 def Cleanup(*args):
+    """Toolbar button: open the Text cleanup dialog."""
     _open("Cleanup")
 
 
 def Styles(*args):
+    """Toolbar button: open the Paragraph and styles dialog."""
     _open("Styles")
 
 
 def Page(*args):
+    """Toolbar button: open the Page and graphics dialog."""
     _open("Page")
 
 
 def Contents(*args):
+    """Toolbar button: open the Contents and page numbers dialog."""
     _open("Contents")
 
 
 def Tables(*args):
+    """Toolbar button: open the Tables and lists dialog."""
     _open("Tables")
 
 
 def Tools(*args):
+    """Toolbar button: open the Tools dialog."""
     _open("Tools")
 
 

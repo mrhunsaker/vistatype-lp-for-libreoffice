@@ -1,5 +1,7 @@
 # Conversion API
 
+This page is a selection. Every function is listed in the [function reference](../reference.md#function-reference).
+
 The implementation lives in `python/vistatype_lp/conversions.py`. All functions below are exported from the package unless noted otherwise. UNO-facing operations accept Writer objects; pure helpers accept Python values.
 
 ## Text cleanup

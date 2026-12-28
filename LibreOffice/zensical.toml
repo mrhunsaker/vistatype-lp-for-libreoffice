@@ -8,6 +8,11 @@ nav = [
     { "Feature and parity matrix" = "google-docs-porting-matrix.md" },
     { "Table conversion boundaries" = "google-docs-table-boundaries.md" }
   ] },
+  { "Complete references" = [
+    { "LibreOffice" = "reference.md" },
+    { "Apache OpenOffice" = "openoffice-reference.md" },
+    { "Google Docs" = "google-docs-reference.md" }
+  ] },
   { "User guides" = [
     { "LibreOffice" = "user-guide.md" },
     { "Apache OpenOffice" = "openoffice-user-guide.md" },
