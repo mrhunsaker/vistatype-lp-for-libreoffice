@@ -1,7 +1,7 @@
 # VistaType Large Print for Apache OpenOffice (Python 2.7)
 
 A port of the [LibreOffice version](../../LibreOffice/), which is based closely on the original Word/VBA
-[VistaType LP](../../word/). These are ordinary source files to read and edit; nothing is generated when
+[VistaType LP](https://vistatypelp.org/). These are ordinary source files to read and edit; nothing is generated when
 building.
 
 **Not yet verified in Apache OpenOffice itself.** See “What has been checked”.
