@@ -74,3 +74,22 @@ Before marking a deferred feature implemented, require:
 4. Use a text-only replacement action only when the table contains ordinary text and its structure matches the action's stated preconditions.
 5. Compare the converted result with the source, including empty cells and reading order.
 6. Export to PDF and inspect the rendered result before distribution.
+
+
+## Preflight decision flow
+
+```mermaid
+flowchart TD
+ A[Choose a table action] --> B[Locate first top-level table]
+ B --> C{Rectangular table?}
+ C -->|No| X[Reject without source mutation]
+ C -->|Yes| D{Nested table, image or drawing in cells?}
+ D -->|Yes| X
+ D -->|No| E{Action requires header row?}
+ E -->|Yes| F{Header and data row present?}
+ F -->|No| X
+ F -->|Yes| G[Build text replacement]
+ E -->|No| G
+ G --> H[Replace source table]
+ H --> I[Inspect output; rich formatting is not retained]
+```

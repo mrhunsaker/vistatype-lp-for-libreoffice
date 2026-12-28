@@ -69,3 +69,21 @@ The tag-release workflow packages the Apps Script source ZIP, editable user-guid
 - [Feature/limitation matrix](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GoogleDoc/docs/porting-matrix.md)
 - [Table conversion boundaries](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GoogleDoc/docs/table-conversion-boundaries.md)
 - [Changelog](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GoogleDoc/CHANGELOG.md)
+
+
+## Test deployment and authorization workflow
+
+```mermaid
+flowchart TD
+ A[Create Apps Script project] --> B[Add Code.gs and module files]
+ B --> C[Enable and install manifest]
+ C --> D[Save project]
+ D --> E[Deploy Google Docs test deployment]
+ E --> F[Install or open add-on in test document]
+ F --> G[Review OAuth scopes and authorize]
+ G --> H[Test on a duplicate document]
+ H --> I{Behavior and permissions acceptable?}
+ I -->|No| J[Stop; revise source or scopes]
+ I -->|Yes| K[Continue controlled testing]
+ K -. separate process .-> M[Marketplace listing and OAuth verification]
+```

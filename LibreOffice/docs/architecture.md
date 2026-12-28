@@ -2,19 +2,21 @@
 
 The conversion engine is the shared product core. Writer commands and a future command-line application are adapters around that core.
 
-```text
-Writer menus / toolbar ─────┐
-                            ├──> Application services
-Future CLI controller ──────┘          |
-                                       v
-                            VistaType conversion core
-                                       |
-                                       v
-                                LibreOffice UNO
-                                       |
-                                       v
-                                Writer document
+```mermaid
+flowchart TD
+    UI[Writer menus and toolbar] --> APP[Application services]
+    CLI[Future CLI controller] -. deferred .-> APP
+    APP --> CORE[VistaType conversion core]
+    CORE --> UNO[LibreOffice UNO adapter]
+    UNO --> DOC[Writer document]
+    EXT[Extension toolbar.py] --> UI
+    EXT --> MACROS[macros.py command handlers]
+    MACROS --> APP
+    PKG[OXT package] --> EXT
+    PKG --> CORE
 ```
+
+The CLI node is a future adapter, not a shipped interface. The in-process extension uses the bundled LibreOffice Python/UNO runtime.
 
 ## Conversion core
 
