@@ -940,7 +940,7 @@ run("Docs API creates a distinct header for the requested section", () => {
     createHeader: { type: "DEFAULT", sectionBreakLocation: { index: 10, tabId: "tab-section-hf" } }
   });
   assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[1].request.requests[0])), {
-    insertText: { endOfSegmentLocation: { segmentId: "header-1", tabId: "tab-section-hf" }, text: "Section two\\n" }
+    insertText: { endOfSegmentLocation: { segmentId: "header-1", tabId: "tab-section-hf" }, text: "Section two\n" }
   });
 });
 
@@ -961,7 +961,7 @@ run("Docs API appends to an existing section footer without changing the documen
   assert.equal(context.vtAppendSectionHeaderFooterText_("footer", 2, "Section footer"), "text appended to section 2 footer");
   assert.equal(activeDocsApiRequests.length, 1);
   assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
-    insertText: { endOfSegmentLocation: { segmentId: "section-footer", tabId: "tab-section-hf" }, text: "Section footer\\n" }
+    insertText: { endOfSegmentLocation: { segmentId: "section-footer", tabId: "tab-section-hf" }, text: "Section footer\n" }
   });
 });
 
