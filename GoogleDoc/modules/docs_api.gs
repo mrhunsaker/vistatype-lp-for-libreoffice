@@ -36,9 +36,15 @@ function vtPinFirstTableHeaderRows_(count){
  }}]},table.documentId);
  return count?"first table header row will repeat across pages":"first table header row is no longer pinned";
 }
+function vtDocsApiIsPageless_(resource){
+ var style=resource&&resource.documentTab&&resource.documentTab.documentStyle;
+ return !!(style&&style.documentFormat&&style.documentFormat.documentMode==="PAGELESS");
+}
 function vtSetPageColumns_(columns){
  if(columns!==1&&columns!==2&&columns!==3)throw new Error("Choose one, two, or three page columns.");
- var resource=vtDocsApiDocumentBody_(),content=resource.body.content,last=content[content.length-1];
+ var resource=vtDocsApiDocumentBody_();
+ if(vtDocsApiIsPageless_(resource))throw new Error("Switch the document to Pages mode before applying page columns.");
+ var content=resource.body.content,last=content[content.length-1];
  if(!last||typeof last.endIndex!=="number")throw new Error("Could not determine the first tab's body range.");
  var range={startIndex:0,endIndex:last.endIndex};
  if(resource.tabId)range.tabId=resource.tabId;
@@ -82,6 +88,7 @@ function vtAppendHeaderFooterText_(kind,text){
  text=String(text||"").trim();
  if(!text)throw new Error("Enter the text to add to the "+kind+".");
  var resource=vtDocsApiDocumentBody_(),style=resource.documentTab&&resource.documentTab.documentStyle||{},segmentId=kind==="header"?style.defaultHeaderId:style.defaultFooterId;
+ if(vtDocsApiIsPageless_(resource))throw new Error("Switch the document to Pages mode before adding a header or footer.");
  if(!segmentId){
   var createRequest=kind==="header"?{createHeader:{type:"DEFAULT"}}:{createFooter:{type:"DEFAULT"}};
   var created=Docs.Documents.batchUpdate({requests:[createRequest]},resource.documentId);
@@ -97,6 +104,7 @@ function vtAppendHeaderFooterText_(kind,text){
 function vtInsertSectionBreak_(sectionType){
  if(sectionType!=="NEXT_PAGE"&&sectionType!=="CONTINUOUS")throw new Error("Choose a next-page or continuous section break.");
  var resource=vtDocsApiDocumentBody_(),end={};
+ if(vtDocsApiIsPageless_(resource))throw new Error("Switch the document to Pages mode before inserting a section break.");
  if(resource.tabId)end.tabId=resource.tabId;
  Docs.Documents.batchUpdate({requests:[{insertSectionBreak:{endOfSegmentLocation:end,sectionType:sectionType}}]},resource.documentId);
  return (sectionType==="NEXT_PAGE"?"next-page":"continuous")+" section break appended to the first document tab";
@@ -110,6 +118,11 @@ function vtFirstTableData_(){
   }
  }
  return null;
+}
+function vtTableLogicalColumnCount_(row){
+ var cells=row&&row.tableCells||[],count=0;
+ for(var i=0;i<cells.length;i++)count+=Math.max(1,Number(cells[i].columnSpan)||1);
+ return count;
 }
 function vtTableCellStyleRequest_(table,rowIndex,columnCount,style,fields){
  var tableStart={index:table.startIndex};
@@ -126,7 +139,7 @@ function vtFormatFirstTableHeaderApi_(){
  if(!rows.length)return "the first table has no rows";
  var cells=rows[0].tableCells||[];
  if(!cells.length)return "the first table header row has no cells";
- var requests=[vtTableCellStyleRequest_(data,0,cells.length,{
+ var requests=[vtTableCellStyleRequest_(data,0,vtTableLogicalColumnCount_(rows[0]),{
   backgroundColor:{color:{rgbColor:{red:0.25,green:0.20,blue:0.38}}},
   paddingTop:{magnitude:6,unit:"PT"},paddingBottom:{magnitude:6,unit:"PT"},
   paddingLeft:{magnitude:6,unit:"PT"},paddingRight:{magnitude:6,unit:"PT"},
@@ -156,7 +169,7 @@ function vtBandFirstTableRowsApi_(){
   var cells=rows[i].tableCells||[];
   if(!cells.length)continue;
   var rgb=i===0?{red:0.25,green:0.20,blue:0.38}:(i%2===1?{red:1,green:0.95,blue:0.80}:{red:1,green:1,blue:1});
-  requests.push(vtTableCellStyleRequest_(data,i,cells.length,{
+  requests.push(vtTableCellStyleRequest_(data,i,vtTableLogicalColumnCount_(rows[i]),{
    backgroundColor:{color:{rgbColor:rgb}},
    paddingTop:{magnitude:4,unit:"PT"},paddingBottom:{magnitude:4,unit:"PT"},
    paddingLeft:{magnitude:5,unit:"PT"},paddingRight:{magnitude:5,unit:"PT"}
