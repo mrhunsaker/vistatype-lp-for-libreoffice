@@ -29,10 +29,10 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
-        for action in ["docsAppendHeader", "docsAppendFooter", "docsRemoveHeadersFooters", "docsProtectHeadingPagination", "docsAppendNextPageSection", "docsAppendContinuousSection", "docsStyleTableHeader", "docsBandTableRows", "docsDistributeTableColumns", "docsKeepTableRowsTogether", "docsAllowTableRowsToSplit"]:
+        for action in ["docsAppendHeader", "docsAppendFooter", "docsRemoveHeadersFooters", "docsProtectHeadingPagination", "docsAppendNextPageSection", "docsAppendContinuousSection", "docsStyleTableHeader", "docsBandTableRows", "docsDistributeTableColumns", "docsSetAllTableBorderWidths", "docsKeepTableRowsTogether", "docsAllowTableRowsToSplit"]:
             self.assertIn(action, actions)
         self.assertIn("pageSetTabletPreset", actions)
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_", "vtDistributeFirstTableColumnsEvenly_", "vtSetFirstTableRowsPreventOverflow_", "vtDocsApiIsPageless_"]:
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_", "vtDistributeFirstTableColumnsEvenly_", "vtSetAllTableBorderWidths_", "vtSetFirstTableRowsPreventOverflow_", "vtDocsApiIsPageless_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
