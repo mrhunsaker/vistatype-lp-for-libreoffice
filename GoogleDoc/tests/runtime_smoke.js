@@ -138,6 +138,18 @@ function run(name, fn) {
   process.stdout.write("PASS " + name + "\n");
 }
 
+run("table cleanup removes only blank top-level paragraphs immediately before tables", () => {
+  activeBody = new Body(["Intro", "", "  ", "Before content"]);
+  const table = activeBody.addTable([["A"]]);
+  activeBody.insertParagraph(4, "");
+  assert.equal(context.vtRemoveBlankLinesBeforeTables_(), 2);
+  assert.equal(activeBody.getNumChildren(), 4);
+  assert.equal(activeBody.getChild(0).getText(), "Intro");
+  assert.equal(activeBody.getChild(1).getText(), "Before content");
+  assert.equal(activeBody.getChild(2), table);
+  assert.equal(activeBody.getChild(3).getText(), "");
+});
+
 run("table color removal clears cell backgrounds to white", () => {
   activeBody = new Body([]);
   const table = activeBody.addTable([["A", "B"], ["C", "D"]]);
