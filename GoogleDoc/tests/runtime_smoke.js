@@ -503,3 +503,31 @@ run("show hyperlink addresses expands one URL across styled text segments once",
   assert.equal(linked.getText(), "https://example.test/styled");
   assert.equal(linked.url, null);
 });
+
+run("show hyperlink addresses as clickable links preserves the original target", () => {
+  const linked = new LinkedText("Open site", "https://example.test/clickable");
+  const paragraph = new LinkedParagraph(linked);
+  activeBody = {
+    getType: () => types.BODY,
+    getNumChildren: () => 1,
+    getChild: () => paragraph
+  };
+  assert.equal(context.vtLinks_("clickable"), 1);
+  assert.equal(linked.getText(), "https://example.test/clickable");
+  assert.equal(linked.url, "https://example.test/clickable");
+});
+
+run("table integrity report is non-destructive and counts ragged rows and empty cells", () => {
+  activeBody = new Body([]);
+  const outer = activeBody.addTable([["Heading", ""], ["Short"]]);
+  const nested = new Table([["Nested"]], outer.getRow(0).getCell(0));
+  outer.getRow(0).getCell(0).children.push(nested);
+  const before = activeBody.getText();
+  const report = context.vtTableIntegrityReport_();
+  assert.match(report, /2 tables checked/);
+  assert.match(report, /1 ragged rows/);
+  assert.match(report, /1 empty cells/);
+  assert.match(report, /1 nested tables/);
+  assert.match(report, /No content changed/);
+  assert.equal(activeBody.getText(), before);
+});
