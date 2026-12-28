@@ -179,3 +179,38 @@ function vtBandFirstTableRowsApi_(){
  Docs.Documents.batchUpdate({requests:requests},data.documentId);
  return rows.length+" table row(s) banded using Docs API cell styling";
 }
+
+
+function vtDistributeFirstTableColumnsEvenly_(){
+ var data=vtFirstTableData_();
+ if(!data)return "no top-level table found in the first document tab";
+ var count=Number(data.table.columns)||0,rows=data.table.tableRows||[];
+ if(!count)for(var i=0;i<rows.length;i++)count=Math.max(count,vtTableLogicalColumnCount_(rows[i]));
+ if(!count)return "the first table has no columns";
+ var indices=[];
+ for(var column=0;column<count;column++)indices.push(column);
+ var location={index:data.startIndex};
+ if(data.tabId)location.tabId=data.tabId;
+ Docs.Documents.batchUpdate({requests:[{updateTableColumnProperties:{
+  tableStartLocation:location,columnIndices:indices,
+  tableColumnProperties:{widthType:"EVENLY_DISTRIBUTED"},fields:"widthType"
+ }}]},data.documentId);
+ return count+" first-table column(s) set to evenly distributed widths";
+}
+function vtSetFirstTableRowsPreventOverflow_(enabled){
+ if(typeof enabled!=="boolean")throw new Error("Row pagination setting must be true or false.");
+ var data=vtFirstTableData_();
+ if(!data)return "no top-level table found in the first document tab";
+ if(vtDocsApiIsPageless_(vtDocsApiDocumentBody_()))throw new Error("Switch the document to Pages mode before changing table row pagination.");
+ var rows=data.table.tableRows||[];
+ if(!rows.length)return "the first table has no rows";
+ var indices=[];
+ for(var i=0;i<rows.length;i++)indices.push(i);
+ var location={index:data.startIndex};
+ if(data.tabId)location.tabId=data.tabId;
+ Docs.Documents.batchUpdate({requests:[{updateTableRowStyle:{
+  tableStartLocation:location,rowIndices:indices,
+  tableRowStyle:{preventOverflow:enabled},fields:"preventOverflow"
+ }}]},data.documentId);
+ return enabled?"first-table rows will not split across page or column boundaries":"first-table rows may split across page or column boundaries";
+}
