@@ -11,6 +11,7 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/libreoffice/) · [User guide](LibreOffice/docs/user-guide.md) | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/openoffice/) · [User guide](OpenOffice/Python27Version/docs/user-guide.md) | [Platform overview](https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/google-docs/) · [User guide](GoogleDoc/docs/user-guide.md) |
 
 - **Unified documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
+**Contribute and project policies:** [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Support](SUPPORT.md)
 - **Release downloads:** https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases
 
 ```mermaid
@@ -208,6 +209,10 @@ make
 ```
 
 The `.dotm` can only be compiled by Word, so `make build` and `make installer` drive a Windows computer with Word over SSH (copy `build.config.example` to `build.config`). `make ribbon`, `make qat`, and `make read` run on Linux. For current Word product instructions, use [vistatypelp.org](https://vistatypelp.org/). The repository-local Word README and development notes are source-maintenance references only.
+
+## Community and project policies
+
+VistaType welcomes contributions across all three platform integrations. Read the [contribution guide](CONTRIBUTING.md) before opening a pull request. All participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately using the process in [SECURITY.md](SECURITY.md), and use [SUPPORT.md](SUPPORT.md) to find the correct platform documentation and ask for help.
 
 ## License
 
