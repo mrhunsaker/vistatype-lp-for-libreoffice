@@ -1,0 +1,1433 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-12-28",
+  "project": "VistaType-LP-LibreOffice",
+  "repository": "mrhunsaker/vistatype-lp-for-libreoffice",
+  "source_inventory": {
+    "libreoffice_macro_entrypoints": 191,
+    "openoffice_macro_entrypoints": 191,
+    "google_docs_card_actions": 61,
+    "libreoffice_openoffice_macro_names_identical": true,
+    "google_action_handlers_all_present": true,
+    "google_actions": [
+      "prepareDocument",
+      "applyCustomLargePrint",
+      "setSelectedTextSize",
+      "normalizeHeadingStyles",
+      "resetDirectFontSizes",
+      "cleanupAllText",
+      "cleanupSpacing",
+      "cleanupTabs",
+      "cleanupTypography",
+      "cleanupUnderscores",
+      "cleanupSquareBullets",
+      "linksShowAddresses",
+      "linksShowAddressesClickable",
+      "linksRemove",
+      "cleanupWhiteText",
+      "removeEmptyParagraphs",
+      "tableColorYellowOnWhite",
+      "tableColorGrayScale",
+      "tableColorYellowOnBlack",
+      "tableFillEmptyCells",
+      "tableHeaderSetup",
+      "tableFirstColumnHeaders",
+      "tableCheckIntegrity",
+      "tableToAccessibleList",
+      "tableTranspose",
+      "tableToColumnText",
+      "tableRowsToText",
+      "tableHeaderRowsToText",
+      "tableReflowTwoColumns",
+      "tableReflowThreeColumns",
+      "tableRepeatHeaderRow",
+      "tableUnpinHeaderRows",
+      "listsToText",
+      "pageLetter1Inch",
+      "pageLetter075Inch",
+      "pageLetterHalfInch",
+      "pageBreaksBeforeHeading1",
+      "graphicsResize",
+      "graphicsShowDescriptions",
+      "pageSetTwoColumns",
+      "pageSetThreeColumns",
+      "pageSetOneColumn",
+      "pageSetLetterLandscape",
+      "pageSetTabletPreset",
+      "docsAppendHeader",
+      "docsAppendFooter",
+      "docsAppendSectionHeader",
+      "docsAppendSectionFooter",
+      "docsAppendNextPageSection",
+      "docsAppendContinuousSection",
+      "docsStyleTableHeader",
+      "docsBandTableRows",
+      "docsDistributeTableColumns",
+      "docsSetTableBorderWidth",
+      "docsKeepTableRowsTogether",
+      "docsAllowTableRowsToSplit",
+      "refPagesTagParagraph",
+      "refPagesFindCandidates",
+      "refPagesValidate",
+      "tocCleanText",
+      "reportCompatibility"
+    ]
+  },
+  "status_counts": {
+    "implemented_equivalent": 97,
+    "partial_equivalent": 40,
+    "not_implemented": 40,
+    "platform_limited": 14
+  },
+  "status_definitions": {
+    "implemented_equivalent": "A Google Docs action covers the same core user goal, though parameterization or platform behavior may differ.",
+    "partial_equivalent": "A Google Docs action covers part of the Writer workflow or applies only to a restricted scope/content model.",
+    "not_implemented": "No equivalent action is currently exposed in the Google Docs add-on.",
+    "platform_limited": "The Writer behavior depends on an object-model or layout capability not reproduced by the current Google Docs adapter."
+  },
+  "entries": [
+    {
+      "source_macro": "PrepareDocument18pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument20pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument22pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument24pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument26pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument28pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument30pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument32pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument34pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument36pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument38pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument40pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "PrepareDocument42pt",
+      "family": "Large-print preparation",
+      "status": "implemented_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+    },
+    {
+      "source_macro": "ApplyLargePrint18pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint20pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint22pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint24pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint26pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint28pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint30pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint32pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint34pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint36pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint38pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint40pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "ApplyLargePrint42pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "RunLargePrintConversion18pt",
+      "family": "Large-print conversion",
+      "status": "partial_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google preparation covers typography, cleanup, and banding but does not reproduce every Writer conversion stage or automatic publisher page tagging."
+    },
+    {
+      "source_macro": "RunLargePrintConversion24pt",
+      "family": "Large-print conversion",
+      "status": "partial_equivalent",
+      "google_action": "prepareDocument",
+      "parity_note": "Google preparation covers typography, cleanup, and banding but does not reproduce every Writer conversion stage or automatic publisher page tagging."
+    },
+    {
+      "source_macro": "CleanupLargePrintText",
+      "family": "Large-print cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText",
+      "parity_note": "The Google safe-cleanup pipeline is deliberately conservative and preserves blank paragraphs and tab stops."
+    },
+    {
+      "source_macro": "NormalizeLargePrintStyles",
+      "family": "Large-print styles",
+      "status": "partial_equivalent",
+      "google_action": "normalizeHeadingStyles",
+      "parity_note": "Google normalizes built-in heading spacing; Writer's full style remapping is not reproduced."
+    },
+    {
+      "source_macro": "ResizeLargePrintGraphics",
+      "family": "Graphics",
+      "status": "partial_equivalent",
+      "google_action": "graphicsResize",
+      "parity_note": "Only oversized inline images are resized; floating drawings and text frames are not handled."
+    },
+    {
+      "source_macro": "SetLargePrintStyles18pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles20pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles22pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles24pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles26pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles28pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles30pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles32pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles34pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles36pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles38pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles40pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "SetLargePrintStyles42pt",
+      "family": "Large-print typography",
+      "status": "implemented_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+    },
+    {
+      "source_macro": "InspectLargePrintSettings",
+      "family": "Large-print settings",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No read-only report of all effective document font and page settings is exposed yet."
+    },
+    {
+      "source_macro": "SetSelectedText18pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText20pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText22pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText24pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText26pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText28pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText30pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText32pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText34pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText36pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText38pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText40pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "SetSelectedText42pt",
+      "family": "Selected text sizing",
+      "status": "implemented_equivalent",
+      "google_action": "setSelectedTextSize",
+      "parity_note": "Google accepts a 14–42 pt size and applies it to the current selection."
+    },
+    {
+      "source_macro": "FillEmptyLargePrintTableCells",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableFillEmptyCells",
+      "parity_note": "Google fills empty table cells with a space."
+    },
+    {
+      "source_macro": "TransposeFirstLargePrintTable",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableTranspose",
+      "parity_note": "Google transposes only the first top-level rectangular text-only table; rich formatting and embedded content are not retained."
+    },
+    {
+      "source_macro": "InsertCountedFillInLine",
+      "family": "Fill-in lines",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs fill-in-line action is exposed."
+    },
+    {
+      "source_macro": "CleanupCollapseUnderscores",
+      "family": "Text cleanup",
+      "status": "implemented_equivalent",
+      "google_action": "cleanupUnderscores",
+      "parity_note": "Separate explicit action collapses repeated underscores."
+    },
+    {
+      "source_macro": "CleanupMultipleSpaces",
+      "family": "Text cleanup",
+      "status": "implemented_equivalent",
+      "google_action": "cleanupSpacing",
+      "parity_note": "Google normalizes repeated spaces and paragraph-edge whitespace."
+    },
+    {
+      "source_macro": "CleanupUnderlinedTabs",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupTabsAtParagraphEdges",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupTabsToSpaces",
+      "family": "Text cleanup",
+      "status": "implemented_equivalent",
+      "google_action": "cleanupTabs",
+      "parity_note": "Explicit tab-to-space conversion is available."
+    },
+    {
+      "source_macro": "CleanupTabSpaceCombinations",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupManualLineBreaks",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupZeroWidthSpaces",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupNonbreakingSpaces",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupSpacesBeforePunctuation",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupParagraphSpaceErrors",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupHyphenSpacing",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupDashSpacingBothSides",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupSquareBullets",
+      "family": "Text cleanup",
+      "status": "implemented_equivalent",
+      "google_action": "cleanupSquareBullets",
+      "parity_note": "Separate explicit action removes square bullet characters."
+    },
+    {
+      "source_macro": "CleanupFractions",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupTypography",
+      "parity_note": "Common fractions are normalized; the full Writer conversion rules are not guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupOrdinals",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupSmallCaps",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupItalics",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupStrongToBold",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupWhiteText",
+      "family": "Text cleanup",
+      "status": "implemented_equivalent",
+      "google_action": "cleanupWhiteText",
+      "parity_note": "Pure white text runs can be changed to black."
+    },
+    {
+      "source_macro": "CleanupAbbyyStyles",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupEmptyParagraphs",
+      "family": "Text cleanup",
+      "status": "implemented_equivalent",
+      "google_action": "removeEmptyParagraphs",
+      "parity_note": "Manual destructive action is available separately from safe cleanup."
+    },
+    {
+      "source_macro": "CleanupBlankParagraphRuns",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupParagraphAfterImages",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupTextBoxesAndFrames",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupBulletsAndNumbering",
+      "family": "Text cleanup",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+    },
+    {
+      "source_macro": "CleanupEnDashSpacing",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "CleanupEmDashSpacing",
+      "family": "Text cleanup",
+      "status": "partial_equivalent",
+      "google_action": "cleanupAllText / cleanupSpacing / cleanupTypography",
+      "parity_note": "Related normalization is included in Google safe cleanup or typography cleanup, but the individual Writer rule is not separately exposed or guaranteed identical."
+    },
+    {
+      "source_macro": "LinksShowAddressesAsText",
+      "family": "Hyperlinks",
+      "status": "implemented_equivalent",
+      "google_action": "linksShowAddresses",
+      "parity_note": "Google can replace linked labels with visible URL text."
+    },
+    {
+      "source_macro": "LinksShowAddresses",
+      "family": "Hyperlinks",
+      "status": "implemented_equivalent",
+      "google_action": "linksShowAddressesClickable",
+      "parity_note": "Google can replace linked labels with clickable URL text."
+    },
+    {
+      "source_macro": "LinksRemove",
+      "family": "Hyperlinks",
+      "status": "implemented_equivalent",
+      "google_action": "linksRemove",
+      "parity_note": "Google removes link targets while preserving visible labels."
+    },
+    {
+      "source_macro": "ParagraphKeepWithNext",
+      "family": "Paragraph controls",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Per-paragraph keep-with-next and keep-lines-together controls are not exposed."
+    },
+    {
+      "source_macro": "ParagraphKeepLinesTogether",
+      "family": "Paragraph controls",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Per-paragraph keep-with-next and keep-lines-together controls are not exposed."
+    },
+    {
+      "source_macro": "ParagraphPageBreakBefore",
+      "family": "Paragraph controls",
+      "status": "partial_equivalent",
+      "google_action": "pageBreaksBeforeHeading1",
+      "parity_note": "Google inserts page breaks before Heading 1 paragraphs only; per-paragraph toggle parity is not implemented."
+    },
+    {
+      "source_macro": "ParagraphSpaceAfter",
+      "family": "Paragraph controls",
+      "status": "partial_equivalent",
+      "google_action": "normalizeHeadingStyles / cleanupSpacing",
+      "parity_note": "Google provides heading spacing normalization and conservative text spacing cleanup, not the full Writer paragraph spacing commands."
+    },
+    {
+      "source_macro": "ParagraphTitleCase",
+      "family": "Paragraph controls",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No corresponding Google Docs action is exposed."
+    },
+    {
+      "source_macro": "ParagraphCompressMath",
+      "family": "Paragraph controls",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No corresponding Google Docs action is exposed."
+    },
+    {
+      "source_macro": "ParagraphFixSpacing",
+      "family": "Paragraph controls",
+      "status": "partial_equivalent",
+      "google_action": "normalizeHeadingStyles / cleanupSpacing",
+      "parity_note": "Google provides heading spacing normalization and conservative text spacing cleanup, not the full Writer paragraph spacing commands."
+    },
+    {
+      "source_macro": "StylesResetDirectFontSizes",
+      "family": "Styles",
+      "status": "implemented_equivalent",
+      "google_action": "resetDirectFontSizes",
+      "parity_note": "Google resets direct font sizes to the configured default."
+    },
+    {
+      "source_macro": "StylesRemoveUnused",
+      "family": "Styles",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching document-wide style cleanup or list-indent normalization action is exposed."
+    },
+    {
+      "source_macro": "StylesUnifiedSizes",
+      "family": "Styles",
+      "status": "partial_equivalent",
+      "google_action": "resetDirectFontSizes",
+      "parity_note": "Google can reset text runs to one size but does not reproduce every unified-size style rule."
+    },
+    {
+      "source_macro": "StylesHeadings",
+      "family": "Styles",
+      "status": "partial_equivalent",
+      "google_action": "normalizeHeadingStyles",
+      "parity_note": "Google normalizes built-in heading spacing and hierarchy; Writer-specific style remapping is not reproduced."
+    },
+    {
+      "source_macro": "StylesCharacterSpacing",
+      "family": "Styles",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Exact character tracking/letter spacing is not available through the current Google Docs text-style model."
+    },
+    {
+      "source_macro": "StylesListIndents",
+      "family": "Styles",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching document-wide style cleanup or list-indent normalization action is exposed."
+    },
+    {
+      "source_macro": "StylesBorders",
+      "family": "Styles and borders",
+      "status": "partial_equivalent",
+      "google_action": "docsSetTableBorderWidth",
+      "parity_note": "Google border-width action applies a uniform solid-black border to the first top-level table only."
+    },
+    {
+      "source_macro": "PageSetup",
+      "family": "Page layout",
+      "status": "partial_equivalent",
+      "google_action": "pageLetter1Inch / pageLetter075Inch / pageLetterHalfInch / pageSetTabletPreset",
+      "parity_note": "Google has US Letter and tablet page-size presets; Writer page-style handling across multiple page styles is broader."
+    },
+    {
+      "source_macro": "PageBreaksFromSections",
+      "family": "Page layout",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Google can append section breaks but does not convert existing section breaks to page breaks."
+    },
+    {
+      "source_macro": "PageRemoveHeadersAndFooters",
+      "family": "Page layout",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Bulk header/footer removal is not exposed in the current Google Docs add-on."
+    },
+    {
+      "source_macro": "PageTabStops",
+      "family": "Page layout",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Writer-specific TOC and print-page tab-stop presets are not exposed."
+    },
+    {
+      "source_macro": "PageBlack",
+      "family": "Page display",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Writer display/page-color modes do not have a matching add-on operation with equivalent behavior."
+    },
+    {
+      "source_macro": "PageWhite",
+      "family": "Page display",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Writer display/page-color modes do not have a matching add-on operation with equivalent behavior."
+    },
+    {
+      "source_macro": "PageToggleColor",
+      "family": "Page display",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Writer display/page-color modes do not have a matching add-on operation with equivalent behavior."
+    },
+    {
+      "source_macro": "PageDisplayForLargePrint",
+      "family": "Page display",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Writer display/page-color modes do not have a matching add-on operation with equivalent behavior."
+    },
+    {
+      "source_macro": "PageRefresh",
+      "family": "Page layout",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Google Docs manages field and index refresh differently; no equivalent action is exposed."
+    },
+    {
+      "source_macro": "GraphicsInline",
+      "family": "Graphics",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Google Docs does not expose Writer's floating-object anchor conversion model through this add-on."
+    },
+    {
+      "source_macro": "TocCleanText",
+      "family": "Table of contents",
+      "status": "partial_equivalent",
+      "google_action": "tocCleanText",
+      "parity_note": "Google cleans native and detected manually typed TOC entries but does not reproduce all Writer TOC normalization."
+    },
+    {
+      "source_macro": "TocFormatPageNumbers",
+      "family": "Table of contents",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Automatic formatting of TOC page-number fields is not exposed."
+    },
+    {
+      "source_macro": "RefPagesAutoTag",
+      "family": "Print-page references",
+      "status": "partial_equivalent",
+      "google_action": "refPagesFindCandidates / refPagesTagParagraph",
+      "parity_note": "Google scans likely candidates and supports manual tagging; it cannot reliably derive print-page numbers."
+    },
+    {
+      "source_macro": "RefPagesTagParagraph",
+      "family": "Print-page references",
+      "status": "implemented_equivalent",
+      "google_action": "refPagesTagParagraph",
+      "parity_note": "Google appends a validated $pg marker; placement is manual."
+    },
+    {
+      "source_macro": "RefPagesRemoveTag",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "RefPagesTagsOnOwnParagraph",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "RefPagesColorTags",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "RefPagesFormatTagged",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "RefPagesFormatStyled",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "RefPagesHiddenNumber",
+      "family": "Print-page references",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Hidden/dynamic print-page number fields are not supported by the current Docs API integration."
+    },
+    {
+      "source_macro": "RefPagesFixAroundTables",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "RefPagesValidate",
+      "family": "Print-page references",
+      "status": "implemented_equivalent",
+      "google_action": "refPagesValidate",
+      "parity_note": "Google validates marker syntax and supported numeric range."
+    },
+    {
+      "source_macro": "RefPagesFindCandidates",
+      "family": "Print-page references",
+      "status": "implemented_equivalent",
+      "google_action": "refPagesFindCandidates",
+      "parity_note": "Google lists likely page-reference candidates without claiming automatic page mapping."
+    },
+    {
+      "source_macro": "RefPagesCount",
+      "family": "Print-page references",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No matching Google Docs action is currently exposed."
+    },
+    {
+      "source_macro": "InsertFillInLine",
+      "family": "Fill-in lines",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No corresponding fill-in-line insertion workflow is exposed."
+    },
+    {
+      "source_macro": "InsertFillInToMargin",
+      "family": "Fill-in lines",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "No corresponding fill-in-line insertion workflow is exposed."
+    },
+    {
+      "source_macro": "ListsToText",
+      "family": "Lists",
+      "status": "partial_equivalent",
+      "google_action": "listsToText",
+      "parity_note": "Google materializes top-level list items and common numbering variants; nested/list-restart semantics are not fully preserved."
+    },
+    {
+      "source_macro": "ListsHorizontalToVertical",
+      "family": "Lists",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Horizontal-to-vertical list conversion is not exposed."
+    },
+    {
+      "source_macro": "TableToAccessibleList",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableToAccessibleList",
+      "parity_note": "Google converts rectangular top-level tables to labeled plain text after embedded-content preflight; Writer's full accessible list structure is not reproduced."
+    },
+    {
+      "source_macro": "TableRowHeaderToList",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableHeaderRowsToText",
+      "parity_note": "Google emits header-labeled text but does not reproduce the full Writer list and transcriber-note workflows."
+    },
+    {
+      "source_macro": "TableRowColumnHeaderToList",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableHeaderRowsToText",
+      "parity_note": "Google emits header-labeled text but does not reproduce the full Writer list and transcriber-note workflows."
+    },
+    {
+      "source_macro": "TableToColumnText",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableToColumnText",
+      "parity_note": "Google converts the first top-level table to row-major cell paragraphs; only text-only rectangular tables are supported."
+    },
+    {
+      "source_macro": "TableTranspose",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableTranspose",
+      "parity_note": "Only the first top-level rectangular text-only table is transposed."
+    },
+    {
+      "source_macro": "TableReflowTwoColumns",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableReflowTwoColumns",
+      "parity_note": "Google creates a text-only two-column table from the first top-level table."
+    },
+    {
+      "source_macro": "TableReflowThreeColumns",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableReflowThreeColumns",
+      "parity_note": "Google creates a text-only three-column table from the first top-level table."
+    },
+    {
+      "source_macro": "TableFillEmptyCells",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableFillEmptyCells",
+      "parity_note": "Google fills empty cells with a space."
+    },
+    {
+      "source_macro": "TableCleanText",
+      "family": "Tables",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "A table-scoped cleanup command is not exposed; document-level cleanup may affect table text."
+    },
+    {
+      "source_macro": "TableRepeatHeaderRow",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableRepeatHeaderRow",
+      "parity_note": "Google pins/unpins the first table's first row through the Advanced Docs API."
+    },
+    {
+      "source_macro": "TableHeaderSetup",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableHeaderSetup",
+      "parity_note": "Google styles the first row and first column separately; it does not reproduce the combined Writer header setup workflow."
+    },
+    {
+      "source_macro": "TableCaseFirstRow",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableHeaderSetup",
+      "parity_note": "Google styles the first row but does not apply the Writer case-conversion rule."
+    },
+    {
+      "source_macro": "TableCaseFirstColumn",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "tableFirstColumnHeaders",
+      "parity_note": "Google styles first-column row headers but does not apply the Writer case-conversion rule."
+    },
+    {
+      "source_macro": "TableKeepTogether",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "docsKeepTableRowsTogether",
+      "parity_note": "Google prevents first-table rows from overflowing page/column boundaries; this is not Writer's keep-with-next grouping."
+    },
+    {
+      "source_macro": "TablePicturesInline",
+      "family": "Tables and graphics",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Writer-specific image anchoring and cell-image styling are not reproduced by Google Docs."
+    },
+    {
+      "source_macro": "TableStyleCellsAndPictures",
+      "family": "Tables and graphics",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Writer-specific image anchoring and cell-image styling are not reproduced by Google Docs."
+    },
+    {
+      "source_macro": "TableTranscriberNote",
+      "family": "Tables",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "The Writer transcriber-note insertion workflow is not exposed."
+    },
+    {
+      "source_macro": "TableBorderWeight",
+      "family": "Tables",
+      "status": "partial_equivalent",
+      "google_action": "docsSetTableBorderWidth",
+      "parity_note": "Google sets a uniform 0.5–3 pt solid-black border on the first top-level table only."
+    },
+    {
+      "source_macro": "TableAllBorderWeights",
+      "family": "Tables",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Document-wide/all-table border scaling is not exposed."
+    },
+    {
+      "source_macro": "TableRemoveBlankLinesBefore",
+      "family": "Tables",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Blank-paragraph cleanup before every table is not exposed."
+    },
+    {
+      "source_macro": "TableCheckIntegrity",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableCheckIntegrity",
+      "parity_note": "Google reports ragged rows, empty cells, nested tables, and empty rows/tables."
+    },
+    {
+      "source_macro": "TemplateAttach",
+      "family": "Templates",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Google Docs does not provide the same UNO template attachment and compatibility-repair workflow; the project supplies a DOCX starter template instead."
+    },
+    {
+      "source_macro": "TemplateAttachAndConvert",
+      "family": "Templates",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Google Docs does not provide the same UNO template attachment and compatibility-repair workflow; the project supplies a DOCX starter template instead."
+    },
+    {
+      "source_macro": "ReportCompatibility",
+      "family": "Compatibility",
+      "status": "implemented_equivalent",
+      "google_action": "reportCompatibility",
+      "parity_note": "Google reports structural compatibility risks but cannot predict final pagination."
+    },
+    {
+      "source_macro": "StylesVistaTypeColors",
+      "family": "Styles",
+      "status": "partial_equivalent",
+      "google_action": "applyCustomLargePrint",
+      "parity_note": "Google applies the main heading colors and typography; the full Writer character/paragraph style palette is not reproduced."
+    },
+    {
+      "source_macro": "TableColorYellowOnWhite",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableColorYellowOnWhite",
+      "parity_note": "Google applies yellow/white row banding."
+    },
+    {
+      "source_macro": "TableColorGrayScale",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableColorGrayScale",
+      "parity_note": "Google applies grayscale row banding."
+    },
+    {
+      "source_macro": "TableColorYellowOnBlack",
+      "family": "Tables",
+      "status": "implemented_equivalent",
+      "google_action": "tableColorYellowOnBlack",
+      "parity_note": "Google applies a high-contrast dark/yellow scheme."
+    },
+    {
+      "source_macro": "TableColorRemove",
+      "family": "Tables",
+      "status": "not_implemented",
+      "google_action": null,
+      "parity_note": "Removing all existing table banding is not exposed as a separate action."
+    },
+    {
+      "source_macro": "ParagraphMarkAsCaption",
+      "family": "Graphics and captions",
+      "status": "partial_equivalent",
+      "google_action": "graphicsShowDescriptions",
+      "parity_note": "Google inserts captions from image alt descriptions but does not mark arbitrary selected paragraphs as captions."
+    },
+    {
+      "source_macro": "GraphicsShowDescriptions",
+      "family": "Graphics",
+      "status": "implemented_equivalent",
+      "google_action": "graphicsShowDescriptions",
+      "parity_note": "Google inserts caption paragraphs from inline image alt descriptions."
+    },
+    {
+      "source_macro": "PageLetter1Inch",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageLetter1Inch",
+      "parity_note": "US Letter page dimensions and one-inch margins are set with the Advanced Docs API."
+    },
+    {
+      "source_macro": "PageLetter1InchBound",
+      "family": "Page presets",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Mirrored/bound-book margins are not exposed by the current Google Docs add-on."
+    },
+    {
+      "source_macro": "PageLetter075Inch",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageLetter075Inch",
+      "parity_note": "US Letter page dimensions and 0.75-inch margins are set with the Advanced Docs API."
+    },
+    {
+      "source_macro": "PageLetter075InchBound",
+      "family": "Page presets",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Mirrored/bound-book margins are not exposed by the current Google Docs add-on."
+    },
+    {
+      "source_macro": "PageLetterHalfInch",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageLetterHalfInch",
+      "parity_note": "US Letter page dimensions and 0.5-inch margins are set with the Advanced Docs API."
+    },
+    {
+      "source_macro": "PageLetterHalfInchBound",
+      "family": "Page presets",
+      "status": "platform_limited",
+      "google_action": null,
+      "parity_note": "Mirrored/bound-book margins are not exposed by the current Google Docs add-on."
+    },
+    {
+      "source_macro": "PageIpadMiniPortrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadMiniLandscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpad11Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpad11Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadPro11Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadPro11Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadAir13Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadAir13Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadPro13Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageIpadPro13Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet97Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet97Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet101Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet101Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet102Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet102Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet105Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet105Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet11Portrait",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    },
+    {
+      "source_macro": "PageTablet11Landscape",
+      "family": "Page presets",
+      "status": "implemented_equivalent",
+      "google_action": "pageSetTabletPreset",
+      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+    }
+  ],
+  "audit_notes": [
+    "The 191 LibreOffice and OpenOffice macro names were extracted from each product's g_exportedScripts inventory and verified identical.",
+    "The Google Docs count is the number of distinct CardService button actions wired in GoogleDoc/Code.gs; parameterized input fields reduce the need for one button per fixed font size.",
+    "Status labels describe current source-level coverage, not live Workspace validation or exact visual parity.",
+    "The Google Docs adapter has 61 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source."
+  ]
+}
