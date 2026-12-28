@@ -2,7 +2,7 @@
 
 VistaType helps prepare documents in large print for readers with low vision. This repository contains the original Microsoft Word implementation and three separate ports: LibreOffice Writer, Apache OpenOffice Writer, and a native Google Docs add-on. Each platform has its own code, build process, documentation, and release assets; the office-suite extensions are not interchangeable.
 
-**For most users of this repository, the LibreOffice Writer extension is the primary starting point.** It provides a native toolbar, a one-step large-print conversion workflow, individual cleanup and formatting commands, page-layout presets, and a substantial user and developer documentation set.
+**Choose the integration that matches the document editor you use.** LibreOffice Writer, Apache OpenOffice Writer, and Google Docs are maintained as three separate platform integrations. Their packages, runtimes, installation procedures, and feature coverage differ.
 
 - **Documentation site:** https://mrhunsaker.github.io/vistatype-lp-for-libreoffice/
 - **LibreOffice user guide:** [HTML/Markdown guide](LibreOffice/docs/user-guide.md) · [ODT guide](LibreOffice/docs/VistaType-Users-Guide.odt)
@@ -16,8 +16,8 @@ VistaType helps prepare documents in large print for readers with low vision. Th
 |---|---|
 | [`LibreOffice/`](LibreOffice/) | Native LibreOffice Writer extension, Python/UNO conversion code, toolbar and dialogs, tests, templates, build scripts, and user/developer documentation. |
 | [`word/`](word/) | Original Microsoft Word/VBA project, including source, forms, ribbon, template, `.dotm`, installer, and build tools. The Word version builds from this folder. |
-| [`OpenOffice/`](OpenOffice/) | Experimental Apache OpenOffice version (Python 2.7), with its own [user guide](OpenOffice/OpenOffice-Users-Guide.odt). |
-| [`GoogleDoc/`](GoogleDoc/) | Separate native Google Docs Workspace add-on (Apps Script), with its own [README](GoogleDoc/README.md), [user guide](GoogleDoc/docs/user-guide.md), [porting matrix](GoogleDoc/docs/porting-matrix.md), manifest, tests, and generated companion documents. |
+| [`OpenOffice/`](OpenOffice/) | Separate experimental Apache OpenOffice Writer extension (Python 2.7-compatible port), with its own package, template, tests, build process, and [complete user guide](OpenOffice/Python27Version/docs/user-guide.md). |
+| [`GoogleDoc/`](GoogleDoc/) | Separate native Google Docs Workspace add-on (Apps Script), with its own manifest, deployment process, tests, release assets, [platform overview](GoogleDoc/README.md), and [complete user guide](GoogleDoc/docs/user-guide.md). |
 
 The LibreOffice port is based closely on Jerry Whittaker's original VistaType LP implementation for Microsoft Word. The Word routines, page sizes, colors, and formatting rules remain an important behavioral reference. The Word product has been in production use since 2015 ([vistatypelp.org](https://vistatypelp.org/)); the LibreOffice port is newer and should be evaluated against the validation notes below.
 
