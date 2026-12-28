@@ -4,7 +4,7 @@ function onHomepage(e){
  var main=CardService.newCardSection().setHeader("Document preparation")
   .addWidget(CardService.newTextParagraph().setText("Work on a copy. Google Docs repaginates after font and margin changes; inspect the final document."))
   .addWidget(CardService.newTextInput().setFieldName("bodySize").setTitle("Body size (14–42 pt)").setValue("18"))
-  .addWidget(vtButton_("Prepare document","prepareDocument")).addWidget(vtButton_("Apply large-print styles","applyCustomLargePrint"))
+  .addWidget(vtButton_("Prepare document","prepareDocument")).addWidget(vtButton_("Apply large-print styles","applyCustomLargePrint")).addWidget(vtButton_("Set selected text size","setSelectedTextSize"))
   .addWidget(vtButton_("Normalize heading styles","normalizeHeadingStyles")).addWidget(vtButton_("Reset direct font sizes","resetDirectFontSizes"));
  var cleanup=CardService.newCardSection().setHeader("Text cleanup")
   .addWidget(vtButton_("Run all safe cleanup","cleanupAllText")).addWidget(vtButton_("Clean repeated spaces","cleanupSpacing")).addWidget(vtButton_("Convert tabs to spaces","cleanupTabs"))
@@ -32,7 +32,7 @@ function vtNotify_(s){return CardService.newActionResponseBuilder().setNotificat
 function vtRun_(label,fn){try{var r=fn();return vtNotify_(label+": "+r);}catch(err){return vtNotify_("VistaType: "+err.message);}}
 function vtInput_(e,k,d){try{var x=e.commonEventObject.formInputs[k];if(x.stringInputs&&x.stringInputs.value.length)return x.stringInputs.value[0];}catch(ignore){}try{if(e.formInput&&e.formInput[k]!==undefined)return e.formInput[k];}catch(ignore2){}return d;}
 function vtBody_(){var d=DocumentApp.getActiveDocument();if(!d)throw new Error("Open a Google Doc first.");return d.getBody();}
-function applyCustomLargePrint(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)return vtNotify_("Enter a size from 14 through 42 pt.");return vtRun_("Large-print formatting",function(){return vtApplyLargePrint_(s)+" text elements styled at "+s+" pt";});}
+function applyCustomLargePrint(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)return vtNotify_("Enter a size from 14 through 42 pt.");return vtRun_("Large-print formatting",function(){return vtApplyLargePrint_(s)+" text elements styled at "+s+" pt";});}\nfunction setSelectedTextSize(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)return vtNotify_("Enter a size from 14 through 42 pt.");return vtRun_("Selected text size",function(){return vtSetSelectedTextSize_(s);});}
 function prepareDocument(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)return vtNotify_("Enter a size from 14 through 42 pt.");return vtRun_("Document preparation",function(){var a=vtApplyLargePrint_(s),b=vtCleanupAll_(),c=vtBandTables_("yellow");return s+" pt; "+a+" text elements styled; "+b+" cleanup rules applied; "+c+" tables banded";});}
 function cleanupAllText(e){return vtRun_("Cleanup rules applied",vtCleanupAll_);}function cleanupSpacing(e){return vtRun_("Spacing rules applied",vtCleanupSpacing_);}function cleanupTabs(e){return vtRun_("Tab normalization rules applied",vtCleanupTabs_);}function cleanupTypography(e){return vtRun_("Typography rules applied",vtCleanupTypography_);}
 function removeEmptyParagraphs(e){return vtRun_("Empty paragraphs removed",vtRemoveEmptyParagraphs_);}
