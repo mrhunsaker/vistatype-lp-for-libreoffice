@@ -159,8 +159,8 @@ The Google Docs port is an **active native Apps Script implementation in progres
 
 - Large-print body sizing and semantic heading styles.
 - Conservative whitespace and typography cleanup. Default cleanup preserves intentional blank paragraphs and tab stops; removal of blank paragraphs and tab-to-space conversion are explicit actions.
-- Hyperlink handling, white-text visibility, and paragraph/heading normalization.
-- Table banding, header styling, empty-cell fill, rectangular table-to-text conversion, and first-table transpose.
+- Hyperlink handling (including clickable URL display), selection-aware text sizing, white-text visibility, and paragraph/heading normalization.
+- Table banding, header styling, empty-cell fill, non-destructive table integrity reporting, rectangular table-to-text conversion, and first-table transpose.
 - Inline image resizing and alt-description captions; top-level list materialization.
 - Letter margin presets, page breaks before Heading 1, contents cleanup, and publisher `$pg` marker tools.
 - A structural compatibility report for nested/ragged tables, inline images without alt descriptions, and header/footer sections.
