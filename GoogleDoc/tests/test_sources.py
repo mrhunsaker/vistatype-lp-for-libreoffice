@@ -91,6 +91,7 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_destructive_table_conversions_preflight_and_rollback(self):
         tables = (ROOT / "modules" / "tables.gs").read_text(encoding="utf-8")
         self.assertIn("vtTableTextMatrix_(table)", tables)
+        self.assertIn("vtTableCellUnsupportedContent_(cell)", tables)
         self.assertIn("Preflight every eligible table before replacing any table", tables)
         self.assertIn("vtReplaceFirstTableWithParagraphs_(source,lines)", tables)
         self.assertIn("source.body.removeChild(replacement)", tables)
