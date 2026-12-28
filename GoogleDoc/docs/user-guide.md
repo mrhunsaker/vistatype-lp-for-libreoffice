@@ -72,8 +72,9 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Convert list items to plain text:** replaces top-level list items with paragraphs containing their visible bullet or numbering glyphs (including sequential Arabic, Latin, and Roman numbering) and retains exposed indentation. This removes native list semantics; use only when materialized text is required.
 
 ### Page layout and graphics
-- **US Letter margin presets:** set all body margins to 1 inch, 0.75 inch, or 0.5 inch.
-- **Insert page breaks before Heading 1:** inserts a page break before each top-level Heading 1 paragraph. Review the result and remove any unwanted breaks. The Apps Script DocumentApp interface used by this add-on cannot reliably change paper size or create mirrored/bound-book margins. Tablet page-size presets are not included.
+- **US Letter page presets:** set the actual page dimensions to US Letter (8.5 × 11 inches) and all four margins to 1 inch, 0.75 inch, or 0.5 inch. These presets use the Advanced Google Docs API; they are separate from **Prepare document**, which changes margins only.
+- **US Letter landscape / iPad 11-inch portrait / iPad 11-inch landscape:** set landscape US Letter or the current iPad 11-inch physical screen dimensions, with the matching preset margins. Other tablet sizes are not yet included; mirrored/bound-book margins are not supported.
+- **Insert page breaks before Heading 1:** inserts a page break before each top-level Heading 1 paragraph. Review the result and remove any unwanted breaks.
 - **Set all sections to 2 page columns / 3 page columns / Restore 1 page column:** uses the Advanced Google Docs API to set actual section column properties across all sections in the first document tab. Google Docs supports up to three columns. This changes page layout; it is not the same as the table-reflow actions, which create tables.
 - **Resize oversized images:** scales inline images wider than the preset content width down proportionally. It does not enlarge small images or resize floating drawings.
 - **Insert captions from image descriptions:** adds the image's alt description as a centered caption paragraph. Review placement, especially for images in tables or multi-image paragraphs.
@@ -89,12 +90,12 @@ The report counts body paragraphs, list items, text elements, tables, nested and
 
 ## Known limitations compared with LibreOffice
 Google Docs does not expose every UNO capability through Apps Script DocumentApp. This edition does not currently implement:
-- Paper-size changes, mirrored margins, tablet/iPad presets, page-color/display modes, or tab-stop presets.
+- Mirrored/bound margins, page-color/display modes, tab-stop presets, and tablet presets beyond the iPad 11-inch portrait/landscape options.
 - Reliable keep-with-next / keep-lines-together controls, section-break conversion, or automatic page-number/pagination detection.
 - Floating image/text-box conversion, automatic text-frame extraction, or advanced image anchoring.
 - Writer-specific table workflows not currently reproduced: row-only table-to-list conversion with image-aware list grouping; row-and-column-header conversion that prefixes values with header labels and applies distinct first-column formatting; exact transcriber-note insertion and conditional empty-cell disclosures; table-cell keep-with-next grouping; configurable header case/color; border-weight scaling; and image-aware cell styling. Repeating table headers are now available through the Docs API, but that does not reproduce the full Writer table workflow.
 - Table operations that replace structures use text-only rectangular top-level tables. Table-to-column-text, row-text, header-labeled conversion, transpose, and two-/three-column reflow reject ragged structures and cells containing nested tables, inline images, drawings, hyperlinks, or unsupported embedded elements. Accessible-text conversion preflights all eligible tables before making any replacement. Replacement operations roll back newly inserted content if the source table cannot be removed. These safeguards reduce partial-loss risks but do not preserve cell formatting, object anchors, embedded content, or nested-table structure; run them on a duplicate.
-- Page columns are implemented through Docs API section styling, separately from table reflow. The current actions change all sections in the first document tab; they do not insert or reorganize section breaks. Page-size changes and mirrored/bound margin presets remain unavailable.
+- Page columns are implemented through Docs API section styling, separately from table reflow. The current actions change all sections in the first document tab; they do not insert or reorganize section breaks. Page-size presets apply to the first document tab; mirrored/bound margin presets remain unavailable.
 - Complete Writer hyperlink-formatting parity, small-caps conversion, italic-to-dashed-underline conversion, ABBYY-specific style repair, or all [legacy Word/Writer artifact cleanup](https://vistatypelp.org/). The add-on can display linked addresses as plain text or clickable URL text, but does not reproduce every Writer hyperlink mode. White-text cleanup is available for text runs explicitly colored pure white.
 - Automatic template attachment, hidden page-number fields, or Word/LibreOffice compatibility repair.
 
