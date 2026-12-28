@@ -420,3 +420,21 @@ An experimental port for Apache OpenOffice 4.1 is in the OpenOffice/Python27Vers
 # What has been tested
 
 Automated tests run every command on a sample document with LibreOffice 24.2 on Linux. They show that commands run, not that every result is correct. The toolbar was checked on screen for the Text cleanup dialog only. An earlier version passed its tests on LibreOffice 26.8; the font change and the toolbar have not been tested there. Windows has not been tested.
+
+
+## Full document conversion workflow
+
+```mermaid
+flowchart TD
+ A[Open source document] --> B[Save As working copy]
+ B --> C[Review source structure and print-page markers]
+ C --> D[Set page geometry if needed]
+ D --> E[Choose target large-print size]
+ E --> F[Run Do everything or selected commands]
+ F --> G[Inspect headings, paragraphs, tables and graphics]
+ G --> H{Any layout or content issues?}
+ H -->|Yes| I[Use targeted cleanup or formatting tools]
+ I --> G
+ H -->|No| J[Save and export PDF]
+ J --> K[Review at intended print size]
+```
