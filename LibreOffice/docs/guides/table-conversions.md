@@ -113,3 +113,25 @@ The pure helpers are preparation stages, not complete workflows. A caller must n
 - Prefer destination-first replacement with rollback where possible.
 - Keep source content available until the replacement is populated.
 - Report text-only conversion limitations to callers.
+
+
+## Conversion selection and safety flow
+
+```mermaid
+flowchart TD
+ A[Select source table] --> B[Inspect dimensions and embedded content]
+ B --> C{Rectangular and supported structure?}
+ C -->|No| X[Stop and preserve source]
+ C -->|Yes| D{Intended transformation?}
+ D -->|Row-only list| E[R-only workflow]
+ D -->|No header| F[No-header list workflow]
+ D -->|Row and column header| G[Header-prefixed list workflow]
+ D -->|Transpose| H[Transpose workflow]
+ E --> I[Preserve images, paragraph styles and grouping]
+ F --> I
+ G --> I
+ H --> I
+ I --> J[Build destination before removing source]
+ J --> K[Add required note and formatting]
+ K --> L[Compare result with original]
+```
