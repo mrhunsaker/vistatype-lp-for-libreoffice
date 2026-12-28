@@ -940,6 +940,29 @@ run("Docs API appends footer text to an existing footer without creating a dupli
 });
 
 
+run("Docs API removes all document headers and footers in the first tab", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-remove-hf" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      headers: { "header-a": { content: [] }, "header-b": { content: [] } },
+      footers: { "footer-a": { content: [] } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtDeleteAllHeadersFooters_(), "removed 2 header(s) and 1 footer(s) from the first document tab");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests)), [
+    { deleteHeader: { headerId: "header-a" } },
+    { deleteHeader: { headerId: "header-b" } },
+    { deleteFooter: { footerId: "footer-a" } }
+  ]);
+  activeDocsApiResource.tabs[0].documentTab.headers = {};
+  activeDocsApiResource.tabs[0].documentTab.footers = {};
+  activeDocsApiRequests = [];
+  assert.equal(context.vtDeleteAllHeadersFooters_(), "no headers or footers to remove");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
 run("Docs API creates a distinct header for the requested section", () => {
   activeDocsApiResource = { tabs: [{
     tabProperties: { tabId: "tab-section-hf" },
