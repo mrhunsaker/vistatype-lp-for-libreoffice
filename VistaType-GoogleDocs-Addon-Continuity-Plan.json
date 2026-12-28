@@ -19,10 +19,10 @@
     "base_branch": "main",
     "main_commit": "1f453c4c9361fa0c98086b69219a5873cfdbe938",
     "working_branch": "feat/google-docs-template-parity",
-    "working_branch_state": "Based on current main; implementation branch is clean after the latest commit, with PR #22 open for review.",
+    "working_branch_state": "Based on current main; PR #22 is open and mergeable. Do not merge without user approval.",
     "pull_request_created_for_this_task": true,
-    "implementation_status": "Template parity implementation committed; Google Docs CI is running; artifact inspection and broader command parity audit remain.",
-    "working_branch_head": "213c8b80fe9e6d616098f66b43f30c16cc9acb73",
+    "implementation_status": "Template parity, all tablet page presets, header/footer removal, and source-derived command inventory implemented. Google Docs CI passed. Live Google Workspace validation and further feature parity work remain.",
+    "working_branch_head": "bc5abe00ee9d109d4cbc1ba876a87f1f7304a280",
     "pull_request_number": 22
   },
   "existing_google_docs_files": [
@@ -134,11 +134,12 @@
         "Generation remains deterministic and compatible with repository dependencies.",
         "Unsupported behavior is documented rather than silently approximated."
       ],
-      "status": "implemented_pending_validation",
+      "status": "implemented_and_ci_passed",
       "notes": [
-        "Updated GoogleDoc/tools/build_assets.py in place.",
-        "Added title page, 18 pt body styles, heading hierarchy, list styles, yellow/white banded table with repeating header row, image placeholder/caption, and static header/footer branding.",
-        "Dynamic page numbering is not embedded; documentation instructs users to add it after conversion if needed."
+        "Upgraded GoogleDoc/tools/build_assets.py in place to an 18 pt Atkinson Hyperlegible Next baseline.",
+        "Aligned heading sizes/colors, 1.2 line spacing, 8 pt after paragraphs, US Letter geometry, and 0.75-inch margins.",
+        "Added list styles, yellow/white banded table with repeating first row, 16 pt table header and 18 pt table body, image placeholder/caption, and static header/footer branding.",
+        "Generated DOCX artifact was inspected; OOXML formatting values were verified and PDF rendering was visually checked."
       ]
     },
     {
@@ -153,9 +154,10 @@
         "Tests verify the key formatting contract.",
         "Report failures precisely; do not claim unverified success."
       ],
-      "status": "tests_added_pending_ci",
+      "status": "implemented_and_ci_passed",
       "notes": [
-        "Expanded GoogleDoc/tests/test_build_assets.py to verify body typography, heading sizes/colors, line spacing, paragraph spacing, page geometry, table fills, repeating header metadata, list styles, captions, and header/footer content."
+        "DOCX tests verify body typography, heading sizes/colors, paragraph spacing, margins, table shading, repeating header metadata, table header/body sizes, lists, captions, and header/footer content.",
+        "Google Docs CI passed; the latest runtime and source checks include tablet page presets and header/footer removal."
       ]
     },
     {
@@ -170,6 +172,13 @@
       "acceptance_criteria": [
         "Parity matrix is accurate and source-grounded.",
         "Each gap has a concise explanation."
+      ],
+      "status": "completed_initial_inventory",
+      "notes": [
+        "Extracted and compared the LibreOffice and OpenOffice g_exportedScripts lists: 191 entries each, identical names.",
+        "Verified 62 unique Google Docs side-panel actions and confirmed each action has a handler.",
+        "Added GoogleDoc/docs/command-parity-audit.json with per-macro status, mapped Google action, and parity notes.",
+        "Current per-macro classifications: 44 implemented equivalents, 94 partial equivalents, 39 not implemented, and 14 platform-limited."
       ]
     },
     {
@@ -185,6 +194,12 @@
         "New features integrate with the existing add-on.",
         "No duplicate/conflicting commands are introduced.",
         "New behavior is tested."
+      ],
+      "status": "partially_implemented",
+      "notes": [
+        "Added all ten tablet form factors in portrait and landscape using Google Docs updateDocumentStyle and a side-panel dropdown.",
+        "Added a Docs API action to remove all header/footer segments in the first document tab.",
+        "Further high-value missing commands remain for subsequent passes."
       ]
     },
     {
@@ -199,9 +214,10 @@
         "Documentation matches actual implementation.",
         "Platform gaps and manual steps are explicit."
       ],
-      "status": "partially_updated",
+      "status": "updated",
       "notes": [
-        "Updated GoogleDoc/README.md, docs/user-guide.md, docs/porting-matrix.md, and CHANGELOG.md with the template formatting contract and Google Docs import limitations."
+        "Updated GoogleDoc/README.md, docs/user-guide.md, docs/porting-matrix.md, and CHANGELOG.md.",
+        "Added the machine-readable 191-command parity audit at GoogleDoc/docs/command-parity-audit.json."
       ]
     },
     {
@@ -217,15 +233,21 @@
       "acceptance_criteria": [
         "Report completed work, test outcomes, remaining gaps, and live Workspace validation still required.",
         "No unauthorized merge occurs."
+      ],
+      "status": "pr_open_ci_passed",
+      "notes": [
+        "PR #22 is open and mergeable; no merge has been performed.",
+        "Google Docs CI passed for template generation, Apps Script syntax/manifest, mocked runtime tests, source integrity, and documentation asset tests.",
+        "Live Google Workspace import and visual validation remain outstanding."
       ]
     }
   ],
   "immediate_next_actions": [
-    "Complete Google Docs CI for PR #22 and fix any failures.",
-    "Inspect the generated DOCX artifact and validate the resulting OOXML formatting.",
-    "Continue the command-by-command LibreOffice/OpenOffice versus Google Docs feature parity audit.",
-    "Implement and test high-value missing Google Docs-native operations.",
-    "Update this continuity JSON as branch, commits, test results, and PR status change."
+    "Continue implementing high-value commands from GoogleDoc/docs/command-parity-audit.json that have reliable Google Docs API equivalents.",
+    "Prioritize paragraph pagination controls, document header/footer and page-layout utilities, table/list parity gaps, and cleanup rules that can be safely ported.",
+    "For each added action, add mocked Docs API/runtime tests, update the command parity JSON, user guide, porting matrix, README, and changelog.",
+    "Run Google Docs CI after each coherent implementation batch.",
+    "Validate the template and API actions in a live Google Workspace test document before production distribution."
   ],
   "related_pull_requests_last_known": [
     {
@@ -255,36 +277,30 @@
   ],
   "session_handoff": {
     "completed": [
-      "High-level audit of the existing GoogleDoc folder.",
-      "Confirmed substantial existing add-on implementation should be extended, not rebuilt.",
-      "Inspected the Google DOCX generator and LibreOffice/OpenOffice template builder references.",
-      "Upgraded the Google DOCX generator to the 18 pt add-on baseline and matching heading/page/table/list/caption/header/footer styles.",
-      "Added focused DOCX formatting tests and updated Google Docs template documentation."
+      "High-level audit of existing GoogleDoc folder; confirmed extension in place, no rebuild.",
+      "Inspected Google, LibreOffice, and OpenOffice template generator/reference files.",
+      "Upgraded Google DOCX starter-template generator to 18 pt baseline and matching large-print typography/layout/table/list/caption/header/footer formatting.",
+      "Added and passed focused template formatting tests; inspected generated artifact and PDF rendering.",
+      "Added all ten tablet form factors in portrait and landscape to the Google Docs page preset dropdown.",
+      "Added Docs API removal of all header/footer segments in the first tab.",
+      "Audited all 191 LibreOffice/OpenOffice exported macro entry points against 62 Google Docs UI actions and added machine-readable parity audit.",
+      "Updated Google Docs documentation and project-root continuity JSON."
     ],
     "not_completed": [
-      "CI execution and inspection of the generated DOCX artifact.",
-      "Full source-by-source command parity audit.",
-      "Implementation of further missing add-on actions.",
-      "Live Google Docs Workspace validation."
+      "Full implementation of all remaining not-implemented and partial parity commands.",
+      "Live Google Workspace import/visual validation of the generated DOCX template.",
+      "Live validation of all tablet page-size presets and header/footer deletion against representative documents."
     ],
-    "resume_instruction": "Check PR #22 and its Google Docs CI run first. Inspect the generated DOCX artifact after CI succeeds. Then continue the full feature parity audit; do not rebuild the add-on or repeat the completed template audit."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. The template work, tablet presets, header/footer removal, and command inventory are implemented and Google Docs CI has passed. Continue from the audit's not_implemented/partial entries; do not rebuild the add-on or repeat the completed template audit. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
       "date": "2026-12-28",
       "branch": "feat/google-docs-template-parity",
-      "commit": "213c8b80fe9e6d616098f66b43f30c16cc9acb73",
-      "summary": "Upgraded Google Docs starter-template generator and formatting tests; documented template parity and conversion boundaries.",
-      "files": [
-        "GoogleDoc/tools/build_assets.py",
-        "GoogleDoc/tests/test_build_assets.py",
-        "GoogleDoc/README.md",
-        "GoogleDoc/docs/porting-matrix.md",
-        "GoogleDoc/docs/user-guide.md",
-        "GoogleDoc/CHANGELOG.md"
-      ],
-      "validation": "Google Docs CI run 52400939347 is in progress; no pass/fail result claimed yet.",
-      "pull_request": "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/pull/22"
+      "commit": "bc5abe00ee9d109d4cbc1ba876a87f1f7304a280",
+      "pull_request": "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/pull/22",
+      "summary": "Template parity, tablet page presets, header/footer removal, 191-command parity audit, and documentation updates.",
+      "validation": "Google Docs CI passed. Generated DOCX OOXML inspected and PDF rendering checked. Live Workspace validation remains outstanding."
     },
     {
       "date": "2026-12-28",
