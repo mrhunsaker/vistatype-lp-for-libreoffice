@@ -1,6 +1,12 @@
 # Google Docs add-on changelog
 
-## Unreleased — Google Docs section-specific header/footer parity
+## Unreleased — Google Docs Advanced Docs API table border formatting
+
+- Added a first-table border-width action that applies a configurable 0.5–3 pt solid-black border to all four edges of every cell using `updateTableCellStyle`.
+- Added mocked coverage for the tab-aware table location, border color/width/dash style and field mask, invalid widths, and missing-table no-op behavior.
+- Documented that this is first-table uniform border formatting, not Writer's document-wide border-weight scaling.
+
+## Previous — Google Docs section-specific header/footer parity
 
 - Added Docs API actions to append static text to a selected section's own default header or footer. The section number is 1-based; the first section uses the document-level default segment, while later sections use the section break location to create or reuse a distinct segment.
 - Added mocked tests for section-specific segment creation, existing-segment reuse, tab-aware section locations, invalid section numbers, and pageless-document rejection.
