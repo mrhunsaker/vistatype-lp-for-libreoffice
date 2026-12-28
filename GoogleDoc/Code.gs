@@ -112,5 +112,6 @@ function docsBandTableRows(e){return vtRun_("Table row banding",vtBandFirstTable
 
 function docsDistributeTableColumns(e){return vtRun_("Table column widths",vtDistributeFirstTableColumnsEvenly_);}
 function docsSetTableBorderWidth(e){return vtRun_("Table border width",function(){return vtSetFirstTableBorderWidth_(vtInput_(e,"tableBorderWidth",""));});}
+function docsSetAllTableBorderWidths(e){return vtRun_("All table border widths",function(){return vtSetAllTableBorderWidths_(vtInput_(e,"tableBorderWidth",""));});}
 function docsKeepTableRowsTogether(e){return vtRun_("Table row pagination",function(){return vtSetFirstTableRowsPreventOverflow_(true);});}
 function docsAllowTableRowsToSplit(e){return vtRun_("Table row pagination",function(){return vtSetFirstTableRowsPreventOverflow_(false);});}
