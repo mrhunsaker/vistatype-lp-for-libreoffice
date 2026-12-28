@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
-const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", LIST_ITEM: "LIST_ITEM", TABLE_OF_CONTENTS: "TABLE_OF_CONTENTS", INLINE_IMAGE: "INLINE_IMAGE" };
+const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABLE", TABLE_CELL: "TABLE_CELL", LIST_ITEM: "LIST_ITEM", TABLE_OF_CONTENTS: "TABLE_OF_CONTENTS", INLINE_IMAGE: "INLINE_IMAGE", INLINE_DRAWING: "INLINE_DRAWING", UNSUPPORTED: "UNSUPPORTED" };
 
 class Text {
   constructor(value) { this.value = value; }
@@ -98,12 +98,13 @@ class Body {
 let activeBody;
 let activeHeader = null;
 let activeFooter = null;
+let activeFootnotes = [];
 const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getBody: () => activeBody, getHeader: () => activeHeader, getFooter: () => activeFooter })
+    getActiveDocument: () => ({ getBody: () => activeBody, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
   console,
   isFinite,
@@ -130,13 +131,18 @@ run("compatibility report identifies nested and ragged tables and header/footer 
   const cell = outer.getRow(0).getCell(0);
   cell.children.push(new Table([["Nested"]], cell));
   activeBody.children.push({ getType: () => types.INLINE_IMAGE, asInlineImage: () => ({ getAltDescription: () => "" }) });
+  activeBody.children.push({ getType: () => types.INLINE_DRAWING });
+  activeBody.children.push({ getType: () => types.UNSUPPORTED });
   activeHeader = {};
   activeFooter = null;
+  activeFootnotes = [{}, {}];
   const report = context.vtCompatibilityReport_();
   assert.match(report, /3 tables \(1 nested; 1 ragged\)/);
   assert.match(report, /1 inline images \(1 without alt descriptions\)/);
+  assert.match(report, /1 inline drawings, 2 footnotes, 1 unsupported elements/);
   assert.match(report, /1 header section\(s\), 0 footer section\(s\)/);
   activeHeader = null;
+  activeFootnotes = [];
 });
 
 run("safe spacing cleanup preserves tab stops while normalizing spaces and nonbreaking spaces", () => {
