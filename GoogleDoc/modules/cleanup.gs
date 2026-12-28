@@ -1,5 +1,7 @@
 function vtReplace_(body,pairs){pairs.forEach(function(x){body.replaceText(x[0],x[1]);});return pairs.length;}
-function vtCleanupSpacing_(){return vtReplace_(vtBody_(),[["[\\t ]{2,}"," "],["^[\\t ]+",""],["[\\t ]+$",""],["[ ]+([,.;:!?])","$1"],["\\u200B",""],["\\u00A0"," "],["[\\t]+"," "]]);}
+function vtCleanupSpacing_(){return vtReplace_(vtBody_(),[["[ ]{2,}"," "],["^[ ]+",""],["[ ]+$",""],["[ ]+([,.;:!?])","$1"],["\\u200B",""],["\\u00A0"," "]]);}
+// Tab stops can carry layout meaning (especially in manually authored contents); convert only on request.
+function vtCleanupTabs_(){return vtReplace_(vtBody_(),[["\\t+"," "]]);}
 function vtCleanupTypography_(){return vtReplace_(vtBody_(),[["(^|[^0-9])1/2([^0-9]|$)","$1½$2"],["(^|[^0-9])1/4([^0-9]|$)","$1¼$2"],["(^|[^0-9])3/4([^0-9]|$)","$1¾$2"],["[.][.][.]","…"],["--","—"]]);}
 // Keep the default cleanup non-destructive: blank paragraphs can be intentional layout spacing.
 function vtCleanupAll_(){return vtCleanupSpacing_()+vtCleanupTypography_();}
