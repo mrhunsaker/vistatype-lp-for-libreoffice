@@ -63,6 +63,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Clear table cell backgrounds (white fill):** sets all table cell backgrounds to white. This removes visible banding on a white page but does not restore each cell's prior background or text color.
 - **Fill empty table cells:** places a space in empty cells so the cell is visibly retained.
 - **Remove blank lines before tables:** removes consecutive blank paragraphs immediately before each top-level table. It leaves nonblank paragraphs and content after tables unchanged.
+- **Clean simple table text:** normalizes rectangular top-level tables whose cells contain plain text: tabs and line breaks become spaces, repeated spaces collapse, and edge spaces are trimmed. Irregular rows, nested tables, links, images, and other non-text elements are skipped. Changed cells are rebuilt as plain text, so their rich character formatting may be flattened.
 - **Format table headers:** formats the first row as a colored, bold header.
 - **Format first-column row headers:** formats the first cell in each row as a colored, bold row header.
 - **Style first table header with high contrast:** uses the Docs API to apply a dark high-contrast background, white bold text, vertical centering, and cell padding to the first row of the first top-level table.
