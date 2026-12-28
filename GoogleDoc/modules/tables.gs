@@ -28,7 +28,7 @@ function vtTablesToAccessibleText_(){
   }
   var inserted=[];
   try{
-   for(var j=0;j<lines.length;j++)inserted.push(source.body.insertParagraph(source.index+j,lines[j]).setIndentStart(18).setSpacingAfter(6));
+   for(var j=0;j<lines.length;j++){var paragraph=source.body.insertParagraph(source.index+j,lines[j]);inserted.push(paragraph);paragraph.setIndentStart(18).setSpacingAfter(6);}
    source.body.removeChild(source.table);n++;
   }catch(err){
    for(var q=inserted.length-1;q>=0;q--){try{source.body.removeChild(inserted[q]);}catch(ignore){}}
@@ -140,7 +140,7 @@ function vtReflowTable_(requestedColumns){
 function vtReplaceFirstTableWithParagraphs_(source,lines){
  var inserted=[];
  try{
-  for(var i=0;i<lines.length;i++)inserted.push(source.body.insertParagraph(source.index+i,lines[i]).setSpacingAfter(6));
+  for(var i=0;i<lines.length;i++){var paragraph=source.body.insertParagraph(source.index+i,lines[i]);inserted.push(paragraph);paragraph.setSpacingAfter(6);}
   source.body.removeChild(source.table);
  }catch(err){
   for(var j=inserted.length-1;j>=0;j--){try{source.body.removeChild(inserted[j]);}catch(ignore){}}
