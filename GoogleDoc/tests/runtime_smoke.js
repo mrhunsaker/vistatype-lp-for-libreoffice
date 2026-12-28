@@ -12,6 +12,7 @@ class Text {
   getType() { return types.TEXT; }
   asText() { return this; }
   getText() { return this.value; }
+  setFontSize(start, end, size) { this.fontSizeRange = { start, end, size }; return this; }
   replaceText(pattern, replacement) {
     this.value = this.value.replace(new RegExp(pattern, "g"), replacement);
     return this;
@@ -96,6 +97,7 @@ class Body {
   getText() { return this.children.map(p => p.getText()).join("\n"); }
 }
 let activeBody;
+let activeSelection = null;
 let activeHeader = null;
 let activeFooter = null;
 let activeFootnotes = [];
@@ -104,7 +106,7 @@ const context = {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getBody: () => activeBody, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+    getActiveDocument: () => ({ getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
   console,
   isFinite,
@@ -530,4 +532,20 @@ run("table integrity report is non-destructive and counts ragged rows and empty 
   assert.match(report, /1 nested tables/);
   assert.match(report, /No content changed/);
   assert.equal(activeBody.getText(), before);
+});
+
+run("selected text sizing changes only the selected range", () => {
+  const text = new Text("abcdef");
+  activeSelection = {
+    getRangeElements: () => [{
+      getElement: () => text,
+      isPartial: () => true,
+      getStartOffset: () => 1,
+      getEndOffsetInclusive: () => 3
+    }]
+  };
+  assert.equal(context.vtSetSelectedTextSize_(24), "3 selected characters set to 24 pt");
+  assert.deepEqual(text.fontSizeRange, { start: 1, end: 3, size: 24 });
+  activeSelection = null;
+  assert.equal(context.vtSetSelectedTextSize_(18), "select text first; no content changed");
 });
