@@ -121,6 +121,15 @@ function vtAppendHeaderFooterText_(kind,text){
  return "text appended to the document "+kind;
 }
 
+function vtDeleteAllHeadersFooters_(){
+ var resource=vtDocsApiDocumentBody_(),headers=resource.headers||{},footers=resource.footers||{},requests=[];
+ Object.keys(headers).forEach(function(id){requests.push({deleteHeader:{headerId:id}});});
+ Object.keys(footers).forEach(function(id){requests.push({deleteFooter:{footerId:id}});});
+ if(!requests.length)return "no headers or footers to remove";
+ Docs.Documents.batchUpdate({requests:requests},resource.documentId);
+ return "removed "+Object.keys(headers).length+" header(s) and "+Object.keys(footers).length+" footer(s) from the first document tab";
+}
+
 function vtAppendSectionHeaderFooterText_(kind,sectionNumber,text){
  if(kind!=="header"&&kind!=="footer")throw new Error("Choose header or footer.");
  text=String(text||"").trim();
