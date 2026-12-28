@@ -13,7 +13,7 @@ function vtDocsApiDocumentBody_(){
   documentTab=tab.documentTab||null;body=documentTab?documentTab.body:null;
  }else{body=resource.body||null;documentTab={body:body,documentStyle:resource.documentStyle||null};}
  if(!body||!body.content||!body.content.length)throw new Error("The first document tab has no readable body content.");
- return {documentId:document.getId(),tabId:tabId,body:body,documentTab:documentTab};
+ return {documentId:document.getId(),tabId:tabId,body:body,documentTab:documentTab,headers:(documentTab&&documentTab.headers)||resource.headers||{},footers:(documentTab&&documentTab.footers)||resource.footers||{}};
 }
 function vtDocsApiFirstTableLocation_(){
  var resource=vtDocsApiDocumentBody_();
@@ -75,4 +75,95 @@ function vtSetPagePreset_(key){
  if(resource.tabId)update.tabId=resource.tabId;
  Docs.Documents.batchUpdate({requests:[{updateDocumentStyle:update}]},resource.documentId);
  return preset.label+" applied to the first document tab";
+}
+
+
+function vtAppendHeaderFooterText_(kind,text){
+ text=String(text||"").trim();
+ if(!text)throw new Error("Enter the text to add to the "+kind+".");
+ var resource=vtDocsApiDocumentBody_(),segments=kind==="header"?resource.headers:resource.footers;
+ var ids=Object.keys(segments||{}),segmentId=ids.length?ids[0]:null;
+ if(!segmentId){
+  var createRequest=kind==="header"?{createHeader:{type:"DEFAULT"}}:{createFooter:{type:"DEFAULT"}};
+  var created=Docs.Documents.batchUpdate({requests:[createRequest]},resource.documentId);
+  var reply=created&&created.replies&&created.replies[0];
+  segmentId=reply&&reply[kind==="header"?"createHeader":"createFooter"]&&reply[kind==="header"?"createHeader":"createFooter"][kind==="header"?"headerId":"footerId"];
+  if(!segmentId)throw new Error("Google Docs did not return the new "+kind+" segment ID.");
+ }
+ var end={segmentId:segmentId};
+ if(resource.tabId)end.tabId=resource.tabId;
+ Docs.Documents.batchUpdate({requests:[{insertText:{endOfSegmentLocation:end,text:text+"\n"}}]},resource.documentId);
+ return "text appended to the document "+kind;
+}
+function vtInsertSectionBreak_(sectionType){
+ if(sectionType!=="NEXT_PAGE"&&sectionType!=="CONTINUOUS")throw new Error("Choose a next-page or continuous section break.");
+ var resource=vtDocsApiDocumentBody_(),end={};
+ if(resource.tabId)end.tabId=resource.tabId;
+ Docs.Documents.batchUpdate({requests:[{insertSectionBreak:{endOfSegmentLocation:end,sectionType:sectionType}}]},resource.documentId);
+ return (sectionType==="NEXT_PAGE"?"next-page":"continuous")+" section break appended to the first document tab";
+}
+function vtFirstTableData_(){
+ var resource=vtDocsApiDocumentBody_();
+ for(var i=0;i<resource.body.content.length;i++){
+  var element=resource.body.content[i];
+  if(element.table&&typeof element.startIndex==="number"){
+   return {documentId:resource.documentId,tabId:resource.tabId,startIndex:element.startIndex,table:element.table};
+  }
+ }
+ return null;
+}
+function vtTableCellStyleRequest_(table,rowIndex,columnCount,style,fields){
+ var tableStart={index:table.startIndex};
+ if(table.tabId)tableStart.tabId=table.tabId;
+ return {updateTableCellStyle:{
+  tableRange:{tableCellLocation:{tableStartLocation:tableStart,rowIndex:rowIndex,columnIndex:0},rowSpan:1,columnSpan:columnCount},
+  tableCellStyle:style,fields:fields
+ }};
+}
+function vtFormatFirstTableHeaderApi_(){
+ var data=vtFirstTableData_();
+ if(!data)return "no top-level table found in the first document tab";
+ var rows=data.table.tableRows||[];
+ if(!rows.length)return "the first table has no rows";
+ var cells=rows[0].tableCells||[];
+ if(!cells.length)return "the first table header row has no cells";
+ var requests=[vtTableCellStyleRequest_(data,0,cells.length,{
+  backgroundColor:{color:{rgbColor:{red:0.25,green:0.20,blue:0.38}}},
+  paddingTop:{magnitude:6,unit:"PT"},paddingBottom:{magnitude:6,unit:"PT"},
+  paddingLeft:{magnitude:6,unit:"PT"},paddingRight:{magnitude:6,unit:"PT"},
+  contentAlignment:"MIDDLE"
+ },"backgroundColor,paddingTop,paddingBottom,paddingLeft,paddingRight,contentAlignment")];
+ for(var i=0;i<cells.length;i++){
+  var content=cells[i].content||[];
+  for(var j=0;j<content.length;j++){
+   var part=content[j];
+   if(typeof part.startIndex==="number"&&typeof part.endIndex==="number"&&part.endIndex>part.startIndex){
+    var range={startIndex:part.startIndex,endIndex:part.endIndex};
+    if(data.tabId)range.tabId=data.tabId;
+    requests.push({updateTextStyle:{range:range,textStyle:{bold:true,foregroundColor:{color:{rgbColor:{red:1,green:1,blue:1}}}},fields:"bold,foregroundColor"}});
+   }
+  }
+ }
+ Docs.Documents.batchUpdate({requests:requests},data.documentId);
+ return "first table header row styled with high-contrast fill, white bold text, and cell padding";
+}
+function vtBandFirstTableRowsApi_(){
+ var data=vtFirstTableData_();
+ if(!data)return "no top-level table found in the first document tab";
+ var rows=data.table.tableRows||[];
+ if(!rows.length)return "the first table has no rows";
+ var requests=[];
+ for(var i=0;i<rows.length;i++){
+  var cells=rows[i].tableCells||[];
+  if(!cells.length)continue;
+  var rgb=i===0?{red:0.25,green:0.20,blue:0.38}:(i%2===1?{red:1,green:0.95,blue:0.80}:{red:1,green:1,blue:1});
+  requests.push(vtTableCellStyleRequest_(data,i,cells.length,{
+   backgroundColor:{color:{rgbColor:rgb}},
+   paddingTop:{magnitude:4,unit:"PT"},paddingBottom:{magnitude:4,unit:"PT"},
+   paddingLeft:{magnitude:5,unit:"PT"},paddingRight:{magnitude:5,unit:"PT"}
+  },"backgroundColor,paddingTop,paddingBottom,paddingLeft,paddingRight"));
+ }
+ if(!requests.length)return "the first table has no formatable rows";
+ Docs.Documents.batchUpdate({requests:requests},data.documentId);
+ return rows.length+" table row(s) banded using Docs API cell styling";
 }
