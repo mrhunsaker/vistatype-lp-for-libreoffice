@@ -1,6 +1,7 @@
 # Google Docs add-on changelog
 
 ## Unreleased — Google Docs starter-template formatting parity
+- Added a preflighted simple-table text cleanup action for rectangular top-level plain-text tables; irregular, nested, linked, and embedded-content tables are skipped.
 - Added a table cleanup action that removes consecutive blank paragraphs immediately before each top-level table, with mocked coverage preserving nonblank paragraphs and following content.
 - Added a table-background clearing action that sets all table cells to white, with a clear note that it does not restore prior custom cell colors.
 - Added a Docs API action to apply a uniform 0.5–3 pt solid-black border to every top-level table in the first document tab, with mocked coverage for multiple tables, invalid widths, and no-table documents.
