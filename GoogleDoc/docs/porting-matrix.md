@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 47 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 50 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
@@ -13,7 +13,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | White text visibility | Implemented, basic | Converts pure white text runs to black. |
 | Heading and paragraph spacing | Partial | Built-in heading spacing and body line/paragraph spacing; no complete UNO parity. |
 | Character tracking, small caps, italics conversion | Deferred | DocumentApp has no direct equivalent for several Writer character properties. |
-| Page setup presets and columns | Partial | Margin presets plus true one-, two-, and three-column section layouts through the Advanced Docs API. No paper-size, mirrored margin, or device-specific page geometry presets; column changes apply across all sections in the first tab. |
+| Page setup presets and columns | Partial | US Letter portrait/landscape and iPad 11-inch portrait/landscape page-size presets with margins, plus true one-, two-, and three-column section layouts through the Advanced Docs API. Other tablet sizes and mirrored/bound margins are not implemented; column changes apply across all sections in the first tab. |
 | Headers, footers, page breaks, tab stops | Deferred / partial | Heading 1 page breaks use DocumentApp; table-header row pinning uses the Advanced Docs API. Header/footer generation and tab-stop presets remain deferred. |
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
 | Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis, plus a Docs API action to pin/unpin the first table header row for repetition across pages. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. |
@@ -25,7 +25,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |
 
 ## Planned follow-on work
-1. Add Advanced Docs API support for page size, inserting section breaks, headers/footers, and table-cell styling where the API supports it.
+1. Add Advanced Docs API support for additional page presets, inserting section breaks, headers/footers, and table-cell styling where the API supports it.
 2. Add fixture-based integration tests against representative Docs documents, including nested/merged tables and inline images.
 3. Add document-level undo/confirmation safeguards and broaden fixture-based integration coverage.
 4. Implement accessible list and table transformations with preservation tests.
