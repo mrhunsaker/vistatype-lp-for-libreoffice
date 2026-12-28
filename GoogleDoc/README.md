@@ -85,3 +85,7 @@ The Advanced Docs API actions can append static text to a selected section's def
 
 
 The Advanced Docs API also supports setting a uniform 0.5–3 pt solid-black border width on every cell edge in the first top-level table. This is intentionally narrower than Writer's document-wide border-weight scaling; see the [Google Docs porting matrix](docs/porting-matrix.md).
+
+
+### Starter-template formatting
+The generated Google Docs starter template now uses the add-on's default **18 pt Atkinson Hyperlegible Next** body style, 1.2 line spacing, 8 pt paragraph-after spacing, and US Letter pages with 0.75-inch margins. Its title and heading sizes/colors follow the Google Docs add-on's large-print hierarchy. It includes styled lists, a yellow/white banded table with a repeating header row, an image placeholder and caption, and static branding in the header/footer. Dynamic page-number fields are not embedded; add them in Google Docs after conversion if required. Google Docs font availability and pagination must be checked in the target Workspace account.
