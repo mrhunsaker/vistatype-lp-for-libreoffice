@@ -51,3 +51,17 @@ The steps above build the LibreOffice extension. For OpenOffice, see [Apache Ope
 ## Tagged releases
 
 Push a version tag after updating the version in `extension/description.xml`. The release workflow installs LibreOffice, UNO and pandoc, regenerates each suite's template and guide, runs the LibreOffice live/unit tests and OpenOffice Python 2.7 tests, then publishes separate archives. Each archive contains the suite extension, its template, a suite-specific `README.txt`, the matching user guide and the license. The final job checks the actual guide filename and every required archive member before publishing.
+
+
+## Extension packaging pipeline
+
+```mermaid
+flowchart TD
+ A[Clone repository] --> B[Enter LibreOffice directory]
+ B --> C[Run extension build script]
+ C --> D[Collect metadata and Python package]
+ D --> E[Assemble OXT archive]
+ E --> F[Write built-extension/vistatype-lp.oxt]
+ F --> G[Install in matching LibreOffice runtime]
+ G --> H[Restart Writer and verify toolbar]
+```
