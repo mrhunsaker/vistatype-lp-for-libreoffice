@@ -1065,6 +1065,44 @@ run("page-only Docs API actions reject pageless documents before issuing request
 });
 
 
+
+run("Docs API applies a configurable solid border width to every first-table cell edge", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-borders" },
+    documentTab: { body: { content: [{
+      startIndex: 6, endIndex: 32, table: { columns: 2, tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ content: [] }, { content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetFirstTableBorderWidth_(1.5), "first table cell borders set to 1.5 pt solid black");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateTableCellStyle: {
+      tableStartLocation: { index: 6, tabId: "tab-borders" },
+      tableCellStyle: {
+        borderRight: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderLeft: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderBottom: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderTop: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" }
+      },
+      fields: "borderRight,borderLeft,borderBottom,borderTop"
+    }
+  });
+});
+
+run("Docs API rejects out-of-range table border widths without mutation", () => {
+  activeDocsApiResource = { body: { content: [{ startIndex: 1, endIndex: 12, table: { columns: 1, tableRows: [{ tableCells: [{}] }] } }] } };
+  activeDocsApiRequests = [];
+  assert.throws(() => context.vtSetFirstTableBorderWidth_(0.25), /0.5 through 3 pt/);
+  assert.throws(() => context.vtSetFirstTableBorderWidth_(3.5), /0.5 through 3 pt/);
+  assert.equal(activeDocsApiRequests.length, 0);
+  activeDocsApiResource = { body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] } };
+  assert.equal(context.vtSetFirstTableBorderWidth_(1), "no top-level table found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
 run("Docs API distributes first-table columns evenly", () => {
   activeDocsApiResource = { tabs: [{
     tabProperties: { tabId: "tab-columns" },
