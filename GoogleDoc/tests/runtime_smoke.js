@@ -199,8 +199,8 @@ run("explicit empty paragraph cleanup preserves nonempty content and one remaini
   assert.equal(context.vtRemoveEmptyParagraphs_(), 0);
 });
 run("page marker validation counts markers and flags missing numeric values", () => {
-  activeBody = new Body(["Reference $pg 12", "Missing $pg", "Another $pg 3"]);
-  assert.equal(context.vtValidatePageTags_(), "3 markers; 1 missing numeric values");
+  activeBody = new Body(["Reference $pg 12", "Missing $pg", "Another $pg 3", "Invalid $pg 12345"]);
+  assert.equal(context.vtValidatePageTags_(), "4 markers; 2 missing or invalid numeric values");
 });
 
 run("first-column header formatting skips zero-cell rows", () => {
