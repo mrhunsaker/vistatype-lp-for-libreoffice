@@ -46,3 +46,8 @@ that file name, and a renamed install gives `KeyError: 'vistatype-lp.oxt'`.
 ## Apache OpenOffice
 
 The steps above build the LibreOffice extension. For OpenOffice, see [Apache OpenOffice](openoffice.md).
+
+
+## Tagged releases
+
+Push a version tag after updating the version in `extension/description.xml`. The release workflow installs LibreOffice, UNO and pandoc, regenerates each suite's template and guide, runs the LibreOffice live/unit tests and OpenOffice Python 2.7 tests, then publishes separate archives. Each archive contains the suite extension, its template, a suite-specific `README.txt`, the matching user guide and the license. The final job checks the actual guide filename and every required archive member before publishing.
