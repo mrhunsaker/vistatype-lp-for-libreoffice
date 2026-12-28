@@ -1,0 +1,14 @@
+# Google Docs add-on changelog
+
+## 2026-12-28 — Safety and structural audit expansion
+
+- Default document preparation no longer removes blank paragraphs; they can be intentional vertical spacing. A separate manual action exposes that destructive cleanup.
+- Default spacing cleanup preserves tab stops. Converting tabs to spaces is now a separate explicit action because tabs can align manually authored contents.
+- The structural compatibility report now flags nested and ragged tables, inline images without alt descriptions, and existing header/footer sections. Pagination, floating drawings, and text boxes remain manual review items.
+- Publisher page-marker validation flags missing values and numbers outside the supported 1–4 digit range.
+- Preparation rejects invalid body sizes instead of silently substituting 18 pt.
+- The release workflow is based on the current LibreOffice/OpenOffice packaging pipeline and includes the Google Docs source archive, PDF guide, and DOCX starter template.
+
+## Validation boundary
+
+The automated checks use Node syntax validation, a mocked Apps Script runtime, Python source-integrity tests, and generated DOCX asset tests. They do not constitute live Google Workspace or Google Docs document validation. The add-on remains an in-progress port; test deployments must be exercised with representative documents before production distribution.
