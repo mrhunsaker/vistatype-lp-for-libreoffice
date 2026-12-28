@@ -106,6 +106,7 @@ class SourceIntegrityTests(unittest.TestCase):
         for path in [
             "CODE_OF_CONDUCT.md",
             "CONTRIBUTING.md",
+            "GOVERNANCE.md",
             "SECURITY.md",
             "SUPPORT.md",
             ".github/PULL_REQUEST_TEMPLATE.md",
