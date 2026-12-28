@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 40 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice toolbars expose 191 command entry points; the Google Docs side panel currently exposes 42 actions, several of which combine multiple operations. Coverage is therefore intentionally partial. “Implemented” means a limited Google Docs-native equivalent exists; it does not imply identical Writer behavior.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
@@ -17,7 +17,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Headers, footers, page breaks, tab stops | Deferred | Some operations require Docs API requests or manual review. |
 | Graphics resize and descriptions | Partial | Inline image resize and alt-description caption insertion; floating drawings/text frames unsupported. |
 | Table banding and header formatting | Implemented, basic | Row backgrounds and first-row/first-column emphasis. A non-destructive integrity report counts ragged rows, empty cells, nested tables, and empty rows/tables. |
-| Table conversion, transpose, fill cells, column reflow | Partial | Accessible-text conversion and transpose operate on rectangular top-level tables. New text-only conversion emits one paragraph per cell; two-/three-column reflow rebuilds a rectangular top-level table in row-major order. Ragged/merged tables and cells containing nested tables, images, or drawings are rejected by the new operations. Rich formatting and embedded objects are not preserved. |
+| Table conversion, transpose, fill cells, row conversion, column reflow | Partial | Accessible-text conversion, row-text conversion, column-header-labeled cell conversion, one-paragraph-per-cell conversion, and transpose operate on rectangular top-level tables. Two-/three-column reflow rebuilds a rectangular table in row-major order. Replacement conversions are text-only; ragged/merged tables and cells containing nested tables, images, and drawings are rejected. Rich formatting, image-aware grouping, native list styles, and transcriber notes are not preserved. |
 | List materialization | Partial | Top-level body list items become visible paragraphs with the source bullet variant or sequential Arabic, Latin, or Roman numbering; exposed indentation is retained. Native list semantics, list restart rules, and advanced numbering formats are not preserved. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
 | Publisher $pg references | Partial | Append, candidate scan, and syntax validation; values outside 1–4 digits are flagged. No reliable page mapping or automatic retagging. |
