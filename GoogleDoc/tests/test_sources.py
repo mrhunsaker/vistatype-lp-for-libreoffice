@@ -71,7 +71,8 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn('grep -Fxq "docs/porting-matrix.md"', workflow)
         self.assertIn('test -s "VistaType-Google-Docs-User-Guide.pdf"', workflow)
         self.assertIn('test -s "VistaType-Google-Docs-Template.docx"', workflow)
-        self.assertIn("LargePrintTemplate.ott", workflow)
+        self.assertIn("LargePrintTemplate_LO.ott", workflow)
+        self.assertIn("LargePrintTemplate_OO.ott", workflow)
         self.assertIn("OpenOffice/Python27Version/release/README.txt", workflow)
 
     def test_readme_describes_google_docs_status_and_deployment(self):
