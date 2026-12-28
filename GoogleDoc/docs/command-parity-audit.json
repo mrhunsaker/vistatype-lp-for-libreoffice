@@ -74,10 +74,10 @@
     ]
   },
   "status_counts": {
-    "implemented_equivalent": 97,
-    "partial_equivalent": 40,
+    "partial_equivalent": 97,
+    "implemented_equivalent": 43,
     "not_implemented": 40,
-    "platform_limited": 14
+    "platform_limited": 11
   },
   "status_definitions": {
     "implemented_equivalent": "A Google Docs action covers the same core user goal, though parameterization or platform behavior may differ.",
@@ -89,184 +89,184 @@
     {
       "source_macro": "PrepareDocument18pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument20pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument22pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument24pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument26pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument28pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument30pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument32pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument34pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument36pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument38pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument40pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "PrepareDocument42pt",
       "family": "Large-print preparation",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "prepareDocument",
-      "parity_note": "Google uses a validated 14–42 pt input instead of one macro per fixed size; Prepare document applies 0.75-inch margins, cleanup, and table banding."
+      "parity_note": "Google preparation sets 0.75-inch margins, applies styles, safe cleanup, and table banding. Writer preparation preserves existing page geometry, tags print-page markers, adds image-description captions, repeats all table headers, adjusts table/image widths, and refreshes fields."
     },
     {
       "source_macro": "ApplyLargePrint18pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint20pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint22pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint24pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint26pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint28pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint30pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint32pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint34pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint36pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint38pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint40pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "ApplyLargePrint42pt",
       "family": "Large-print typography",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "applyCustomLargePrint",
-      "parity_note": "Parameterized 14–42 pt body sizing with the Google Docs heading hierarchy and VistaType colors."
+      "parity_note": "Google applies large-print text styles but does not reproduce the full Writer conversion pipeline (image resizing, style normalization, cleanup transformations, and page-reference handling)."
     },
     {
       "source_macro": "RunLargePrintConversion18pt",
@@ -1076,9 +1076,9 @@
     {
       "source_macro": "TableFillEmptyCells",
       "family": "Tables",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "tableFillEmptyCells",
-      "parity_note": "Google fills empty cells with a space."
+      "parity_note": "Google fills empty cells with a space; Writer inserts an em dash. The scope and placeholder semantics differ."
     },
     {
       "source_macro": "TableCleanText",
@@ -1090,9 +1090,9 @@
     {
       "source_macro": "TableRepeatHeaderRow",
       "family": "Tables",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "tableRepeatHeaderRow",
-      "parity_note": "Google pins/unpins the first table's first row through the Advanced Docs API."
+      "parity_note": "Google pins/unpins the first top-level table's first row; Writer can repeat header rows across all document tables."
     },
     {
       "source_macro": "TableHeaderSetup",
@@ -1167,9 +1167,9 @@
     {
       "source_macro": "TableCheckIntegrity",
       "family": "Tables",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "tableCheckIntegrity",
-      "parity_note": "Google reports ragged rows, empty cells, nested tables, and empty rows/tables."
+      "parity_note": "Google reports integrity issues for the first top-level table; Writer validates the selected table/document table workflow."
     },
     {
       "source_macro": "TemplateAttach",
@@ -1188,9 +1188,9 @@
     {
       "source_macro": "ReportCompatibility",
       "family": "Compatibility",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "reportCompatibility",
-      "parity_note": "Google reports structural compatibility risks but cannot predict final pagination."
+      "parity_note": "Google reports selected structural risks; Writer's compatibility report also checks format-specific conversion conditions and legacy objects."
     },
     {
       "source_macro": "StylesVistaTypeColors",
@@ -1237,197 +1237,198 @@
     {
       "source_macro": "GraphicsShowDescriptions",
       "family": "Graphics",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "graphicsShowDescriptions",
-      "parity_note": "Google inserts caption paragraphs from inline image alt descriptions."
+      "parity_note": "Google inserts caption paragraphs from supported inline-image alt descriptions; Writer handles a broader image set and its own caption placement."
     },
     {
       "source_macro": "PageLetter1Inch",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageLetter1Inch",
-      "parity_note": "US Letter page dimensions and one-inch margins are set with the Advanced Docs API."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageLetter1InchBound",
       "family": "Page presets",
-      "status": "platform_limited",
+      "status": "partial_equivalent",
       "google_action": null,
-      "parity_note": "Mirrored/bound-book margins are not exposed by the current Google Docs add-on."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageLetter075Inch",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageLetter075Inch",
-      "parity_note": "US Letter page dimensions and 0.75-inch margins are set with the Advanced Docs API."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageLetter075InchBound",
       "family": "Page presets",
-      "status": "platform_limited",
+      "status": "partial_equivalent",
       "google_action": null,
-      "parity_note": "Mirrored/bound-book margins are not exposed by the current Google Docs add-on."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageLetterHalfInch",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageLetterHalfInch",
-      "parity_note": "US Letter page dimensions and 0.5-inch margins are set with the Advanced Docs API."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageLetterHalfInchBound",
       "family": "Page presets",
-      "status": "platform_limited",
+      "status": "partial_equivalent",
       "google_action": null,
-      "parity_note": "Mirrored/bound-book margins are not exposed by the current Google Docs add-on."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadMiniPortrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadMiniLandscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpad11Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpad11Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadPro11Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadPro11Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadAir13Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadAir13Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadPro13Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageIpadPro13Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet97Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet97Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet101Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet101Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet102Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet102Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet105Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet105Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet11Portrait",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     },
     {
       "source_macro": "PageTablet11Landscape",
       "family": "Page presets",
-      "status": "implemented_equivalent",
+      "status": "partial_equivalent",
       "google_action": "pageSetTabletPreset",
-      "parity_note": "Google exposes all ten tablet form factors in portrait and landscape through one dropdown action."
+      "parity_note": "Google applies the preset to the first document tab through documentStyle; Writer updates every page style in use and then refits tabs, images, and tables."
     }
   ],
   "audit_notes": [
     "The 191 LibreOffice and OpenOffice macro names were extracted from each product's g_exportedScripts inventory and verified identical.",
     "The Google Docs count is the number of distinct CardService button actions wired in GoogleDoc/Code.gs; parameterized input fields reduce the need for one button per fixed font size.",
     "Status labels describe current source-level coverage, not live Workspace validation or exact visual parity.",
-    "The Google Docs adapter has 61 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source."
+    "The Google Docs adapter has 61 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source.",
+    "Coverage is assessed per source macro entry. Fixed-size macro variants map to one parameterized Google Docs action, and a partial status is used where the same broad goal is met but scope or side effects differ."
   ]
 }
