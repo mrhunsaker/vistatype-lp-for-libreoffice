@@ -102,6 +102,49 @@ function vtAppendHeaderFooterText_(kind,text){
  Docs.Documents.batchUpdate({requests:[{insertText:{endOfSegmentLocation:end,text:text+"\n"}}]},resource.documentId);
  return "text appended to the document "+kind;
 }
+
+function vtAppendSectionHeaderFooterText_(kind,sectionNumber,text){
+ if(kind!=="header"&&kind!=="footer")throw new Error("Choose header or footer.");
+ text=String(text||"").trim();
+ if(!text)throw new Error("Enter the text to add to the section "+kind+".");
+ sectionNumber=Number(sectionNumber);
+ if(!isFinite(sectionNumber)||sectionNumber<1||Math.floor(sectionNumber)!==sectionNumber)throw new Error("Enter a whole section number starting at 1.");
+ var resource=vtDocsApiDocumentBody_();
+ if(vtDocsApiIsPageless_(resource))throw new Error("Switch the document to Pages mode before adding section headers or footers.");
+ var breaks=[];
+ for(var i=0;i<resource.body.content.length;i++){
+  var element=resource.body.content[i];
+  if(element.sectionBreak)breaks.push(element);
+ }
+ if(sectionNumber>breaks.length)throw new Error("This document has "+breaks.length+" section(s); enter a section number from 1 to "+breaks.length+".");
+ var style,sectionBreakLocation=null;
+ if(sectionNumber===1){
+  style=resource.documentTab&&resource.documentTab.documentStyle||resource.documentStyle||{};
+ }else{
+  var sectionBreak=breaks[sectionNumber-1];
+  style=sectionBreak.sectionBreak.sectionStyle||{};
+  sectionBreakLocation={index:sectionBreak.startIndex};
+  if(resource.tabId)sectionBreakLocation.tabId=resource.tabId;
+ }
+ var styleKey=kind==="header"?"defaultHeaderId":"defaultFooterId";
+ var segmentId=style[styleKey];
+ if(!segmentId){
+  var createRequest={type:"DEFAULT"};
+  if(sectionBreakLocation)createRequest.sectionBreakLocation=sectionBreakLocation;
+  var request=kind==="header"?{createHeader:createRequest}:{createFooter:createRequest};
+  var created=Docs.Documents.batchUpdate({requests:[request]},resource.documentId);
+  var reply=created&&created.replies&&created.replies[0];
+  var resultKey=kind==="header"?"createHeader":"createFooter";
+  var idKey=kind==="header"?"headerId":"footerId";
+  segmentId=reply&&reply[resultKey]&&reply[resultKey][idKey];
+  if(!segmentId)throw new Error("Google Docs did not return the new section "+kind+" segment ID.");
+ }
+ var end={segmentId:segmentId};
+ if(resource.tabId)end.tabId=resource.tabId;
+ Docs.Documents.batchUpdate({requests:[{insertText:{endOfSegmentLocation:end,text:text+"\\n"}}]},resource.documentId);
+ return "text appended to section "+sectionNumber+" "+kind;
+}
+
 function vtInsertSectionBreak_(sectionType){
  if(sectionType!=="NEXT_PAGE"&&sectionType!=="CONTINUOUS")throw new Error("Choose a next-page or continuous section break.");
  var resource=vtDocsApiDocumentBody_(),end={};
