@@ -121,6 +121,34 @@ function vtAppendHeaderFooterText_(kind,text){
  return "text appended to the document "+kind;
 }
 
+function vtProtectHeadingPagination_(){
+ var resource=vtDocsApiDocumentBody_(),requests=[];
+ function scan(elements){
+  (elements||[]).forEach(function(element){
+   if(element.paragraph){
+    var style=element.paragraph.paragraphStyle||{},type=style.namedStyleType||"";
+    if(type==="TITLE"||type==="SUBTITLE"||/^HEADING_[1-6]$/.test(type)){
+     var range={startIndex:element.startIndex,endIndex:element.endIndex};
+     if(resource.tabId)range.tabId=resource.tabId;
+     requests.push({updateParagraphStyle:{
+      range:range,
+      paragraphStyle:{keepWithNext:true,keepLinesTogether:true},
+      fields:"keepWithNext,keepLinesTogether"
+     }});
+    }
+   }else if(element.table){
+    (element.table.tableRows||[]).forEach(function(row){
+     (row.tableCells||[]).forEach(function(cell){scan(cell.content||[]);});
+    });
+   }
+  });
+ }
+ scan(resource.body.content);
+ if(!requests.length)return "no title or heading paragraphs found in the first document tab";
+ Docs.Documents.batchUpdate({requests:requests},resource.documentId);
+ return requests.length+" title/heading paragraph(s) set to keep with next and keep lines together";
+}
+
 function vtDeleteAllHeadersFooters_(){
  var resource=vtDocsApiDocumentBody_(),headers=resource.headers||{},footers=resource.footers||{},requests=[];
  Object.keys(headers).forEach(function(id){requests.push({deleteHeader:{headerId:id}});});
