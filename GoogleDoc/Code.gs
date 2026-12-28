@@ -9,7 +9,8 @@ function onHomepage(e){
  var cleanup=CardService.newCardSection().setHeader("Text cleanup")
   .addWidget(vtButton_("Run all safe cleanup","cleanupAllText")).addWidget(vtButton_("Clean spacing and tabs","cleanupSpacing"))
   .addWidget(vtButton_("Normalize dashes and fractions","cleanupTypography")).addWidget(vtButton_("Show hyperlink addresses as text","linksShowAddresses")).addWidget(vtButton_("Remove hyperlink formatting","linksRemove"))
-  .addWidget(vtButton_("Make white text visible","cleanupWhiteText"));
+  .addWidget(vtButton_("Make white text visible","cleanupWhiteText"))
+  .addWidget(vtButton_("Remove empty paragraphs (manual)","removeEmptyParagraphs"));
  var tables=CardService.newCardSection().setHeader("Tables and lists")
   .addWidget(vtButton_("Yellow-on-white table bands","tableColorYellowOnWhite")).addWidget(vtButton_("Grayscale table bands","tableColorGrayScale"))
   .addWidget(vtButton_("High-contrast table bands","tableColorYellowOnBlack")).addWidget(vtButton_("Fill empty table cells","tableFillEmptyCells"))
@@ -32,8 +33,9 @@ function vtRun_(label,fn){try{var r=fn();return vtNotify_(label+": "+r);}catch(e
 function vtInput_(e,k,d){try{var x=e.commonEventObject.formInputs[k];if(x.stringInputs&&x.stringInputs.value.length)return x.stringInputs.value[0];}catch(ignore){}try{if(e.formInput&&e.formInput[k]!==undefined)return e.formInput[k];}catch(ignore2){}return d;}
 function vtBody_(){var d=DocumentApp.getActiveDocument();if(!d)throw new Error("Open a Google Doc first.");return d.getBody();}
 function applyCustomLargePrint(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)return vtNotify_("Enter a size from 14 through 42 pt.");return vtRun_("Large-print formatting",function(){return vtApplyLargePrint_(s)+" text runs styled at "+s+" pt";});}
-function prepareDocument(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)s=18;return vtRun_("Document preparation",function(){var a=vtApplyLargePrint_(s),b=vtCleanupAll_(),c=vtBandTables_("yellow");return s+" pt; "+a+" text runs; "+b+" cleanup operations; "+c+" tables banded";});}
+function prepareDocument(e){var s=Number(vtInput_(e,"bodySize","18"));if(!isFinite(s)||s<14||s>42)return vtNotify_("Enter a size from 14 through 42 pt.");return vtRun_("Document preparation",function(){var a=vtApplyLargePrint_(s),b=vtCleanupAll_(),c=vtBandTables_("yellow");return s+" pt; "+a+" text elements styled; "+b+" cleanup rules applied; "+c+" tables banded";});}
 function cleanupAllText(e){return vtRun_("Cleanup",vtCleanupAll_);}function cleanupSpacing(e){return vtRun_("Spacing cleanup",vtCleanupSpacing_);}function cleanupTypography(e){return vtRun_("Typography cleanup",vtCleanupTypography_);}
+function removeEmptyParagraphs(e){return vtRun_("Empty paragraphs removed",vtRemoveEmptyParagraphs_);}
 function normalizeHeadingStyles(e){return vtRun_("Heading normalization",vtNormalizeHeadings_);}function resetDirectFontSizes(e){return vtRun_("Font reset",vtResetFontSizes_);}
 function linksShowAddresses(e){return vtRun_("Show link addresses",function(){return vtLinks_("addresses");});}
 function linksRemove(e){return vtRun_("Link formatting removal",function(){return vtLinks_("remove");});}
