@@ -282,6 +282,43 @@ run("accessible table conversion preserves a one-row header-only table", () => {
   assert.equal(activeBody.children[0].getText(), "Headers: Category; Description");
 });
 
+run("table-to-column-text emits one paragraph per cell and retains empty cells", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["A", ""], ["B", "C"]]);
+  assert.equal(context.vtTableToColumnText_(), "4 cell paragraphs created; empty cells retained");
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["A", "", "B", "C"]);
+});
+run("two-column table reflow uses row-major cell order and pads final row", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["A", "B"], ["C", "D"], ["E", "F"]]);
+  assert.equal(context.vtReflowTable_(2), "table reflowed to 2 columns; 6 text cells retained");
+  const table = activeBody.children[0];
+  assert.equal(table.getNumRows(), 3);
+  assert.deepEqual(Array.from({length: 3}, (_, r) => Array.from({length: 2}, (_, col) => table.getRow(r).getCell(col).getText())), [["A", "B"], ["C", "D"], ["E", "F"]]);
+});
+run("three-column table reflow flattens source row-major and pads final row", () => {
+  activeBody = new Body([]);
+  activeBody.addTable([["A", "B"], ["C", "D"]]);
+  assert.equal(context.vtReflowTable_(3), "table reflowed to 3 columns; 4 text cells retained");
+  const table = activeBody.children[0];
+  assert.equal(table.getNumRows(), 2);
+  assert.deepEqual(Array.from({length: 2}, (_, r) => Array.from({length: 3}, (_, col) => table.getRow(r).getCell(col).getText())), [["A", "B", "C"], ["D", "", ""]]);
+});
+run("table reflow rejects ragged tables without changing the source", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"], ["C"]]);
+  assert.throws(() => context.vtReflowTable_(2), /ragged/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
+run("text-only table conversion rejects image content before changing the source", () => {
+  activeBody = new Body([]);
+  const source = activeBody.addTable([["A", "B"]]);
+  source.getRow(0).getCell(1).children.push({ getType: () => types.INLINE_IMAGE });
+  assert.throws(() => context.vtTableToColumnText_(), /images or drawings/);
+  assert.equal(activeBody.children.length, 1);
+  assert.equal(activeBody.children[0], source);
+});
 run("transpose skips an empty table without throwing", () => {
   activeBody = new Body([]);
   activeBody.addTable([]);
