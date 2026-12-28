@@ -47,6 +47,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 
 ### Styles and paragraphs
 - **Apply large-print styles:** applies the requested body size, heading size hierarchy, VistaType heading colors, font, paragraph spacing, and line spacing.
+- **Set selected text size:** applies the entered 14–42 pt size only to the current text selection, including partial text runs. Select text before running it; if no text is selected, nothing changes.
 - **Normalize heading styles:** standardizes spacing around built-in heading paragraphs.
 - **Reset direct font sizes:** applies the default 18 pt font to all text runs. This is a broad operation and may remove intentional size differences.
 
