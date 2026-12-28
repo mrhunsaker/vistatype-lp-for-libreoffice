@@ -6,19 +6,39 @@ import glob
 import io
 import os
 import re
+import types
 import unittest
 import zipfile
 
 import py2support  # noqa: F401
+from vistatype_lp import compat
 from vistatype_lp.compat import compat_round
+from vistatype_lp.fonts import is_monospace
 from vistatype_lp.compat import re as unicode_re
 
 PACKAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "python", "vistatype_lp")
 
 
 class PortRuleTests(unittest.TestCase):
+    def test_byte_sequence_loop_is_repaired(self):
+        class ByteSequence(object):
+            def __init__(self, value):
+                self.value = value
+
+            def __iter__(self):
+                return self.value.__iter__()
+
+        compat.repair_byte_sequences(type("Uno", (), {"ByteSequence": ByteSequence}))
+        self.assertEqual(list(ByteSequence(str("ab"))), [str("a"), str("b")])
+
+    def test_monospace_names(self):
+        for name in ("Courier New", "Consolas", "Liberation Mono", "Atkinson Hyperlegible Mono"):
+            self.assertTrue(is_monospace(name), name)
+        for name in ("Times New Roman", "Monotype Corsiva", "Atkinson Hyperlegible Next"):
+            self.assertFalse(is_monospace(name), name)
+
     def test_template_is_strict_odf_12(self):
-        path = os.path.join(str(PACKAGE), str("LargePrintTemplate.ott"))
+        path = os.path.join(str(PACKAGE), str("LargePrintTemplate_OO.ott"))
         with zipfile.ZipFile(path) as package:
             self.assertEqual(package.namelist()[0], "mimetype")
             self.assertEqual(package.getinfo("mimetype").compress_type, zipfile.ZIP_STORED)
