@@ -39,7 +39,8 @@ function cleanupAllText(e){return vtRun_("Cleanup rules applied",vtCleanupAll_);
 function removeEmptyParagraphs(e){return vtRun_("Empty paragraphs removed",vtRemoveEmptyParagraphs_);}
 function normalizeHeadingStyles(e){return vtRun_("Heading normalization",vtNormalizeHeadings_);}function resetDirectFontSizes(e){return vtRun_("Font reset",vtResetFontSizes_);}
 function linksShowAddresses(e){return vtRun_("Show link addresses",function(){return vtLinks_("addresses");});}
-function linksShowAddressesClickable(e){return vtRun_("Clickable link addresses",function(){return vtLinks_("clickable");});}\nfunction linksRemove(e){return vtRun_("Link formatting removal",function(){return vtLinks_("remove");});}
+function linksShowAddressesClickable(e){return vtRun_("Clickable link addresses",function(){return vtLinks_("clickable");});}
+function linksRemove(e){return vtRun_("Link formatting removal",function(){return vtLinks_("remove");});}
 function cleanupWhiteText(e){return vtRun_("White-text cleanup",vtMakeWhiteTextVisible_);}
 function tableColorYellowOnWhite(e){return vtRun_("Yellow table bands",function(){return vtBandTables_("yellow");});}function tableColorGrayScale(e){return vtRun_("Gray table bands",function(){return vtBandTables_("gray");});}function tableColorYellowOnBlack(e){return vtRun_("High-contrast bands",function(){return vtBandTables_("contrast");});}
 function tableFillEmptyCells(e){return vtRun_("Fill empty cells",vtFillEmptyCells_);}function tableHeaderSetup(e){return vtRun_("Table headers",vtFormatTableHeaders_);}
