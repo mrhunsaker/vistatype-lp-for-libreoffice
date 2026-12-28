@@ -1200,6 +1200,46 @@ run("Docs API distributes first-table columns evenly", () => {
   });
 });
 
+run("Docs API sets border widths on every top-level table", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-all-borders" },
+    documentTab: { body: { content: [
+      { startIndex: 4, endIndex: 20, table: { tableRows: [] } },
+      { startIndex: 20, endIndex: 25, paragraph: {} },
+      { startIndex: 26, endIndex: 50, table: { tableRows: [] } }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetAllTableBorderWidths_(1.5), "2 top-level table(s) set to 1.5 pt solid black borders");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests)), [
+    { updateTableCellStyle: {
+      tableStartLocation: { index: 4, tabId: "tab-all-borders" },
+      tableCellStyle: {
+        borderRight: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderLeft: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderBottom: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderTop: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" }
+      },
+      fields: "borderRight,borderLeft,borderBottom,borderTop"
+    } },
+    { updateTableCellStyle: {
+      tableStartLocation: { index: 26, tabId: "tab-all-borders" },
+      tableCellStyle: {
+        borderRight: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderLeft: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderBottom: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderTop: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" }
+      },
+      fields: "borderRight,borderLeft,borderBottom,borderTop"
+    } }
+  ]);
+  assert.throws(() => context.vtSetAllTableBorderWidths_(3.5), /0.5 through 3 pt/);
+  activeDocsApiResource.tabs[0].documentTab.body.content = [{ startIndex: 0, endIndex: 1, paragraph: {} }];
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetAllTableBorderWidths_(1), "no top-level tables found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
 run("Docs API can prevent first-table rows from splitting across pages", () => {
   activeDocsApiResource = { tabs: [{
     tabProperties: { tabId: "tab-rows" },
