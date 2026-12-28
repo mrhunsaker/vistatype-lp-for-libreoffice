@@ -24,9 +24,11 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("linksShowAddressesClickable", actions)
         self.assertIn("tableCheckIntegrity", actions)
         self.assertIn("tableToColumnText", actions)
+        self.assertIn("tableRowsToText", actions)
+        self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtSetSelectedTextSize_"]:
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
