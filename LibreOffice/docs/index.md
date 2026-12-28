@@ -1,80 +1,119 @@
 # VistaType Large Print
 
-VistaType provides large-print document preparation for three document editors. Each integration is a separate extension or add-on with its own installation package, runtime, user guide, and feature boundaries.
+## Choose your VistaType platform
 
-Choose the version for the application in which you edit documents:
+Choose the overview for the application in which you create or edit documents. Each page explains the extension or add-on, its installation, its features, its workflow, and its current limitations.
 
-| Platform | Integration | Status | Start here |
-|---|---|---|---|
-| **LibreOffice Writer** | Native Writer extension using Python and UNO | Active; live-tested on Linux | [Overview](libreoffice.md) · [User guide](user-guide.md) |
-| **Apache OpenOffice Writer** | Separate Writer extension using the Python 2.7 runtime bundled with OpenOffice | Experimental; in-application validation is limited | [Overview](openoffice.md) · [User guide](openoffice-user-guide.md) |
-| **Google Docs** | Native Google Workspace add-on using Apps Script | Active development; test deployment required | [Overview](google-docs.md) · [User guide](google-docs-user-guide.md) |
+| Platform | Documentation |
+|---|---|
+| **[VistaType for LibreOffice Writer](libreoffice.md)** | Native Writer extension · Python 3 and UNO · Most extensively validated implementation |
+| **[VistaType for Apache OpenOffice Writer](openoffice.md)** | Separate Writer extension · Python 2.7-compatible port · Experimental |
+| **[VistaType for Google Docs](google-docs.md)** | Native Google Workspace add-on · Apps Script · Test deployment and authorization required |
 
-<small>These packages are not interchangeable. In particular, the LibreOffice and OpenOffice packages may share the filename `vistatype-lp.oxt`, but each is built for a different runtime.</small>
+These are three separate products built around a shared purpose. Their packages are not interchangeable, their internal runtimes differ, and a feature in one edition should not be assumed to exist or behave identically in another.
 
-## Choose your platform
+## What is VistaType Large Print?
 
-```mermaid
+VistaType Large Print is a document-preparation toolset for creating readable large-print editions of existing documents. It helps authors, transcribers, publishers, educators, organizations, and individuals adapt text for readers with low vision.
+
+VistaType is intended to make the conversion process more consistent and less dependent on manually changing font sizes one paragraph at a time. It combines typography, paragraph and heading hierarchy, page layout, text cleanup, table and image handling, and publisher page-reference tools into a coordinated workflow inside the document editor.
+
+The project continues the work of the original VistaType LP for Microsoft Word. The Word/VBA implementation is the historical behavioral reference; the LibreOffice, OpenOffice, and Google Docs editions are separate implementations adapted to the document model and automation capabilities of each platform.
+
+## Why VistaType exists
+
+Increasing the font size alone is not enough to produce a usable large-print document. Enlarged text changes line lengths and pagination. Tables can become difficult to scan, images can become detached from their descriptions, headings can lose their hierarchy, page references can become ambiguous, and imported documents often contain spacing, OCR, or formatting artifacts.
+
+A practical large-print workflow therefore needs to address the document as a whole:
+
+- **Readable typography:** appropriately sized body text, distinguishable headings, readable fonts, line spacing, and paragraph spacing.
+- **Navigable structure:** consistent heading hierarchy, contents, lists, and predictable page breaks.
+- **Page design:** margins and page dimensions appropriate to the intended print or reading device, including bound layouts where supported.
+- **Tables and graphics:** readable contrast, visible cell boundaries, sensible image sizing, and meaningful image descriptions.
+- **Text quality:** repair of common spacing, punctuation, OCR, and publishing artifacts without blindly removing intentional layout.
+- **Print references:** tools for identifying and formatting publisher page references when the source document contains them.
+
+VistaType brings many of these operations together while keeping individual commands available for cases where a full-document conversion would be inappropriate.
+
+## What VistaType does
+
+At a high level, VistaType takes an existing document, applies a selected large-print treatment, helps repair common structural and typographic problems, and provides tools to review the result before publication.
+
+Typical work includes:
+
+1. Preserve the source and create a working copy.
+2. Choose the target body-text size and, where supported, page dimensions and margins.
+3. Apply large-print typography and a clear heading hierarchy.
+4. Clean selected text artifacts and normalize spacing.
+5. Improve tables, graphics, captions, lists, and publisher page references using the tools available in the selected edition.
+6. Review the complete document and its exported PDF at the intended reading size.
+
+~~~mermaid
 flowchart TD
- A[Choose document editor] --> B{Where do you edit?}
- B -->|LibreOffice Writer| L[LibreOffice extension: Python 3 and UNO]
- B -->|Apache OpenOffice Writer| O[OpenOffice extension: Python 2.7-compatible port]
- B -->|Google Docs| G[Google Docs add-on: Apps Script]
- L --> LU[LibreOffice user guide]
- O --> OU[OpenOffice user guide]
- G --> GU[Google Docs user guide]
- O -. experimental; validate in app .-> OV[OpenOffice runtime check]
- G -. test deployment required .-> GV[Workspace authorization and test]
-```
+    A[Start with an existing document] --> B[Make a working copy]
+    B --> C[Choose platform and target reading format]
+    C --> D[Apply large-print typography and structure]
+    D --> E[Clean text and repair supported artifacts]
+    E --> F[Review tables, lists, images and page references]
+    F --> G[Inspect complete document and exported PDF]
+    G --> H{Readable and structurally correct?}
+    H -->|No| I[Use targeted tools and review again]
+    I --> F
+    H -->|Yes| J[Save and prepare for distribution]
+~~~
 
+## Who uses VistaType?
 
-## Select an integration
+VistaType can support:
 
-### [LibreOffice Writer](libreoffice.md)
+- **Transcribers and accessible-format producers** preparing books, instructional materials, handouts, forms, and other documents.
+- **Publishers and production teams** applying repeatable large-print styling and checking layout.
+- **Educators and organizations** adapting materials for readers who need larger text.
+- **Individuals and caregivers** preparing personal documents for easier reading.
+- **Developers and maintainers** extending the conversion routines or adapting them to other document platforms.
 
-A native Writer extension with seven toolbar dialogs, one-step large-print preparation, page-layout presets, table/list operations, cleanup tools, and Python/UNO automation.
+The software assists with document preparation; it does not determine whether a finished document meets every reader's individual accessibility needs. Final review by a person familiar with the intended audience remains necessary.
 
-- [Install and build](libreoffice.md#install-and-build)
-- [Complete user guide](user-guide.md)
-- [Toolbar and command reference](toolbar.md) · [Macro reference](macros.md)
-- [Validation and known limitations](port-status.md)
+## Three implementations, one purpose
 
-### [Apache OpenOffice Writer](openoffice.md)
+| Platform | How it works | Important distinction |
+|---|---|---|
+| LibreOffice Writer | Python extension integrated through the UNO component model | Broadest command set and strongest current live-runtime validation |
+| Apache OpenOffice Writer | Separate OXT package with Python 2.7-compatible code | Experimental port; live OpenOffice validation remains limited |
+| Google Docs | Apps Script Workspace add-on using Google Docs services | Native cloud add-on with its own action set, permissions, and API limitations |
 
-A separate, experimental extension ported to the Python 2.7 environment used by Apache OpenOffice 4.1. It has its own OXT package, template, test suite, and command guide.
+The editions share design goals and selected behavior, not executable code. The Writer extensions can use UNO document and page-layout features that are not available through Google Docs' Apps Script DocumentApp interface. Google Docs therefore has different workflows and intentionally documented gaps.
 
-- [Install and build](openoffice.md#install-and-build)
-- [Complete user guide](openoffice-user-guide.md)
-- [Current validation status](openoffice.md#status-and-limitations)
+## Choose the right edition
 
-### [Google Docs](google-docs.md)
+- Choose **[LibreOffice Writer](libreoffice.md)** if you use LibreOffice and need the most complete and extensively validated VistaType command set.
+- Choose **[Apache OpenOffice Writer](openoffice.md)** if you use Apache OpenOffice 4.1. Install only the OpenOffice-specific package and treat it as experimental.
+- Choose **[Google Docs](google-docs.md)** if you work in Google Docs and can install and authorize an Apps Script test deployment. It is not a Marketplace one-click installer.
 
-A Google Workspace add-on implemented with Apps Script and the Google Docs document model. It provides large-print styling, cleanup, links, tables, lists, images, contents, and publisher page-reference tools.
+## Safety and quality principles
 
-- [Deployment and setup](google-docs.md#deploy-a-test-version)
-- [Complete user guide](google-docs-user-guide.md)
-- [Feature coverage and boundaries](google-docs.md#feature-coverage-and-limitations)
+- Always work on a copy. Full conversion and structural operations can make changes that cannot be reliably reversed with Undo.
+- Inspect automatically detected page-number candidates. A line containing only a number may be a page number, but it may also be ordinary document content.
+- Use destructive table, list, and cleanup operations only when their documented preconditions match the source.
+- Do not infer parity from matching command names or toolbar icons.
+- Export and inspect the final PDF. A document that looks correct while editing may paginate differently when exported or opened in another application.
+- Check font availability, contrast, image descriptions, table structure, page breaks, headers, footers, and all publisher page references.
 
-## Shared purpose and design
+## Documentation map
 
-All three integrations help prepare documents in large print for readers with low vision. They share VistaType's design vocabulary and selected conversion concepts, but they do not share executable code or identical capabilities:
+Each platform overview is a substantial product guide and links to the corresponding detailed user guide and technical references.
 
-- LibreOffice uses Python with the UNO component model.
-- Apache OpenOffice uses its own Python 2.7-compatible extension port.
-- Google Docs uses Apps Script and Google Docs-native services.
+- [LibreOffice overview](libreoffice.md) · [complete user guide](user-guide.md) · [toolbar reference](toolbar.md) · [command reference](macros.md) · [build and installation](building.md) · [testing and validation](testing.md)
+- [OpenOffice overview](openoffice.md) · [complete user guide](openoffice-user-guide.md) · [OpenOffice source and build instructions](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/tree/main/OpenOffice)
+- [Google Docs overview](google-docs.md) · [complete user guide](google-docs-user-guide.md) · [feature and parity matrix](google-docs-porting-matrix.md) · [table-conversion boundaries](google-docs-table-boundaries.md)
 
-A feature is considered supported only within the boundaries documented for that platform. A similar button or command name does not imply identical behavior.
+## Project resources
 
-## Project and developer references
-
-- [Repository README](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice)
+- [Source repository](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice)
 - [Release downloads](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/releases)
-- [Architecture and runtime model](architecture.md)
-- [Testing and validation](testing.md)
-- [Table conversion behavior](guides/table-conversions.md)
-- [Google Docs table conversion boundaries](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/GoogleDoc/docs/table-conversion-boundaries.md)
 - [Original Microsoft Word implementation](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/tree/main/word)
+- [Project website](https://vistatypelp.org/)
 
 ## License
 
-GPL-3.0-or-later. See the repository-root [LICENSE](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/LICENSE).
+VistaType is distributed under GPL-3.0-or-later. See the repository [LICENSE](https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/blob/main/LICENSE).
