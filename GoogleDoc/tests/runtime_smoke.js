@@ -991,5 +991,54 @@ run("page-only Docs API actions reject pageless documents before issuing request
   assert.throws(() => context.vtSetPageColumns_(2), /Pages mode/);
   assert.throws(() => context.vtInsertSectionBreak_("NEXT_PAGE"), /Pages mode/);
   assert.throws(() => context.vtAppendHeaderFooterText_("header", "Title"), /Pages mode/);
+  activeDocsApiResource.tabs[0].documentTab.body.content[0].table = { tableRows: [{ tableCells: [{ content: [] }] }] };
+  assert.throws(() => context.vtSetFirstTableRowsPreventOverflow_(true), /Pages mode/);
   assert.equal(activeDocsApiRequests.length, 0);
+});
+
+
+run("Docs API distributes first-table columns evenly", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-columns" },
+    documentTab: { body: { content: [{
+      startIndex: 4, endIndex: 30, table: { columns: 3, tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }, { content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtDistributeFirstTableColumnsEvenly_(), /3 first-table columns/);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateTableColumnProperties: {
+      tableStartLocation: { index: 4, tabId: "tab-columns" },
+      columnIndices: [0, 1, 2],
+      tableColumnProperties: { widthType: "EVENLY_DISTRIBUTED" },
+      fields: "widthType"
+    }
+  });
+});
+
+run("Docs API can prevent first-table rows from splitting across pages", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-rows" },
+    documentTab: { body: { content: [{
+      startIndex: 7, endIndex: 32, table: { columns: 2, tableRows: [
+        { tableCells: [{ content: [] }, { content: [] }] },
+        { tableCells: [{ content: [] }, { content: [] }] }
+      ] }
+    }] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.match(context.vtSetFirstTableRowsPreventOverflow_(true), /will not split/);
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests[0])), {
+    updateTableRowStyle: {
+      tableStartLocation: { index: 7, tabId: "tab-rows" },
+      rowIndices: [0, 1],
+      tableRowStyle: { preventOverflow: true },
+      fields: "preventOverflow"
+    }
+  });
+  activeDocsApiRequests = [];
+  assert.match(context.vtSetFirstTableRowsPreventOverflow_(false), /may split/);
+  assert.equal(activeDocsApiRequests[0].request.requests[0].updateTableRowStyle.tableRowStyle.preventOverflow, false);
 });
