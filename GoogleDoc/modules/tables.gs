@@ -78,6 +78,23 @@ function vtFirstTopLevelTable_(){
  for(var i=0;i<b.getNumChildren();i++)if(b.getChild(i).getType()===DocumentApp.ElementType.TABLE)return {body:b,table:b.getChild(i).asTable(),index:i};
  return null;
 }
+function vtTableCellUnsupportedContent_(cell){
+ var unsupported=null;
+ vtWalk_(cell,function(e){
+  var type=e.getType();
+  if(type===DocumentApp.ElementType.TABLE){unsupported="nested tables";return;}
+  if(type===DocumentApp.ElementType.INLINE_IMAGE){unsupported="inline images";return;}
+  if(type===DocumentApp.ElementType.INLINE_DRAWING){unsupported="inline drawings";return;}
+  if(type===DocumentApp.ElementType.UNSUPPORTED){unsupported="unsupported embedded elements";return;}
+  if(type===DocumentApp.ElementType.TEXT&&typeof e.getTextAttributeIndices==="function"){
+   var indices=e.getTextAttributeIndices();
+   for(var i=0;i<indices.length;i++)if(e.getLinkUrl(indices[i])){unsupported="hyperlinks";return;}
+  }
+  var allowed=[DocumentApp.ElementType.TABLE_CELL,DocumentApp.ElementType.PARAGRAPH,DocumentApp.ElementType.LIST_ITEM,DocumentApp.ElementType.TEXT];
+  if(allowed.indexOf(type)<0)unsupported="unsupported embedded elements";
+ });
+ return unsupported;
+}
 function vtTableTextMatrix_(table){
  var rows=table.getNumRows(),cols=rows?table.getRow(0).getNumCells():0;
  if(!rows||!cols)throw new Error("Table is empty; no content changed.");
@@ -87,9 +104,8 @@ function vtTableTextMatrix_(table){
   if(row.getNumCells()!==cols)throw new Error("Ragged table structures are not supported; no content changed. Merged-cell structure may not be exposed reliably by DocumentApp.");
   var values=[];
   for(var c=0;c<cols;c++){
-   var cell=row.getCell(c),unsupported=false;
-   vtWalk_(cell,function(e){var type=e.getType();if(type===DocumentApp.ElementType.TABLE||type===DocumentApp.ElementType.INLINE_IMAGE||type===DocumentApp.ElementType.INLINE_DRAWING)unsupported=true;});
-   if(unsupported)throw new Error("Tables containing nested tables, images, or drawings are not supported by this text-only conversion; no content changed.");
+   var cell=row.getCell(c),unsupported=vtTableCellUnsupportedContent_(cell);
+   if(unsupported)throw new Error("Tables containing "+unsupported+" are not supported by this text-only conversion; no content changed.");
    values.push(cell.getText().replace(/\r+$/g,""));
   }
   matrix.push(values);
