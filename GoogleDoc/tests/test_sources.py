@@ -29,7 +29,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_"]:
+        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
@@ -41,7 +41,7 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_expected_modules_and_local_docs_exist(self):
         for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs", "docs_api.gs"]:
             self.assertTrue((ROOT / "modules" / name).is_file(), name)
-        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md", "docs/table-conversion-boundaries.md"]:
+        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md", "docs/table-conversion-boundaries.md", "docs/community.md"]:
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_line_spacing_uses_documentapp_multiplier(self):
@@ -101,3 +101,19 @@ class SourceIntegrityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_repository_community_policies_and_templates_exist(self):
+        for path in [
+            "CODE_OF_CONDUCT.md",
+            "CONTRIBUTING.md",
+            "SECURITY.md",
+            "SUPPORT.md",
+            ".github/PULL_REQUEST_TEMPLATE.md",
+            ".github/ISSUE_TEMPLATE/bug_report.md",
+            ".github/ISSUE_TEMPLATE/feature_request.md",
+        ]:
+            self.assertTrue((ROOT.parent / path).is_file(), path)
+        mkdocs = (ROOT.parent / "LibreOffice" / "mkdocs.yml").read_text(encoding="utf-8")
+        self.assertIn("Contributing and project policies: community.md", mkdocs)
+        index = (ROOT.parent / "LibreOffice" / "docs" / "index.md").read_text(encoding="utf-8")
+        self.assertIn("Contributing guide", index)
