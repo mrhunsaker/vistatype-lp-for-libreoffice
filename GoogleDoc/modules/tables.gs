@@ -39,12 +39,17 @@ function vtTablesToAccessibleText_(){
 }
 function vtTransposeFirstTable_(){
  var source=vtFirstTopLevelTable_();if(!source)return "no top-level table found";
+ var rows=source.table.getNumRows();
+ if(!rows)return "table has no rows; transpose skipped";
+ var columns=source.table.getRow(0).getNumCells();
+ if(!columns)return "table has no columns; transpose skipped";
+ for(var check=1;check<rows;check++)if(source.table.getRow(check).getNumCells()!==columns)return "table is not rectangular; transpose skipped";
  var matrix=vtTableTextMatrix_(source.table),transposed=[];
  for(var c=0;c<matrix[0].length;c++){var row=[];for(var r=0;r<matrix.length;r++)row.push(matrix[r][c]);transposed.push(row);}
  var replacement=null;
  try{replacement=source.body.insertTable(source.index,transposed);source.body.removeChild(source.table);}
  catch(err){if(replacement){try{source.body.removeChild(replacement);}catch(ignore){}}throw err;}
- return "one table transposed; "+(matrix.length*matrix[0].length)+" text cells retained";
+ return "one table transposed";
 }
 
 function vtFormatFirstColumnHeaders_(){var a=vtTables_(),n=0;a.forEach(function(t){for(var r=0;r<t.getNumRows();r++){var row=t.getRow(r);if(!row.getNumCells())continue;var cell=row.getCell(0);cell.setBackgroundColor(VT_CONFIG.colors.h2);cell.editAsText().setBold(true).setForegroundColor("#FFFFFF").setFontSize(16);}n++;});return n;}
