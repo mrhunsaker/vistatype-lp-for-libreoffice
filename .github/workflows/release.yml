@@ -1,10 +1,10 @@
 name: Release extensions
 
-# A pushed version tag builds both office-suite packages independently.
+# Every pushed Git tag builds the separate LibreOffice, OpenOffice, and Google Docs release packages.
 on:
   push:
     tags:
-      - "v*"
+      - "**"
 
 permissions:
   contents: read
@@ -136,7 +136,9 @@ jobs:
         run: |
           mkdir -p release
           soffice --headless --convert-to pdf --outdir release release/VistaType-Google-Docs-User-Guide.docx
-          rm release/VistaType-Google-Docs-User-Guide.docx
+          test -s release/VistaType-Google-Docs-User-Guide.pdf
+          test -s release/VistaType-Google-Docs-User-Guide.docx
+          test -s release/VistaType-Google-Docs-Template.docx
       - name: Package Google Docs add-on source
         run: |
           mkdir -p release
@@ -181,6 +183,7 @@ jobs:
         run: |
           zip="VistaType-LargePrint-Google-Docs-Addon-${GITHUB_REF_NAME}.zip"
           test -s "VistaType-Google-Docs-User-Guide.pdf"
+          test -s "VistaType-Google-Docs-User-Guide.docx"
           test -s "VistaType-Google-Docs-Template.docx"
           unzip -Z1 "$zip" | grep -Fxq "appsscript.json"
           unzip -Z1 "$zip" | grep -Fxq "Code.gs"
@@ -206,7 +209,7 @@ jobs:
           The two extensions and templates are not interchangeable.
 
           - **Google Docs add-on source:** `VistaType-LargePrint-Google-Docs-Addon-*.zip`
-          - **Google Docs user guide:** `VistaType-Google-Docs-User-Guide.pdf`
+          - **Google Docs user guide:** `VistaType-Google-Docs-User-Guide.pdf` (PDF) and `VistaType-Google-Docs-User-Guide.docx` (editable)
           - **Google Docs starter template:** `VistaType-Google-Docs-Template.docx`
 
           The Google Docs ZIP contains Apps Script source and a manifest. Copy these into an Apps Script
