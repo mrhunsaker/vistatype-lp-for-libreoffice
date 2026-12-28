@@ -38,6 +38,8 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_line_spacing_uses_documentapp_multiplier(self):
         formatting = (ROOT / "modules" / "formatting.gs").read_text(encoding="utf-8")
         self.assertIn("setLineSpacing(1.2)", formatting)
+        cleanup = (ROOT / "modules" / "cleanup.gs").read_text(encoding="utf-8")
+        self.assertNotIn("vtRemoveEmptyParagraphs_()", cleanup.split("function vtCleanupAll_()", 1)[1].split("}", 1)[0])
         self.assertNotIn("setLineSpacing(120)", formatting)
 
     def test_whitespace_and_page_marker_regexes_are_valid(self):
