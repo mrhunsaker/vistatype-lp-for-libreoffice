@@ -24,7 +24,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
 | Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, explicit page breaks before Heading 1, margin presets |
-| Page layout | US Letter portrait/landscape and iPad 11-inch portrait/landscape page presets; true 1/2/3-column section layouts; appendable next-page/continuous section breaks; mirrored/bound margins and other tablet sizes unsupported |
+| Page layout | US Letter portrait/landscape and iPad mini, iPad 11-inch, iPad Pro 11-inch, iPad Air/Pro 13-inch, and legacy 9.7–11-inch tablet presets in both orientations; true 1/2/3-column section layouts; appendable next-page/continuous section breaks; mirrored/bound margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
 | Table colors and headers | Yellow, grayscale, high-contrast bands; first-row/first-column formatting; Docs API high-contrast header styling, first-table row banding, even column widths, row prevent-overflow, and pin/unpin repeating header row |
 | Table conversion | Labeled-paragraph, row-text, column-header-labeled, and one-paragraph-per-cell conversion; first-table transpose and text-only two-/three-column reflow; preflight rejects nested tables, inline images/drawings, hyperlinks, and unsupported embedded objects and replacement helpers roll back inserted content on failure |
