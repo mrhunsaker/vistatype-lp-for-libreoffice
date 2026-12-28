@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 62,
+    "google_docs_card_actions": 63,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -71,14 +71,15 @@
       "refPagesValidate",
       "tocCleanText",
       "reportCompatibility",
-      "docsRemoveHeadersFooters"
+      "docsRemoveHeadersFooters",
+      "docsProtectHeadingPagination"
     ]
   },
   "status_counts": {
-    "partial_equivalent": 94,
+    "partial_equivalent": 96,
     "implemented_equivalent": 44,
-    "not_implemented": 39,
-    "platform_limited": 14
+    "not_implemented": 36,
+    "platform_limited": 15
   },
   "status_definitions": {
     "implemented_equivalent": "A Google Docs action covers the same core user goal, though parameterization or platform behavior may differ.",
@@ -734,16 +735,16 @@
     {
       "source_macro": "ParagraphKeepWithNext",
       "family": "Paragraph controls",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "Per-paragraph keep-with-next and keep-lines-together controls are not exposed."
+      "status": "partial_equivalent",
+      "google_action": "docsProtectHeadingPagination",
+      "parity_note": "Google protects all title and heading paragraphs in the first document tab by setting keepWithNext and keepLinesTogether. This is a document-wide heading policy, not Writer's per-paragraph selection toggle."
     },
     {
       "source_macro": "ParagraphKeepLinesTogether",
       "family": "Paragraph controls",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "Per-paragraph keep-with-next and keep-lines-together controls are not exposed."
+      "status": "partial_equivalent",
+      "google_action": "docsProtectHeadingPagination",
+      "parity_note": "Google protects all title and heading paragraphs in the first document tab by setting keepWithNext and keepLinesTogether. This is a document-wide heading policy, not Writer's per-paragraph selection toggle."
     },
     {
       "source_macro": "ParagraphPageBreakBefore",
@@ -853,9 +854,9 @@
     {
       "source_macro": "PageTabStops",
       "family": "Page layout",
-      "status": "not_implemented",
+      "status": "platform_limited",
       "google_action": null,
-      "parity_note": "Writer-specific TOC and print-page tab-stop presets are not exposed."
+      "parity_note": "The Google Docs API exposes ParagraphStyle.tabStops as read-only, so the Writer TOC and print-page tab-stop presets cannot be applied through the current API."
     },
     {
       "source_macro": "PageBlack",
@@ -1429,8 +1430,9 @@
     "The 191 LibreOffice and OpenOffice macro names were extracted from each product's g_exportedScripts inventory and verified identical.",
     "The Google Docs count is the number of distinct CardService button actions wired in GoogleDoc/Code.gs; parameterized input fields reduce the need for one button per fixed font size.",
     "Status labels describe current source-level coverage, not live Workspace validation or exact visual parity.",
-    "The Google Docs adapter has 62 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source.",
+    "The Google Docs adapter has 63 card actions after the tablet-preset dropdown was added; this count must be kept synchronized with the source.",
     "Coverage is assessed per source macro entry. Fixed-size macro variants map to one parameterized Google Docs action, and a partial status is used where the same broad goal is met but scope or side effects differ.",
-    "The header/footer removal action was added after the initial inventory and is included in the updated 62-action count."
+    "The header/footer removal action was added after the initial inventory and is included in the updated 62-action count.",
+    "Heading pagination protection is a single Google Docs action that maps partially to the two Writer per-paragraph pagination toggles."
   ]
 }
