@@ -24,7 +24,7 @@ This directory contains the native Google Apps Script implementation for Google 
 | Table conversion | Top-level table-to-labeled-paragraph conversion; first-table transpose; fill empty cells |
 | Lists | Materialize top-level list items as visible bullet paragraphs while retaining exposed indentation |
 | TOC and publisher page markers | Native and manually typed TOC cleanup, candidate scan, $pg append and validation |
-| Compatibility | Structural audit of nested/ragged tables, images without alt descriptions, and header/footer sections |
+| Compatibility | Structural audit of nested/ragged tables, images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections |
 
 ## Install / test deployment
 1. Create an Apps Script project at https://script.google.com/.
