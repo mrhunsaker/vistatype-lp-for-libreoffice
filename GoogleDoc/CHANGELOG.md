@@ -5,6 +5,7 @@
 - Enabled the Advanced Google Docs service without expanding beyond the existing `documents.currentonly` scope.
 - Added native pin/unpin actions for the first table's repeating header row using `pinTableHeaderRows`.
 - Added true one-, two-, and three-column page-section actions using `updateSectionStyle`; these affect all sections in the first document tab and remain separate from table reflow.
+- Added US Letter portrait/landscape and iPad 11-inch portrait/landscape page-size presets using `updateDocumentStyle`; the actions set page dimensions and margins on the first document tab.
 - Added mocked Docs API coverage for table start locations, tab-aware requests, pin/unpin behavior, section ranges, column counts, and unavailable-service errors.
 
 - Separated large-print typography from page geometry: **Apply large-print styles** now preserves existing margins, while **Prepare document** explicitly applies the documented 0.75-inch body margins.
