@@ -46,7 +46,8 @@ jobs:
         run: |
           $PY -B LibreOffice/extension/build_extension.py
           mkdir -p release
-          zip -j "release/VistaType-LargePrint-LibreOffice-${GITHUB_REF_NAME}.zip" \
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          zip -j "release/VistaType-LargePrint-LibreOffice-${ASSET_VERSION}.zip" \
             LibreOffice/built-extension/vistatype-lp.oxt \
             LibreOffice/python/vistatype_lp/LargePrintTemplate.ott \
             LibreOffice/release/README.txt \
@@ -92,7 +93,8 @@ jobs:
         run: |
           $PY -B OpenOffice/Python27Version/extension/build_extension.py
           mkdir -p release
-          zip -j "release/VistaType-LargePrint-OpenOffice-${GITHUB_REF_NAME}.zip" \
+          ASSET_VERSION="${GITHUB_REF_NAME//\//-}"
+          zip -j "release/VistaType-LargePrint-OpenOffice-${ASSET_VERSION}.zip" \
             OpenOffice/Python27Version/built-extension/vistatype-lp.oxt \
             OpenOffice/Python27Version/python/vistatype_lp/LargePrintTemplate.ott \
             OpenOffice/Python27Version/release/README.txt \
