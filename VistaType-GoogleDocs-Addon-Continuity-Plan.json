@@ -17,11 +17,13 @@
   ],
   "last_known_repository_state": {
     "base_branch": "main",
-    "main_commit": "543c24b330eb241ced55d4aba2225346249e8c34",
-    "working_branch": "feat/google-docs-addon-parity",
-    "working_branch_state": "Clean and reset to the same commit as main; no speculative changes remain.",
-    "pull_request_created_for_this_task": false,
-    "implementation_status": "Audit and branch reset only. No template parity implementation has yet been committed."
+    "main_commit": "1f453c4c9361fa0c98086b69219a5873cfdbe938",
+    "working_branch": "feat/google-docs-template-parity",
+    "working_branch_state": "PR #22 remains open; this branch is being extended with the next parity batch. Do not merge without user approval.",
+    "pull_request_created_for_this_task": true,
+    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, cursor/append fill-in lines, fixed-width to-margin fallback, list indentation, selected-paragraph title casing, page-tag utilities, ordinal cleanup, underlined-tab conversion, tab/space-combination removal, blank-paragraph-run collapsing, and italic-to-solid-underline approximation are implemented. Google Docs CI run #52427507180 passed. Live Workspace validation and remaining parity gaps remain.",
+    "working_branch_head": "f5829c0d47dff97972b946f49a3f350a333d7dbf",
+    "pull_request_number": 22
   },
   "existing_google_docs_files": [
     "GoogleDoc/Code.gs",
@@ -44,7 +46,7 @@
   "existing_addon_audit_summary": {
     "status": "Substantial existing implementation. Extend in place; do not rebuild.",
     "known_capabilities_to_verify_in_source": [
-      "Apps Script add-on UI with approximately 59 action entry points.",
+      "Apps Script add-on UI with 81 unique action entry points.",
       "Large-print styling, font selection, 14–42 pt sizing, heading hierarchy, and paragraph spacing.",
       "Cleanup for whitespace, tabs, punctuation, fractions, underscores, and bullets.",
       "Hyperlink display/conversion/removal.",
@@ -110,6 +112,12 @@
       "acceptance_criteria": [
         "A source-grounded comparison exists.",
         "Formatting values are not guessed when source builders can establish them."
+      ],
+      "status": "completed",
+      "notes": [
+        "Compared the Google generator with LibreOffice/OpenOffice template builders and shared large-print implementation.",
+        "Confirmed the 18 pt baseline, Atkinson Hyperlegible Next, 120% line spacing, and 0.75-inch margins.",
+        "Aligned Google template heading sizes and colors with the existing Google Docs add-on configuration."
       ]
     },
     {
@@ -125,6 +133,13 @@
         "Generated DOCX contains the verified target styles.",
         "Generation remains deterministic and compatible with repository dependencies.",
         "Unsupported behavior is documented rather than silently approximated."
+      ],
+      "status": "implemented_and_ci_passed",
+      "notes": [
+        "Upgraded GoogleDoc/tools/build_assets.py in place to an 18 pt Atkinson Hyperlegible Next baseline.",
+        "Aligned heading sizes/colors, 1.2 line spacing, 8 pt after paragraphs, US Letter geometry, and 0.75-inch margins.",
+        "Added list styles, yellow/white banded table with repeating first row, 16 pt table header and 18 pt table body, image placeholder/caption, and static header/footer branding.",
+        "Generated DOCX artifact was inspected; OOXML formatting values were verified and PDF rendering was visually checked."
       ]
     },
     {
@@ -138,6 +153,11 @@
       "acceptance_criteria": [
         "Tests verify the key formatting contract.",
         "Report failures precisely; do not claim unverified success."
+      ],
+      "status": "implemented_and_ci_passed",
+      "notes": [
+        "DOCX tests verify body typography, heading sizes/colors, paragraph spacing, margins, table shading, repeating header metadata, table header/body sizes, lists, captions, and header/footer content.",
+        "Google Docs CI passed, including Apps Script syntax/manifest, mocked runtime tests, source integrity, documentation asset tests, and DOCX generation."
       ]
     },
     {
@@ -152,6 +172,13 @@
       "acceptance_criteria": [
         "Parity matrix is accurate and source-grounded.",
         "Each gap has a concise explanation."
+      ],
+      "status": "completed_initial_inventory",
+      "notes": [
+        "Extracted and compared LibreOffice and OpenOffice g_exportedScripts lists: 191 entries each, identical names.",
+        "Verified 67 unique Google Docs side-panel actions and confirmed each action has a handler; source tests prevent duplicate action buttons.",
+        "Added GoogleDoc/docs/command-parity-audit.json with per-macro status, mapped Google action, and parity notes.",
+        "Current per-macro classifications: 45 implemented equivalents, 99 partial equivalents, 32 not implemented, and 15 platform-limited."
       ]
     },
     {
@@ -167,6 +194,19 @@
         "New features integrate with the existing add-on.",
         "No duplicate/conflicting commands are introduced.",
         "New behavior is tested."
+      ],
+      "status": "partially_implemented",
+      "notes": [
+        "Added all ten tablet form factors in portrait and landscape using Google Docs updateDocumentStyle and a side-panel dropdown.",
+        "Added a Docs API action to remove all header/footer segments in the first document tab.",
+        "Added a Docs API action to keep title/heading paragraphs with the next paragraph and keep heading lines together; this is a document-wide heading policy, not a per-paragraph toggle.",
+        "Added an all-top-level-table border-width action, a white-fill table background clearing action, blank-paragraph removal before top-level tables, and safe plain-text cleanup for simple rectangular top-level tables.",
+        "Further high-value missing commands remain for subsequent passes.",
+        "Added read-only settings inspection and counted fill-in-line insertion as two additional native actions.",
+        "Added list indentation normalization for native Google Docs list items using the exact source-derived first-line indent tiers for the selected even 14–42 pt body size.",
+        "Added ordinal cleanup for numeric st/nd/rd/th suffixes; CI exposed an over-escaped regex in the first commit, which was corrected and revalidated.",
+        "Added a documented solid-underline approximation for the Writer italic-to-dashed-underline cleanup; spaces and common punctuation remain un-underlined.",
+        "Added cursor-position fill-in line insertion, a fixed 60-character to-margin fallback, and an explicitly documented solid-underline approximation for the source dashed-underline italic conversion."
       ]
     },
     {
@@ -180,6 +220,12 @@
       "acceptance_criteria": [
         "Documentation matches actual implementation.",
         "Platform gaps and manual steps are explicit."
+      ],
+      "status": "updated",
+      "notes": [
+        "Updated GoogleDoc/README.md, docs/user-guide.md, docs/porting-matrix.md, and CHANGELOG.md.",
+        "Added the machine-readable 191-command parity audit at GoogleDoc/docs/command-parity-audit.json.",
+        "Documentation records limitations of white-fill background clearing, plain-text table cleanup, top-level table scope, read-only tab stops, mirrored margins, and other platform differences."
       ]
     },
     {
@@ -195,15 +241,25 @@
       "acceptance_criteria": [
         "Report completed work, test outcomes, remaining gaps, and live Workspace validation still required.",
         "No unauthorized merge occurs."
+      ],
+      "status": "pr_open_ci_passed",
+      "notes": [
+        "PR #22 is open and mergeable; no merge has been performed.",
+        "Google Docs CI passed after the latest code batch (run #52403336415) and documentation updates (run #52403383387).",
+        "Live Google Workspace import and visual validation remain outstanding.",
+        "Latest Google Docs CI run #52424876932 passed on commit c954bb9499601b8f44db24236e2c38313e192a36.",
+        "Latest Google Docs CI run #52425156478 passed on commit 46256118759cc6b5378cb8f3c6f6d912030e0f13.",
+        "Google Docs CI run #52426226680 passed on corrected commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65, including the ordinal runtime test.",
+        "Google Docs CI run #52427507180 passed on commit f5829c0d47dff97972b946f49a3f350a333d7dbf, including cursor fill-in, 60-character fallback, and italic approximation tests.",
+        "Google Docs CI run #52427507180 passed on commit f5829c0d47dff97972b946f49a3f350a333d7dbf, including the cursor insertion, fixed-width fallback, and italic approximation tests."
       ]
     }
   ],
   "immediate_next_actions": [
-    "Continue on feat/google-docs-addon-parity, currently clean and aligned with main.",
-    "Inspect the three template builder files in full before editing.",
-    "Inspect relevant GoogleDoc modules and tests to understand existing conventions.",
-    "Implement the template upgrade in place and add focused tests.",
-    "Then continue the broader feature parity audit."
+    "Run Google Docs CI for the cursor fill-in, fixed-width to-margin fallback, and italic-conversion approximation.",
+    "Continue source-derived parity with safe text-cleanup and paragraph operations, preserving document structure and table content.",
+    "Revisit remaining partial/not-implemented entries without duplicating existing actions.",
+    "Perform live Google Workspace validation of template import, page presets, headers/footers, heading pagination, list indentation, reference tags, fill-in lines, cleanup operations, and table workflows."
   ],
   "related_pull_requests_last_known": [
     {
@@ -233,17 +289,124 @@
   ],
   "session_handoff": {
     "completed": [
-      "High-level audit of the existing GoogleDoc folder.",
-      "Confirmed substantial existing add-on implementation should be extended, not rebuilt.",
-      "Identified Google template generator and LibreOffice/OpenOffice reference builders.",
-      "Reset temporary parity branch to main, discarding speculative changes."
+      "High-level audit of existing GoogleDoc folder; confirmed extension in place, no rebuild.",
+      "Inspected Google, LibreOffice, and OpenOffice template generator/reference files.",
+      "Upgraded Google DOCX starter-template generator to 18 pt baseline and matching large-print typography/layout/table/list/caption/header/footer formatting.",
+      "Added and passed focused template formatting tests; inspected generated artifact and PDF rendering.",
+      "Added all ten tablet form factors in portrait and landscape to the Google Docs page preset dropdown.",
+      "Added Docs API removal of all header/footer segments in the first tab.",
+      "Added heading pagination protection for title and Heading 1–6 paragraphs.",
+      "Added all-top-level-table border width setting, white-fill table background clearing, blank-paragraph removal before tables, and plain-text cleanup for simple rectangular tables.",
+      "Audited all 191 LibreOffice/OpenOffice exported macro entry points against 67 Google Docs UI actions and added machine-readable parity audit.",
+      "Updated Google Docs documentation and project-root continuity JSON.",
+      "Added a read-only large-print settings report using observed text-run font/size and page geometry.",
+      "Added the counted 40-underscore fill-in-line action with underline formatting and trailing-space handling.",
+      "Updated the 191-command parity inventory, side-panel action count, tests, user guide, README, porting matrix, and changelog.",
+      "Added list indentation normalization using the source-derived discrete first-line indent tiers for native Google Docs list items.",
+      "Updated the command-parity audit to 70 actions, 48 implemented equivalents, 99 partial equivalents, 29 not implemented, and 15 platform-limited.",
+      "Added selected-paragraph title casing using the source macro's title-case small-word rules.",
+      "Added removal of leading $pg and braille $pg[[*ii*]] markers from selected text-only paragraphs.",
+      "Updated the command inventory to 72 Google Docs actions, 50 implemented equivalents, 99 partial equivalents, 27 not implemented, and 15 platform-limited.",
+      "Added whole-body page-tag coloring for each literal $pg marker.",
+      "Added a read-only count of paragraphs/list items containing $pg tags.",
+      "Updated the parity inventory to 74 actions, 52 implemented equivalents, 99 partial equivalents, 25 not implemented, and 15 platform-limited.",
+      "Added numeric ordinal cleanup that removes superscript baseline formatting from st/nd/rd/th suffixes while preserving their text.",
+      "Updated the parity inventory to 75 actions, 53 implemented equivalents, 99 partial equivalents, 24 not implemented, and 15 platform-limited.",
+      "Added replacement of only underlined tab characters with underlined underscores.",
+      "Added removal of adjacent space-plus-tab and tab-plus-space combinations in body text and table cells.",
+      "Updated the parity inventory to 77 actions, 55 implemented equivalents, 99 partial equivalents, 22 not implemented, and 15 platform-limited.",
+      "Added manual collapse of consecutive space-only body paragraph runs, retaining one blank and preserving tab/NBSP paragraphs, table cells, and the terminal paragraph.",
+      "Updated the parity inventory to 78 actions, 56 implemented equivalents, 99 partial equivalents, 21 not implemented, and 15 platform-limited.",
+      "Added source-default 40-character underlined fill-in-line insertion at the active Google Docs cursor, separate from append-at-end insertion.",
+      "Updated the parity inventory to 79 actions, 57 implemented equivalents, 99 partial equivalents, 20 not implemented, and 15 platform-limited.",
+      "Added the source-default 60-character fill-to-margin action as an explicitly documented fixed-width fallback because Google Docs does not expose Writer's live cursor-to-margin measurement.",
+      "Updated the parity inventory to 80 actions, 57 implemented equivalents, 100 partial equivalents, 19 not implemented, and 15 platform-limited.",
+      "Added a fixed-width 60-character to-margin fallback at the cursor, explicitly marked partial because live margin measurement is unavailable.",
+      "Added italic-to-bold/upright/solid-underline conversion as a documented approximation to the unavailable dashed-underline style.",
+      "Updated the parity inventory to 81 actions, 57 implemented equivalents, 101 partial equivalents, 18 not implemented, and 15 platform-limited."
     ],
     "not_completed": [
-      "Template parity implementation.",
-      "Template-specific test additions.",
-      "Full source-by-source command parity audit.",
-      "Live Google Docs Workspace validation for this task."
+      "Further safe parity work across remaining partial/not-implemented commands.",
+      "Live Google Workspace import/visual validation of the generated DOCX template.",
+      "Live validation of page presets, header/footer actions, heading pagination, list indentation, reference tags, fill-in lines, italic conversion, cleanup operations, and table workflows."
     ],
-    "resume_instruction": "Resume by reading the three template builder files in full. Do not repeat the initial high-level audit unless source changes require it. Do not start from scratch."
-  }
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit f5829c0d47dff97972b946f49a3f350a333d7dbf. The current implementation includes 81 Google Docs actions, with 57 implemented equivalents, 101 partial equivalents, 18 not implemented, and 15 platform-limited. Google Docs CI run #52427507180 passed. Continue with remaining safely portable audit entries; live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
+  },
+  "implementation_log": [
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "commit": "f1cbb386a8ea4bc33c87e60e297c36432d16cd78",
+      "pull_request": "https://github.com/mrhunsaker/vistatype-lp-for-libreoffice/pull/22",
+      "summary": "Template parity, tablet presets, header/footer removal, heading pagination protection, table border/background/spacing/text cleanup operations, and 191-command parity audit.",
+      "validation": "Google Docs CI passed for code/runtime tests and documentation updates. Generated DOCX OOXML inspected and PDF rendering checked. Live Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-addon-parity",
+      "commit": "f6cf37829ee5c21aaa251c0f9b9d88b9a79e6870",
+      "summary": "Initial template parity implementation; superseded by feat/google-docs-template-parity because main advanced with the user's continuity JSON commit.",
+      "validation": "Superseded branch; PR #21 closed. Changes were transferred to the current-main-based branch."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added read-only large-print settings inspection and a counted 40-character underlined fill-in-line action; updated tests, documentation, and command-parity classifications.",
+      "validation": "Google Docs CI run #52424876932 passed, including Apps Script syntax/manifest, mocked runtime smoke tests, documentation asset tests, and DOCX generation. Live Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added list indentation normalization for native Google Docs list items using LibreOffice/OpenOffice's discrete first-line indent tiers; updated parity audit and docs.",
+      "validation": "Google Docs CI run #52425156478 passed, including Apps Script syntax/manifest, mocked runtime smoke tests, documentation asset tests, and DOCX generation. Live Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added selected-paragraph title casing and removal of leading $pg reference tags; updated source parity audit and documentation.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added red coloring for $pg markers and a count of paragraphs containing page-reference tags; updated audit and documentation.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added cleanup for superscript numeric ordinal suffixes, retaining text while resetting only the baseline alignment; updated audit and documentation.",
+      "validation": "Initial CI run #52426007665 exposed an over-escaped ordinal regex; corrected in commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65. Google Docs CI run #52426226680 passed, including syntax, mocked runtime, documentation asset tests, and DOCX generation. Live Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added underlined-tab-to-underscore conversion and tab/space-combination cleanup; updated command audit and docs.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added safe collapse of consecutive space-only body paragraph runs, preserving tab/NBSP paragraphs, table cells, and the terminal paragraph; updated audit and docs.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added 40-character underlined fill-in-line insertion at the active Google Docs cursor, distinct from the append-at-end action; updated audit and docs.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added the 60-character fixed-width fallback for fill-to-right-margin insertion at the cursor; updated parity audit and docs to distinguish it from dynamic Writer layout measurement.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added a documented Google Docs approximation for italic-to-dashed-underline conversion: italic text becomes bold upright solid underline with spaces/punctuation un-underlined.",
+      "validation": "Google Docs CI run #52427507180 passed, including Apps Script syntax/manifest, mocked runtime tests, documentation asset tests, and DOCX generation. The solid underline is explicitly documented as an approximation for the unavailable dashed underline. Live Workspace validation remains outstanding."
+    }
+  ]
 }

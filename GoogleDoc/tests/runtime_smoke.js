@@ -10,6 +10,22 @@ const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABL
 class Text {
   constructor(value) { this.value = value; }
   getType() { return types.TEXT; }
+  getTextAttributeIndices() { return this.value.length ? [0] : []; }
+  getFontFamily() { return "Atkinson Hyperlegible Next"; }
+  getFontSize() { return 18; }
+  getParent() { return this.parent || null; }
+  setText(value) { this.value = value; return this; }
+  deleteText(start, end) { this.value = this.value.slice(0, start) + this.value.slice(end + 1); return this; }
+  appendText(value) { this.value += value; return this; }
+  setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; this.underlineRanges = this.underlineRanges || []; this.underlineRanges.push(this.underlineRange); return this; }
+  setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
+  setForegroundColor(start, end, color) { this.colorRanges = this.colorRanges || []; this.colorRanges.push({ start, end, color }); return this; }
+  getUnderline(offset) { return (this.underlineMap || {})[offset] === true; }
+  getItalic(offset) { return (this.italicMap || {})[offset] === true; }
+  setItalic(start, end, enabled) { this.italicRange = { start, end, enabled }; return this; }
+  insertText(offset, value) { this.value = this.value.slice(0, offset) + value + this.value.slice(offset); return this; }
+  getTextAlignment(offset) { return (this.alignmentMap || {})[offset] || "NORMAL"; }
+  setTextAlignment(start, end, alignment) { this.alignmentRanges = this.alignmentRanges || []; this.alignmentRanges.push({ start, end, alignment }); return this; }
   asText() { return this; }
   getText() { return this.value; }
   setFontSize(start, end, size) { this.fontSizeRange = { start, end, size }; return this; }
@@ -19,7 +35,7 @@ class Text {
   }
 }
 class Paragraph {
-  constructor(value) { this.text = new Text(value); this.indentStart = 0; this.indentFirstLine = 0; }
+  constructor(value) { this.text = new Text(value); this.text.parent = this; this.indentStart = 0; this.indentFirstLine = 0; }
   getType() { return types.PARAGRAPH; }
   getText() { return this.text.getText(); }
   getNumChildren() { return 1; }
@@ -36,6 +52,7 @@ class ListItem {
   getGlyphType() { return this.options.glyphType || "BULLET"; }
   getNestingLevel() { return this.options.level || 0; }
   getListId() { return this.options.listId || "default"; }
+  setIndentFirstLine(value) { this.indentFirstLine = value; return this; }
   getType() { return types.LIST_ITEM; }
   asListItem() { return this; }
   getText() { return this.text; }
@@ -46,6 +63,8 @@ class TableCell {
   constructor(value) { this.value = value; this.children = []; }
   getType() { return types.TABLE_CELL; }
   getText() { return this.value; }
+  setText(value) { this.value = value; this.children = []; return this; }
+  setBackgroundColor(color) { this.backgroundColor = color; return this; }
   getNumChildren() { return this.children.length; }
   getChild(i) { return this.children[i]; }
   getChildIndex(child) { return this.children.indexOf(child); }
@@ -98,9 +117,18 @@ class Body {
     return this;
   }
   getText() { return this.children.map(p => p.getText()).join("\n"); }
+  appendParagraph(value) { const paragraph = new Paragraph(value); this.children.push(paragraph); return paragraph; }
+  removeChild(element) { const index = this.children.indexOf(element); if (index >= 0) this.children.splice(index, 1); return this; }
+  getPageWidth() { return 612; }
+  getPageHeight() { return 792; }
+  getMarginTop() { return 54; }
+  getMarginBottom() { return 54; }
+  getMarginLeft() { return 54; }
+  getMarginRight() { return 54; }
 }
 let activeBody;
 let activeSelection = null;
+let activeCursor = null;
 let activeHeader = null;
 let activeFooter = null;
 let activeFootnotes = [];
@@ -112,8 +140,9 @@ const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
+    TextAlignment: { NORMAL: "NORMAL", SUPERSCRIPT: "SUPERSCRIPT", SUBSCRIPT: "SUBSCRIPT" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+    getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getCursor: () => activeCursor, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
   Docs: { Documents: {
     get: (id, options) => { assert.equal(id, "doc-1"); activeDocsApiGetOptions = options; return activeDocsApiResource; },
@@ -136,6 +165,195 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("italic cleanup makes text upright and bold with solid underline except spaces and punctuation", () => {
+  activeBody = new Body(["Hello, world!"]);
+  const text = activeBody.getChild(0).editAsText();
+  text.italicMap = { 0: true };
+  assert.equal(context.vtConvertItalicsToSolidUnderline_(), "1 italic text run(s) converted to bold upright solid underline; dashed underline is unavailable in Google Docs");
+  assert.deepEqual(text.boldRange, { start: 0, end: 12, enabled: true });
+  assert.deepEqual(text.italicRange, { start: 0, end: 12, enabled: false });
+  assert.deepEqual(text.underlineRanges, [
+    { start: 0, end: 12, enabled: true },
+    { start: 5, end: 5, enabled: false },
+    { start: 6, end: 6, enabled: false },
+    { start: 12, end: 12, enabled: false }
+  ]);
+});
+
+run("fill-in-to-margin action uses the documented fixed 60-character fallback", () => {
+  activeBody = new Body(["Start"]);
+  const text = activeBody.getChild(0).editAsText();
+  activeCursor = { getElement: () => text, getOffset: () => 5 };
+  assert.equal(context.vtInsertFillInToMarginFallback_(), "60-character underlined fill-in line inserted at the cursor; fixed-width fallback because Google Docs does not expose the Writer cursor-to-margin measurement.");
+  assert.equal(text.getText(), "Start " + "_".repeat(60));
+  assert.deepEqual(text.underlineRange, { start: 6, end: 65, enabled: true });
+});
+
+run("fill-in line inserts at the current cursor without replacing surrounding text", () => {
+  activeBody = new Body(["Before after"]);
+  const text = activeBody.getChild(0).editAsText();
+  activeCursor = { getElement: () => text, getOffset: () => 7 };
+  assert.equal(context.vtInsertFillInLineAtCursor_(), "40-character underlined fill-in line inserted at the cursor");
+  assert.equal(text.getText(), "Before " + "_".repeat(40) + "after");
+  assert.deepEqual(text.underlineRange, { start: 7, end: 46, enabled: true });
+  assert.deepEqual(text.boldRange, { start: 7, end: 46, enabled: false });
+  activeBody = new Body(["Start"]);
+  const atStart = activeBody.getChild(0).editAsText();
+  activeCursor = { getElement: () => atStart, getOffset: () => 0 };
+  context.vtInsertFillInLineAtCursor_();
+  assert.equal(atStart.getText(), " " + "_".repeat(40) + "Start");
+  activeCursor = null;
+  assert.match(context.vtInsertFillInLineAtCursor_(), /place the cursor/);
+});
+
+run("blank paragraph-run cleanup retains one blank and preserves tabs, NBSPs, and the final paragraph", () => {
+  activeBody = new Body(["A", "", " ", "", "\t", "", "End"]);
+  assert.equal(context.vtCollapseBlankParagraphRuns_(), "2 redundant blank paragraph(s) removed; table cells and tab/NBSP paragraphs are preserved");
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["A", "", "\t", "", "End"]);
+  activeBody = new Body(["A", "", "", ""]);
+  assert.equal(context.vtCollapseBlankParagraphRuns_(), "1 redundant blank paragraph(s) removed; table cells and tab/NBSP paragraphs are preserved");
+  assert.equal(activeBody.getNumChildren(), 3);
+});
+
+run("underlined-tab cleanup replaces only tabs with underline formatting", () => {
+  activeBody = new Body(["First\tSecond\tThird"]);
+  const text = activeBody.getChild(0).editAsText();
+  text.underlineMap = { 5: true, 12: false };
+  assert.equal(context.vtReplaceUnderlinedTabs_(), "1 underlined tab(s) replaced with underscores");
+  assert.equal(text.getText(), "First_Second\tThird");
+  assert.deepEqual(text.underlineRange, { start: 5, end: 5, enabled: true });
+});
+
+run("tab-space cleanup removes only adjacent space/tab combinations in either order", () => {
+  activeBody = new Body(["A \tB\t C"]);
+  assert.equal(context.vtRemoveTabSpaceCombinations_(), "2 tab/space combination(s) removed");
+  assert.equal(activeBody.getChild(0).getText(), "ABC");
+});
+
+run("ordinal cleanup returns only superscript ordinal suffixes to baseline", () => {
+  activeBody = new Body(["The 1st and 2nd items; 3rd place; 4th floor"]);
+  const text = activeBody.getChild(0).editAsText();
+  text.alignmentMap = { 5: "SUPERSCRIPT", 13: "SUPERSCRIPT", 25: "NORMAL", 37: "SUPERSCRIPT" };
+  assert.equal(context.vtCleanupOrdinals_(), "2 superscript ordinal suffix(es) returned to baseline");
+  assert.deepEqual(text.alignmentRanges, [
+    { start: 5, end: 6, alignment: "NORMAL" },
+    { start: 13, end: 14, alignment: "NORMAL" }
+  ]);
+});
+
+run("page-tag count reports paragraphs containing markers and red coloring marks every $pg occurrence", () => {
+  activeBody = new Body(["$pg 1 text $pg 2", "plain text", "A $pg 3 marker"]);
+  const first = activeBody.getChild(0).editAsText();
+  assert.equal(context.vtCountPageTagParagraphs_(), "2 paragraph(s) contain $pg markers");
+  assert.equal(context.vtColorPageTagsRed_(), "3 $pg tag(s) colored red");
+  assert.deepEqual(first.colorRanges, [
+    { start: 0, end: 2, color: "#CC0000" },
+    { start: 11, end: 13, color: "#CC0000" }
+  ]);
+});
+
+run("title case follows VistaType small-word rules on selected text-only paragraphs", () => {
+  activeBody = new Body(["the lord of the rings", "war and peace"]);
+  const first = activeBody.getChild(0), second = activeBody.getChild(1);
+  activeSelection = { getRangeElements: () => [{ getElement: () => first.editAsText() }, { getElement: () => second.editAsText() }] };
+  assert.equal(context.vtApplyTitleCaseToSelection_(), "2 selected paragraph(s) title-cased");
+  assert.equal(first.getText(), "The Lord of the Rings");
+  assert.equal(second.getText(), "War and Peace");
+  activeSelection = null;
+  assert.match(context.vtApplyTitleCaseToSelection_(), /select one or more text-only paragraphs/);
+});
+
+run("selected page-tag removal handles ordinary and braille tags without changing following text", () => {
+  activeBody = new Body(["$pg 12 body text", "$pg[[*ii*]] 8"]); 
+  const first = activeBody.getChild(0), second = activeBody.getChild(1);
+  activeSelection = { getRangeElements: () => [{ getElement: () => first.editAsText() }, { getElement: () => second.editAsText() }] };
+  assert.equal(context.vtRemoveSelectedPageTags_(), "2 selected page tag(s) removed");
+  assert.equal(first.getText(), " 12 body text");
+  assert.equal(second.getText(), " 8");
+  activeSelection = null;
+  assert.match(context.vtRemoveSelectedPageTags_(), /select one or more text-only paragraphs/);
+});
+
+run("list indentation applies the legacy hanging-indent tiers only to native list items", () => {
+  activeBody = new Body([]);
+  const first = activeBody.addListItem("First", 18, 0);
+  const second = activeBody.addListItem("Second", 36, 0, { level: 1 });
+  activeBody.insertParagraph(2, "Ordinary paragraph");
+  assert.equal(context.vtSetListParagraphIndents_(18), "2 native list item(s) set to -24.48 pt first-line indent for 18 pt body size");
+  assert.equal(first.getIndentFirstLine(), -24.48);
+  assert.equal(second.getIndentFirstLine(), -24.48);
+  assert.throws(() => context.vtSetListParagraphIndents_(19), /even body size from 14 through 42/);
+  assert.equal(first.getIndentFirstLine(), -24.48);
+  activeBody = new Body(["No list here"]);
+  assert.equal(context.vtSetListParagraphIndents_(18), "no native list items found; no changes made");
+});
+
+run("large-print settings inspection reports font, size, page geometry, and margins without mutation", () => {
+  activeBody = new Body(["Readable sample"]);
+  const before = activeBody.getText();
+  const report = context.vtInspectLargePrintSettings_();
+  assert.match(report, /Atkinson Hyperlegible Next/);
+  assert.match(report, /18 pt/);
+  assert.match(report, /8.50 × 11.00 in/);
+  assert.match(report, /0.75\/0.75\/0.75\/0.75 in/);
+  assert.equal(activeBody.getText(), before);
+});
+
+run("counted fill-in line appends 40 underlined underscores and preserves an existing trailing space", () => {
+  activeBody = new Body(["Existing content"]);
+  assert.equal(context.vtInsertCountedFillInLine_(), "40 underlined underscores appended at the document end");
+  let text = activeBody.getChild(0).editAsText();
+  assert.equal(text.getText(), "Existing content " + "_".repeat(40));
+  assert.deepEqual(text.underlineRange, { start: 17, end: 56, enabled: true });
+  assert.deepEqual(text.boldRange, { start: 17, end: 56, enabled: false });
+  activeBody = new Body(["Already "]);
+  context.vtInsertCountedFillInLine_();
+  assert.equal(activeBody.getChild(0).getText(), "Already " + "_".repeat(40));
+  activeBody = new Body([]);
+  activeBody.addTable([["Table content"]]);
+  context.vtInsertCountedFillInLine_();
+  assert.equal(activeBody.getNumChildren(), 2);
+  assert.equal(activeBody.getChild(1).getText(), " " + "_".repeat(40));
+});
+
+run("table text cleanup normalizes plain cells and skips nested/irregular content", () => {
+  activeBody = new Body([]);
+  const simple = activeBody.addTable([["  A   value  ", "B\tC"], ["D\nE", "F"]]);
+  const irregular = activeBody.addTable([["A", "B"], ["C"]]);
+  const nested = activeBody.addTable([["Parent"]]);
+  nested.getRow(0).getCell(0).children.push(new Table([[ "Nested  value" ]], nested.getRow(0).getCell(0)));
+  assert.equal(context.vtCleanSimpleTableText_(), "3 cell(s) normalized in 1 simple top-level table(s); 2 table(s) skipped");
+  assert.equal(simple.getRow(0).getCell(0).getText(), "A value");
+  assert.equal(simple.getRow(0).getCell(1).getText(), "B C");
+  assert.equal(simple.getRow(1).getCell(0).getText(), "D E");
+  assert.equal(irregular.getRow(0).getCell(0).getText(), "A");
+  assert.equal(nested.getRow(0).getCell(0).getText(), "Parent");
+});
+
+run("table cleanup removes only blank top-level paragraphs immediately before tables", () => {
+  activeBody = new Body(["Intro", "", "  "]);
+  const table = activeBody.addTable([["A"]]);
+  activeBody.insertParagraph(4, "After content");
+  activeBody.insertParagraph(5, "");
+  assert.equal(context.vtRemoveBlankLinesBeforeTables_(), 2);
+  assert.equal(activeBody.getNumChildren(), 4);
+  assert.equal(activeBody.getChild(0).getText(), "Intro");
+  assert.equal(activeBody.getChild(1), table);
+  assert.equal(activeBody.getChild(2).getText(), "After content");
+  assert.equal(activeBody.getChild(3).getText(), "");
+});
+
+run("table color removal clears cell backgrounds to white", () => {
+  activeBody = new Body([]);
+  const table = activeBody.addTable([["A", "B"], ["C", "D"]]);
+  assert.equal(context.vtBandTables_("none"), 1);
+  for (let r = 0; r < table.getNumRows(); r++) {
+    for (let c = 0; c < table.getRow(r).getNumCells(); c++) {
+      assert.equal(table.getRow(r).getCell(c).backgroundColor, "#FFFFFF");
+    }
+  }
+});
 
 run("compatibility report identifies nested and ragged tables and header/footer sections", () => {
   activeBody = new Body(["Intro"]);
@@ -877,6 +1095,26 @@ run("page-size presets support landscape and tablet dimensions and reject pagele
   assert.equal(tablet.pageSize.width.magnitude, 6.21 * 72);
   assert.equal(tablet.pageSize.height.magnitude, 8.94 * 72);
   assert.equal(tablet.marginTop.magnitude, 14.4);
+  const tabletPresets = {
+    ipadMiniPortrait: [4.64, 7.10], ipadMiniLandscape: [7.10, 4.64],
+    ipad11Portrait: [6.21, 8.94], ipad11Landscape: [8.94, 6.21],
+    ipadPro11Portrait: [6.32, 9.17], ipadPro11Landscape: [9.17, 6.32],
+    ipadAir13Portrait: [7.76, 10.35], ipadAir13Landscape: [10.35, 7.76],
+    ipadPro13Portrait: [7.82, 10.42], ipadPro13Landscape: [10.42, 7.82],
+    tablet97Portrait: [5.82, 7.76], tablet97Landscape: [7.76, 5.82],
+    tablet101Portrait: [5.33, 8.52], tablet101Landscape: [8.52, 5.33],
+    tablet102Portrait: [6.14, 8.18], tablet102Landscape: [8.18, 6.14],
+    tablet105Portrait: [6.32, 8.42], tablet105Landscape: [8.42, 6.32],
+    tablet11Portrait: [6.30, 9.01], tablet11Landscape: [9.01, 6.30]
+  };
+  Object.keys(tabletPresets).forEach(key => {
+    activeDocsApiRequests = [];
+    context.vtSetPagePreset_(key);
+    const style = activeDocsApiRequests[0].request.requests[0].updateDocumentStyle.documentStyle;
+    assert.equal(style.pageSize.width.magnitude, tabletPresets[key][0] * 72, key + " width");
+    assert.equal(style.pageSize.height.magnitude, tabletPresets[key][1] * 72, key + " height");
+    assert.equal(style.marginTop.magnitude, 14.4, key + " margin");
+  });
   assert.throws(() => context.vtSetPagePreset_("unknown"), /Unknown page preset/);
   activeDocsApiResource.tabs[0].documentTab.documentStyle.documentFormat.documentMode = "PAGELESS";
   activeDocsApiRequests = [];
@@ -919,6 +1157,62 @@ run("Docs API appends footer text to an existing footer without creating a dupli
   assert.throws(() => context.vtAppendHeaderFooterText_("firstPageHeader", "Title"), /Choose header or footer/);
 });
 
+
+run("Docs API keeps title and heading paragraphs with next and lines together", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-heading-pagination" },
+    documentTab: { body: { content: [
+      { startIndex: 1, endIndex: 8, paragraph: { paragraphStyle: { namedStyleType: "HEADING_1" } } },
+      { startIndex: 8, endIndex: 22, paragraph: { paragraphStyle: { namedStyleType: "NORMAL_TEXT" } } },
+      { startIndex: 22, endIndex: 40, table: { tableRows: [{ tableCells: [{
+        content: [{ startIndex: 23, endIndex: 31, paragraph: { paragraphStyle: { namedStyleType: "HEADING_2" } } }]
+      }] }] } }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtProtectHeadingPagination_(), "2 title/heading paragraph(s) set to keep with next and keep lines together");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests)), [
+    { updateParagraphStyle: {
+      range: { startIndex: 1, endIndex: 8, tabId: "tab-heading-pagination" },
+      paragraphStyle: { keepWithNext: true, keepLinesTogether: true },
+      fields: "keepWithNext,keepLinesTogether"
+    } },
+    { updateParagraphStyle: {
+      range: { startIndex: 23, endIndex: 31, tabId: "tab-heading-pagination" },
+      paragraphStyle: { keepWithNext: true, keepLinesTogether: true },
+      fields: "keepWithNext,keepLinesTogether"
+    } }
+  ]);
+  activeDocsApiResource.tabs[0].documentTab.body.content = [
+    { startIndex: 1, endIndex: 10, paragraph: { paragraphStyle: { namedStyleType: "NORMAL_TEXT" } } }
+  ];
+  activeDocsApiRequests = [];
+  assert.equal(context.vtProtectHeadingPagination_(), "no title or heading paragraphs found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
+
+run("Docs API removes all document headers and footers in the first tab", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-remove-hf" },
+    documentTab: {
+      body: { content: [{ startIndex: 0, endIndex: 1, paragraph: {} }] },
+      headers: { "header-a": { content: [] }, "header-b": { content: [] } },
+      footers: { "footer-a": { content: [] } }
+    }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtDeleteAllHeadersFooters_(), "removed 2 header(s) and 1 footer(s) from the first document tab");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests)), [
+    { deleteHeader: { headerId: "header-a" } },
+    { deleteHeader: { headerId: "header-b" } },
+    { deleteFooter: { footerId: "footer-a" } }
+  ]);
+  activeDocsApiResource.tabs[0].documentTab.headers = {};
+  activeDocsApiResource.tabs[0].documentTab.footers = {};
+  activeDocsApiRequests = [];
+  assert.equal(context.vtDeleteAllHeadersFooters_(), "no headers or footers to remove");
+  assert.equal(activeDocsApiRequests.length, 0);
+});
 
 run("Docs API creates a distinct header for the requested section", () => {
   activeDocsApiResource = { tabs: [{
@@ -1122,6 +1416,46 @@ run("Docs API distributes first-table columns evenly", () => {
       fields: "widthType"
     }
   });
+});
+
+run("Docs API sets border widths on every top-level table", () => {
+  activeDocsApiResource = { tabs: [{
+    tabProperties: { tabId: "tab-all-borders" },
+    documentTab: { body: { content: [
+      { startIndex: 4, endIndex: 20, table: { tableRows: [] } },
+      { startIndex: 20, endIndex: 25, paragraph: {} },
+      { startIndex: 26, endIndex: 50, table: { tableRows: [] } }
+    ] } }
+  }] };
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetAllTableBorderWidths_(1.5), "2 top-level table(s) set to 1.5 pt solid black borders");
+  assert.deepEqual(JSON.parse(JSON.stringify(activeDocsApiRequests[0].request.requests)), [
+    { updateTableCellStyle: {
+      tableStartLocation: { index: 4, tabId: "tab-all-borders" },
+      tableCellStyle: {
+        borderRight: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderLeft: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderBottom: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderTop: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" }
+      },
+      fields: "borderRight,borderLeft,borderBottom,borderTop"
+    } },
+    { updateTableCellStyle: {
+      tableStartLocation: { index: 26, tabId: "tab-all-borders" },
+      tableCellStyle: {
+        borderRight: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderLeft: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderBottom: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" },
+        borderTop: { color: { color: { rgbColor: { red: 0, green: 0, blue: 0 } } }, width: { magnitude: 1.5, unit: "PT" }, dashStyle: "SOLID" }
+      },
+      fields: "borderRight,borderLeft,borderBottom,borderTop"
+    } }
+  ]);
+  assert.throws(() => context.vtSetAllTableBorderWidths_(3.5), /0.5 through 3 pt/);
+  activeDocsApiResource.tabs[0].documentTab.body.content = [{ startIndex: 0, endIndex: 1, paragraph: {} }];
+  activeDocsApiRequests = [];
+  assert.equal(context.vtSetAllTableBorderWidths_(1), "no top-level tables found in the first document tab");
+  assert.equal(activeDocsApiRequests.length, 0);
 });
 
 run("Docs API can prevent first-table rows from splitting across pages", () => {

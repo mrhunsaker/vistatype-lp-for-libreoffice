@@ -64,8 +64,26 @@ function vtSetPagePreset_(key){
   letter075:{label:"US Letter with 0.75-inch margins",width:8.5,height:11,margin:0.75},
   letterHalf:{label:"US Letter with 0.5-inch margins",width:8.5,height:11,margin:0.5},
   letterLandscape:{label:"US Letter landscape with 0.75-inch margins",width:11,height:8.5,margin:0.75},
+  ipadMiniPortrait:{label:"iPad mini portrait",width:4.64,height:7.10,margin:0.2},
+  ipadMiniLandscape:{label:"iPad mini landscape",width:7.10,height:4.64,margin:0.2},
   ipad11Portrait:{label:"iPad 11-inch portrait",width:6.21,height:8.94,margin:0.2},
-  ipad11Landscape:{label:"iPad 11-inch landscape",width:8.94,height:6.21,margin:0.2}
+  ipad11Landscape:{label:"iPad 11-inch landscape",width:8.94,height:6.21,margin:0.2},
+  ipadPro11Portrait:{label:"iPad Pro 11-inch portrait",width:6.32,height:9.17,margin:0.2},
+  ipadPro11Landscape:{label:"iPad Pro 11-inch landscape",width:9.17,height:6.32,margin:0.2},
+  ipadAir13Portrait:{label:"iPad Air 13-inch portrait",width:7.76,height:10.35,margin:0.2},
+  ipadAir13Landscape:{label:"iPad Air 13-inch landscape",width:10.35,height:7.76,margin:0.2},
+  ipadPro13Portrait:{label:"iPad Pro 13-inch portrait",width:7.82,height:10.42,margin:0.2},
+  ipadPro13Landscape:{label:"iPad Pro 13-inch landscape",width:10.42,height:7.82,margin:0.2},
+  tablet97Portrait:{label:"9.7-inch tablet portrait",width:5.82,height:7.76,margin:0.2},
+  tablet97Landscape:{label:"9.7-inch tablet landscape",width:7.76,height:5.82,margin:0.2},
+  tablet101Portrait:{label:"10.1-inch tablet portrait",width:5.33,height:8.52,margin:0.2},
+  tablet101Landscape:{label:"10.1-inch tablet landscape",width:8.52,height:5.33,margin:0.2},
+  tablet102Portrait:{label:"10.2-inch tablet portrait",width:6.14,height:8.18,margin:0.2},
+  tablet102Landscape:{label:"10.2-inch tablet landscape",width:8.18,height:6.14,margin:0.2},
+  tablet105Portrait:{label:"10.5-inch tablet portrait",width:6.32,height:8.42,margin:0.2},
+  tablet105Landscape:{label:"10.5-inch tablet landscape",width:8.42,height:6.32,margin:0.2},
+  tablet11Portrait:{label:"11-inch tablet portrait",width:6.30,height:9.01,margin:0.2},
+  tablet11Landscape:{label:"11-inch tablet landscape",width:9.01,height:6.30,margin:0.2}
  };
  var preset=presets[key];
  if(!preset)throw new Error("Unknown page preset.");
@@ -101,6 +119,43 @@ function vtAppendHeaderFooterText_(kind,text){
  if(resource.tabId)end.tabId=resource.tabId;
  Docs.Documents.batchUpdate({requests:[{insertText:{endOfSegmentLocation:end,text:text+"\n"}}]},resource.documentId);
  return "text appended to the document "+kind;
+}
+
+function vtProtectHeadingPagination_(){
+ var resource=vtDocsApiDocumentBody_(),requests=[];
+ function scan(elements){
+  (elements||[]).forEach(function(element){
+   if(element.paragraph){
+    var style=element.paragraph.paragraphStyle||{},type=style.namedStyleType||"";
+    if(type==="TITLE"||type==="SUBTITLE"||/^HEADING_[1-6]$/.test(type)){
+     var range={startIndex:element.startIndex,endIndex:element.endIndex};
+     if(resource.tabId)range.tabId=resource.tabId;
+     requests.push({updateParagraphStyle:{
+      range:range,
+      paragraphStyle:{keepWithNext:true,keepLinesTogether:true},
+      fields:"keepWithNext,keepLinesTogether"
+     }});
+    }
+   }else if(element.table){
+    (element.table.tableRows||[]).forEach(function(row){
+     (row.tableCells||[]).forEach(function(cell){scan(cell.content||[]);});
+    });
+   }
+  });
+ }
+ scan(resource.body.content);
+ if(!requests.length)return "no title or heading paragraphs found in the first document tab";
+ Docs.Documents.batchUpdate({requests:requests},resource.documentId);
+ return requests.length+" title/heading paragraph(s) set to keep with next and keep lines together";
+}
+
+function vtDeleteAllHeadersFooters_(){
+ var resource=vtDocsApiDocumentBody_(),headers=resource.headers||{},footers=resource.footers||{},requests=[];
+ Object.keys(headers).forEach(function(id){requests.push({deleteHeader:{headerId:id}});});
+ Object.keys(footers).forEach(function(id){requests.push({deleteFooter:{footerId:id}});});
+ if(!requests.length)return "no headers or footers to remove";
+ Docs.Documents.batchUpdate({requests:requests},resource.documentId);
+ return "removed "+Object.keys(headers).length+" header(s) and "+Object.keys(footers).length+" footer(s) from the first document tab";
 }
 
 function vtAppendSectionHeaderFooterText_(kind,sectionNumber,text){
@@ -260,6 +315,31 @@ function vtSetFirstTableBorderWidth_(width){
   fields:"borderRight,borderLeft,borderBottom,borderTop"
  }}]},data.documentId);
  return "first table cell borders set to "+width+" pt solid black";
+}
+
+function vtSetAllTableBorderWidths_(width){
+ width=Number(width);
+ if(!isFinite(width)||width<0.5||width>3)throw new Error("Enter a table border width from 0.5 through 3 pt.");
+ var resource=vtDocsApiDocumentBody_(),requests=[],count=0;
+ var border={
+  color:{color:{rgbColor:{red:0,green:0,blue:0}}},
+  width:{magnitude:width,unit:"PT"},
+  dashStyle:"SOLID"
+ };
+ (resource.body.content||[]).forEach(function(element){
+  if(!element.table||typeof element.startIndex!=="number")return;
+  var location={index:element.startIndex};
+  if(resource.tabId)location.tabId=resource.tabId;
+  requests.push({updateTableCellStyle:{
+   tableStartLocation:location,
+   tableCellStyle:{borderRight:border,borderLeft:border,borderBottom:border,borderTop:border},
+   fields:"borderRight,borderLeft,borderBottom,borderTop"
+  }});
+  count++;
+ });
+ if(!count)return "no top-level tables found in the first document tab";
+ Docs.Documents.batchUpdate({requests:requests},resource.documentId);
+ return count+" top-level table(s) set to "+width+" pt solid black borders";
 }
 
 function vtSetFirstTableRowsPreventOverflow_(enabled){

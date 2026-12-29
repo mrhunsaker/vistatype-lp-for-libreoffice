@@ -19,12 +19,16 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | LibreOffice feature group | Google Docs implementation |
 |---|---|
 | Large-print conversion and style sizes | Body size 14–42 pt; heading hierarchy and VistaType colors |
-| Cleanup spaces, tabs, punctuation, dashes, fractions, underscores, square bullets | Conservative default cleanup; tab conversion, underscore collapsing, and square-bullet removal are explicit separate actions |
+| Cleanup spaces, tabs, punctuation, dashes, fractions, underscores, square bullets | Conservative default cleanup; blank-paragraph-run collapsing, underlined-tab conversion, tab/space-combination removal, tab conversion, underscore collapsing, square-bullet removal, and solid-underline italic conversion approximation are explicit separate actions |
 | Hyperlinks | Show addresses as plain text or as clickable URL text; remove hyperlink formatting; white-text cleanup |
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
+| Settings and fill-in lines | Read-only report of observed font/size and page geometry; insert 40-character line at cursor or end, plus fixed 60-character to-margin fallback |
+| Ordinal cleanup | Return superscript ordinal suffixes to baseline while retaining their text |
+| List indentation | Apply the source-derived hanging first-line indent to native list items for the selected even body size |
+| Paragraph and page-tag utilities | Apply source title-case rules to selected text-only paragraphs; remove leading $pg tags; color and count page tags |
 | Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, explicit page breaks before Heading 1, margin presets |
-| Page layout | US Letter portrait/landscape and iPad 11-inch portrait/landscape page presets; true 1/2/3-column section layouts; appendable next-page/continuous section breaks; mirrored/bound margins and other tablet sizes unsupported |
+| Page layout | US Letter portrait/landscape and iPad mini, iPad 11-inch, iPad Pro 11-inch, iPad Air/Pro 13-inch, and legacy 9.7–11-inch tablet presets in both orientations; true 1/2/3-column section layouts; appendable next-page/continuous section breaks; mirrored/bound margins unsupported |
 | Graphics | Resize oversized inline images; alt-description captions |
 | Table colors and headers | Yellow, grayscale, high-contrast bands; first-row/first-column formatting; Docs API high-contrast header styling, first-table row banding, even column widths, row prevent-overflow, and pin/unpin repeating header row |
 | Table conversion | Labeled-paragraph, row-text, column-header-labeled, and one-paragraph-per-cell conversion; first-table transpose and text-only two-/three-column reflow; preflight rejects nested tables, inline images/drawings, hyperlinks, and unsupported embedded objects and replacement helpers roll back inserted content on failure |
@@ -85,3 +89,10 @@ The Advanced Docs API actions can append static text to a selected section's def
 
 
 The Advanced Docs API also supports setting a uniform 0.5–3 pt solid-black border width on every cell edge in the first top-level table. This is intentionally narrower than Writer's document-wide border-weight scaling; see the [Google Docs porting matrix](docs/porting-matrix.md).
+
+
+### Starter-template formatting
+The generated Google Docs starter template now uses the add-on's default **18 pt Atkinson Hyperlegible Next** body style, 1.2 line spacing, 8 pt paragraph-after spacing, and US Letter pages with 0.75-inch margins. Its title and heading sizes/colors follow the Google Docs add-on's large-print hierarchy. It includes styled lists, a yellow/white banded table with a repeating header row, an image placeholder and caption, and static branding in the header/footer. Dynamic page-number fields are not embedded; add them in Google Docs after conversion if required. Google Docs font availability and pagination must be checked in the target Workspace account.
+
+
+The [command-by-command parity audit](docs/command-parity-audit.json) inventories all 191 LibreOffice/OpenOffice macro entry points against the 67 Google Docs side-panel actions, including implemented equivalents, partial equivalents, unimplemented commands, and platform limitations.

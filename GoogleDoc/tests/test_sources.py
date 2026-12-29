@@ -20,18 +20,37 @@ class SourceIntegrityTests(unittest.TestCase):
         actions = re.findall(r'vtButton_\("[^"]+","([A-Za-z0-9_]+)"\)', source)
         handlers = set(re.findall(r'function\s+([A-Za-z0-9_]+)\s*\(', source))
         self.assertTrue(actions, "No CardService actions discovered")
+        self.assertEqual(len(actions), len(set(actions)), "Duplicate CardService actions found")
         self.assertEqual(sorted(set(actions) - handlers), [])
         self.assertIn("setSelectedTextSize", actions)
+        self.assertIn("cleanupOrdinals", actions)
+        self.assertIn("cleanupItalicsApprox", actions)
+        self.assertIn("cleanupUnderlinedTabs", actions)
+        self.assertIn("cleanupTabSpaceCombinations", actions)
+        self.assertIn("cleanupBlankParagraphRuns", actions)
+        self.assertIn("inspectLargePrintSettings", actions)
+        self.assertIn("insertCountedFillInLine", actions)
+        self.assertIn("insertFillInLineAtCursor", actions)
+        self.assertIn("insertFillInToMarginFallback", actions)
+        self.assertIn("normalizeListIndents", actions)
+        self.assertIn("paragraphTitleCase", actions)
+        self.assertIn("refPagesRemoveTag", actions)
+        self.assertIn("refPagesColorTags", actions)
+        self.assertIn("refPagesCount", actions)
         self.assertIn("linksShowAddressesClickable", actions)
         self.assertIn("tableCheckIntegrity", actions)
+        self.assertIn("tableColorRemove", actions)
+        self.assertIn("tableRemoveBlankLinesBefore", actions)
+        self.assertIn("tableCleanText", actions)
         self.assertIn("tableToColumnText", actions)
         self.assertIn("tableRowsToText", actions)
         self.assertIn("tableHeaderRowsToText", actions)
         self.assertIn("tableReflowTwoColumns", actions)
         self.assertIn("tableReflowThreeColumns", actions)
-        for action in ["docsAppendHeader", "docsAppendFooter", "docsAppendNextPageSection", "docsAppendContinuousSection", "docsStyleTableHeader", "docsBandTableRows", "docsDistributeTableColumns", "docsKeepTableRowsTogether", "docsAllowTableRowsToSplit"]:
+        for action in ["docsAppendHeader", "docsAppendFooter", "docsRemoveHeadersFooters", "docsProtectHeadingPagination", "docsAppendNextPageSection", "docsAppendContinuousSection", "docsStyleTableHeader", "docsBandTableRows", "docsDistributeTableColumns", "docsSetAllTableBorderWidths", "docsKeepTableRowsTogether", "docsAllowTableRowsToSplit"]:
             self.assertIn(action, actions)
-        for required in ["vtApplyLargePrint_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_", "vtDistributeFirstTableColumnsEvenly_", "vtSetFirstTableRowsPreventOverflow_", "vtDocsApiIsPageless_"]:
+        self.assertIn("pageSetTabletPreset", actions)
+        for required in ["vtApplyLargePrint_", "vtInspectLargePrintSettings_", "vtInsertCountedFillInLine_", "vtInsertFillInLineAtCursor_", "vtInsertFillInToMarginFallback_", "vtSetListParagraphIndents_", "vtApplyTitleCaseToSelection_", "vtRemoveSelectedPageTags_", "vtColorPageTagsRed_", "vtCountPageTagParagraphs_", "vtCleanupOrdinals_", "vtConvertItalicsToSolidUnderline_", "vtReplaceUnderlinedTabs_", "vtRemoveTabSpaceCombinations_", "vtCollapseBlankParagraphRuns_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_", "vtDistributeFirstTableColumnsEvenly_", "vtSetAllTableBorderWidths_", "vtSetFirstTableRowsPreventOverflow_", "vtDocsApiIsPageless_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):
@@ -43,7 +62,7 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_expected_modules_and_local_docs_exist(self):
         for name in ["cleanup.gs", "formatting.gs", "tables.gs", "graphics_lists.gs", "references.gs", "compatibility.gs", "docs_api.gs"]:
             self.assertTrue((ROOT / "modules" / name).is_file(), name)
-        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md", "docs/table-conversion-boundaries.md", "docs/community.md"]:
+        for path in ["README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/porting-matrix.md", "docs/command-parity-audit.json", "docs/table-conversion-boundaries.md", "docs/community.md"]:
             self.assertTrue((ROOT / path).is_file(), path)
 
     def test_line_spacing_uses_documentapp_multiplier(self):
