@@ -45,6 +45,7 @@ The preparation action:
 - **Remove tab/space combinations:** removes adjacent ordinary spaces plus tabs, and tabs plus ordinary spaces, in either order. It does not change unrelated spaces or paragraph tab stops.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, and double hyphens.
 - **Normalize ordinal superscripts:** returns numeric `st`, `nd`, `rd`, and `th` suffixes to the text baseline when they are currently superscripted. It preserves the suffix characters and leaves already-baseline suffixes unchanged.
+- **Convert italics to bold solid underline (approximation):** converts italic body/table text to upright bold text with a solid underline, leaving spaces and common punctuation un-underlined. The source uses dashed underline, which Google Docs does not expose; this is an explicitly documented approximation.
 - **Collapse repeated underscores:** reduces each run of two or more underscores to one. This shortens fill-in lines; run only when intended.
 - **Insert 40-character fill-in line at cursor:** inserts 40 underlined underscores at the current cursor in paragraph/list-item text, adding one leading space only when an ordinary space does not already precede the cursor. It requires a collapsed cursor position; non-collapsed selections and non-text positions are not handled.
 - **Append 40-character fill-in line:** appends 40 underlined underscores to the end of the document, adding one leading space only when the preceding text does not already end in a space.

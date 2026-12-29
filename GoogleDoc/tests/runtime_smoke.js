@@ -17,10 +17,12 @@ class Text {
   setText(value) { this.value = value; return this; }
   deleteText(start, end) { this.value = this.value.slice(0, start) + this.value.slice(end + 1); return this; }
   appendText(value) { this.value += value; return this; }
-  setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; return this; }
+  setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; this.underlineRanges = this.underlineRanges || []; this.underlineRanges.push(this.underlineRange); return this; }
   setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
   setForegroundColor(start, end, color) { this.colorRanges = this.colorRanges || []; this.colorRanges.push({ start, end, color }); return this; }
   getUnderline(offset) { return (this.underlineMap || {})[offset] === true; }
+  getItalic(offset) { return (this.italicMap || {})[offset] === true; }
+  setItalic(start, end, enabled) { this.italicRange = { start, end, enabled }; return this; }
   insertText(offset, value) { this.value = this.value.slice(0, offset) + value + this.value.slice(offset); return this; }
   getTextAlignment(offset) { return (this.alignmentMap || {})[offset] || "NORMAL"; }
   setTextAlignment(start, end, alignment) { this.alignmentRanges = this.alignmentRanges || []; this.alignmentRanges.push({ start, end, alignment }); return this; }
@@ -163,6 +165,21 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("italic cleanup makes text upright and bold with solid underline except spaces and punctuation", () => {
+  activeBody = new Body(["Hello, world!"]);
+  const text = activeBody.getChild(0).editAsText();
+  text.italicMap = { 0: true };
+  assert.equal(context.vtConvertItalicsToSolidUnderline_(), "1 italic text run(s) converted to bold upright solid underline; dashed underline is unavailable in Google Docs");
+  assert.deepEqual(text.boldRange, { start: 0, end: 12, enabled: true });
+  assert.deepEqual(text.italicRange, { start: 0, end: 12, enabled: false });
+  assert.deepEqual(text.underlineRanges, [
+    { start: 0, end: 12, enabled: true },
+    { start: 5, end: 5, enabled: false },
+    { start: 6, end: 6, enabled: false },
+    { start: 12, end: 12, enabled: false }
+  ]);
+});
 
 run("fill-in-to-margin action uses the documented fixed 60-character fallback", () => {
   activeBody = new Body(["Start"]);

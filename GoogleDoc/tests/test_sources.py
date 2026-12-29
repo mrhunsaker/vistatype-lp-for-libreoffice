@@ -24,6 +24,7 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assertEqual(sorted(set(actions) - handlers), [])
         self.assertIn("setSelectedTextSize", actions)
         self.assertIn("cleanupOrdinals", actions)
+        self.assertIn("cleanupItalicsApprox", actions)
         self.assertIn("cleanupUnderlinedTabs", actions)
         self.assertIn("cleanupTabSpaceCombinations", actions)
         self.assertIn("cleanupBlankParagraphRuns", actions)
@@ -49,7 +50,7 @@ class SourceIntegrityTests(unittest.TestCase):
         for action in ["docsAppendHeader", "docsAppendFooter", "docsRemoveHeadersFooters", "docsProtectHeadingPagination", "docsAppendNextPageSection", "docsAppendContinuousSection", "docsStyleTableHeader", "docsBandTableRows", "docsDistributeTableColumns", "docsSetAllTableBorderWidths", "docsKeepTableRowsTogether", "docsAllowTableRowsToSplit"]:
             self.assertIn(action, actions)
         self.assertIn("pageSetTabletPreset", actions)
-        for required in ["vtApplyLargePrint_", "vtInspectLargePrintSettings_", "vtInsertCountedFillInLine_", "vtInsertFillInLineAtCursor_", "vtInsertFillInToMarginFallback_", "vtSetListParagraphIndents_", "vtApplyTitleCaseToSelection_", "vtRemoveSelectedPageTags_", "vtColorPageTagsRed_", "vtCountPageTagParagraphs_", "vtCleanupOrdinals_", "vtReplaceUnderlinedTabs_", "vtRemoveTabSpaceCombinations_", "vtCollapseBlankParagraphRuns_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_", "vtDistributeFirstTableColumnsEvenly_", "vtSetAllTableBorderWidths_", "vtSetFirstTableRowsPreventOverflow_", "vtDocsApiIsPageless_"]:
+        for required in ["vtApplyLargePrint_", "vtInspectLargePrintSettings_", "vtInsertCountedFillInLine_", "vtInsertFillInLineAtCursor_", "vtInsertFillInToMarginFallback_", "vtSetListParagraphIndents_", "vtApplyTitleCaseToSelection_", "vtRemoveSelectedPageTags_", "vtColorPageTagsRed_", "vtCountPageTagParagraphs_", "vtCleanupOrdinals_", "vtConvertItalicsToSolidUnderline_", "vtReplaceUnderlinedTabs_", "vtRemoveTabSpaceCombinations_", "vtCollapseBlankParagraphRuns_", "vtCleanupAll_", "vtBandTables_", "vtCompatibilityReport_", "vtTableIntegrityReport_", "vtTableRowsToText_", "vtTableHeaderRowsToText_", "vtSetSelectedTextSize_", "vtPinFirstTableHeaderRows_", "vtSetPageColumns_", "vtSetPagePreset_", "vtAppendHeaderFooterText_", "vtInsertSectionBreak_", "vtFormatFirstTableHeaderApi_", "vtBandFirstTableRowsApi_", "vtDistributeFirstTableColumnsEvenly_", "vtSetAllTableBorderWidths_", "vtSetFirstTableRowsPreventOverflow_", "vtDocsApiIsPageless_"]:
             self.assertIn(required, modules + source)
 
     def test_all_internal_helpers_are_defined(self):

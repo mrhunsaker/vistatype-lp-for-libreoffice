@@ -70,3 +70,24 @@ function vtCollapseBlankParagraphRuns_(){
  for(var j=remove.length-1;j>=0;j--)body.removeChild(remove[j]);
  return remove.length+" redundant blank paragraph(s) removed; table cells and tab/NBSP paragraphs are preserved";
 }
+
+function vtConvertItalicsToSolidUnderline_(){
+ var changed=0,notUnderlined=" .!?,:;\u00bf\u00a1";
+ vtWalk_(vtBody_(),function(element){
+  if(element.getType()!==DocumentApp.ElementType.TEXT)return;
+  var text=element.asText(),value=text.getText(),indices=text.getTextAttributeIndices();
+  if(!indices||!indices.length)return;
+  for(var i=0;i<indices.length;i++){
+   var start=indices[i],end=(i+1<indices.length?indices[i+1]:value.length)-1,italic=false;
+   if(end<start)continue;
+   try{italic=text.getItalic(start)===true;}catch(ignore){continue;}
+   if(!italic)continue;
+   text.setBold(start,end,true);
+   text.setItalic(start,end,false);
+   text.setUnderline(start,end,true);
+   for(var j=start;j<=end;j++)if(notUnderlined.indexOf(value.charAt(j))>=0)text.setUnderline(j,j,false);
+   changed++;
+  }
+ });
+ return changed+" italic text run(s) converted to bold upright solid underline; dashed underline is unavailable in Google Docs";
+}

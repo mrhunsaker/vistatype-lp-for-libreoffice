@@ -21,7 +21,7 @@
     "working_branch": "feat/google-docs-template-parity",
     "working_branch_state": "PR #22 remains open; this branch is being extended with the next parity batch. Do not merge without user approval.",
     "pull_request_created_for_this_task": true,
-    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, cursor/append fill-in lines, fixed-width to-margin fallback, list indentation, selected-paragraph title casing, page-tag utilities, ordinal cleanup, underlined-tab conversion, tab/space-combination removal, and blank-paragraph-run collapsing are implemented. CI validation for the latest fill-in fallback batch is pending.",
+    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, cursor/append fill-in lines, fixed-width to-margin fallback, list indentation, selected-paragraph title casing, page-tag utilities, ordinal cleanup, underlined-tab conversion, tab/space-combination removal, blank-paragraph-run collapsing, and italic-to-solid-underline approximation are implemented. CI validation for the latest fill-in and italic batches is pending.",
     "working_branch_head": "335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65",
     "pull_request_number": 22
   },
@@ -46,7 +46,7 @@
   "existing_addon_audit_summary": {
     "status": "Substantial existing implementation. Extend in place; do not rebuild.",
     "known_capabilities_to_verify_in_source": [
-      "Apps Script add-on UI with 80 unique action entry points.",
+      "Apps Script add-on UI with 81 unique action entry points.",
       "Large-print styling, font selection, 14–42 pt sizing, heading hierarchy, and paragraph spacing.",
       "Cleanup for whitespace, tabs, punctuation, fractions, underscores, and bullets.",
       "Hyperlink display/conversion/removal.",
@@ -252,7 +252,7 @@
     }
   ],
   "immediate_next_actions": [
-    "Run Google Docs CI for the fixed-width to-margin fill-in fallback.",
+    "Run Google Docs CI for the cursor fill-in, fixed-width to-margin fallback, and italic-conversion approximation.",
     "Continue source-derived parity with safe text-cleanup and paragraph operations, preserving document structure and table content.",
     "Revisit remaining partial/not-implemented entries without duplicating existing actions.",
     "Perform live Google Workspace validation of template import, page presets, headers/footers, heading pagination, list indentation, reference tags, fill-in lines, cleanup operations, and table workflows."
@@ -316,14 +316,17 @@
       "Added source-default 40-character underlined fill-in-line insertion at the active Google Docs cursor, separate from append-at-end insertion.",
       "Updated the parity inventory to 79 actions, 57 implemented equivalents, 99 partial equivalents, 20 not implemented, and 15 platform-limited.",
       "Added the source-default 60-character fill-to-margin action as an explicitly documented fixed-width fallback because Google Docs does not expose Writer's live cursor-to-margin measurement.",
-      "Updated the parity inventory to 80 actions, 57 implemented equivalents, 100 partial equivalents, 19 not implemented, and 15 platform-limited."
+      "Updated the parity inventory to 80 actions, 57 implemented equivalents, 100 partial equivalents, 19 not implemented, and 15 platform-limited.",
+      "Added a fixed-width 60-character to-margin fallback at the cursor, explicitly marked partial because live margin measurement is unavailable.",
+      "Added italic-to-bold/upright/solid-underline conversion as a documented approximation to the unavailable dashed-underline style.",
+      "Updated the parity inventory to 81 actions, 57 implemented equivalents, 101 partial equivalents, 18 not implemented, and 15 platform-limited."
     ],
     "not_completed": [
       "Further safe parity work across remaining partial/not-implemented commands.",
       "Live Google Workspace import/visual validation of the generated DOCX template.",
-      "Live validation of page presets, header/footer actions, heading pagination, list indentation, reference tags, fill-in lines, cleanup operations, and table workflows."
+      "Live validation of page presets, header/footer actions, heading pagination, list indentation, reference tags, fill-in lines, italic conversion, cleanup operations, and table workflows."
     ],
-    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. The current implementation includes 80 Google Docs actions, including cursor/append 40-character fill-in lines and a 60-character to-margin fallback. Run CI for the latest fallback batch, then continue from GoogleDoc/docs/command-parity-audit.json. Live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. The current implementation includes 81 Google Docs actions, including cursor/append fill-in lines, fixed-width to-margin fallback, and a documented solid-underline approximation for italic conversion. Run CI for the latest batch, then continue from GoogleDoc/docs/command-parity-audit.json. Live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
@@ -393,6 +396,12 @@
       "date": "2026-12-28",
       "branch": "feat/google-docs-template-parity",
       "summary": "Added the 60-character fixed-width fallback for fill-to-right-margin insertion at the cursor; updated parity audit and docs to distinguish it from dynamic Writer layout measurement.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added a documented Google Docs approximation for italic-to-dashed-underline conversion: italic text becomes bold upright solid underline with spaces/punctuation un-underlined.",
       "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
     }
   ]

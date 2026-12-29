@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice macro inventories each expose 191 entry points; their exported names match. The Google Docs side panel exposes 80 actions, several of which combine multiple source commands or parameterize the fixed-size variants. The source-derived inventory currently classifies 57 entries as implemented equivalents, 100 as partial equivalents, 19 as not implemented, and 15 as platform-limited. These are per-macro counts, not counts of distinct Google features. See the [complete command-by-command audit](command-parity-audit.json). “Implemented equivalent” does not imply identical Writer behavior or live Workspace validation.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice macro inventories each expose 191 entry points; their exported names match. The Google Docs side panel exposes 81 actions, several of which combine multiple source commands or parameterize the fixed-size variants. The source-derived inventory currently classifies 57 entries as implemented equivalents, 101 as partial equivalents, 18 as not implemented, and 15 as platform-limited. These are per-macro counts, not counts of distinct Google features. See the [complete command-by-command audit](command-parity-audit.json). “Implemented equivalent” does not imply identical Writer behavior or live Workspace validation.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
@@ -11,6 +11,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | List indentation | Implemented equivalent, scoped | Applies the source-derived first-line hanging-indent tier to native Google Docs list items using the selected even 14–42 pt body size. Custom paragraphs styled as Writer List Paragraph are not detected. |
 | Paragraph title case | Implemented equivalent, scoped | Applies the source macro small-word rules to selected text-only paragraphs. Requires an explicit selection; paragraphs with embedded non-text elements are skipped and mixed character formatting may be flattened. |
 | Ordinal superscripts | Implemented equivalent | Removes superscript baseline offset from numeric st/nd/rd/th suffixes while retaining the suffix text. |
+| Italics conversion | Partial | Converts italic body/table text to bold upright solid underline, leaving spaces and punctuation un-underlined. Google Docs does not expose the source dashed-underline style. |
 | Underlined tabs | Implemented equivalent, scoped | Replaces only underlined tab characters with underlined underscores in body and table text. |
 | Tab/space combinations | Implemented equivalent, scoped | Removes ordinary-space-plus-tab and tab-plus-ordinary-space sequences in body and table text, without normalizing unrelated spaces or tab stops. |
 | Blank paragraph runs | Implemented equivalent, scoped | Collapses consecutive space-only body paragraphs to one; preserves tabs, NBSPs, table-cell paragraphs, and the terminal paragraph. |
