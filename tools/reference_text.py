@@ -77,9 +77,15 @@ PIPELINE = [
 # ---- Google Docs add-on ----------------------------------------------------
 
 GOOGLE_INPUTS = [
-    ("Body size (14–42 pt)", "The size used by Prepare document, Apply large-print styles and Set selected "
-     "text size. Starts at 18."),
-    ("Print page number", "The number used by Append $pg marker; 1 to 4 digits."),
+    ("Body size (14–42 pt)", "Used by Prepare document, Apply large-print styles and Set selected text size. "
+     "Starts at 18."),
+    ("Header text to append", "For Append text to document header."),
+    ("Footer text to append", "For Append text to document footer."),
+    ("Section number (1 = first section)", "For the two section header and footer buttons."),
+    ("Section-specific header text", "For Append text to section header."),
+    ("Section-specific footer text", "For Append text to section footer."),
+    ("First-table border width (0.5–3 pt)", "For Set first-table border width."),
+    ("Print page number", "Used by Append $pg marker; 1 to 4 digits."),
 ]
 
 REGEX_WARNING = (
@@ -91,12 +97,28 @@ REGEX_WARNING = (
 
 # action function -> (acts on, what it does, caution)
 GOOGLE_ACTIONS = {
-    "prepareDocument": ("Whole document", "Applies large-print styles at the body size, runs the safe "
-                        "cleanup, then bands every table yellow and white.", "See the warning above."),
-    "applyCustomLargePrint": ("Body", "Sets 0.75 in margins, Atkinson Hyperlegible Next, 1.2 line spacing "
-                              "and 8 pt paragraph spacing. Title is body size + 14 pt, Subtitle + 6, "
-                              "Heading 1 + 10, 2 + 7, 3 + 5, 4 and 5 + 3; headings 1 to 5 are colored.",
-                              "Fixed-width fonts are replaced too."),
+    "tableRepeatHeaderRow": ('First table, first tab', 'Repeats the first row on each page.', 'Needs the Docs API service.'),
+    "tableUnpinHeaderRows": ('First table, first tab', 'Stops repeating the header row.', 'Needs the Docs API service.'),
+    "pageSetTwoColumns": ('All sections, first tab', 'Two text columns with 18 pt space after each.', 'Needs the Docs API service and Pages mode.'),
+    "pageSetThreeColumns": ('All sections, first tab', 'Three text columns with 18 pt space after each.', 'Needs the Docs API service and Pages mode.'),
+    "pageSetOneColumn": ('All sections, first tab', 'Returns to one column.', 'Needs the Docs API service and Pages mode.'),
+    "pageSetLetterLandscape": ('First document tab', 'US Letter landscape (11 x 8.5 in) with 0.75 in margins.', 'Needs the Docs API service and Pages mode.'),
+    "pageSetIpad11Portrait": ('First document tab', '6.21 x 8.94 in page with 0.2 in margins.', 'Needs the Docs API service and Pages mode.'),
+    "pageSetIpad11Landscape": ('First document tab', '8.94 x 6.21 in page with 0.2 in margins.', 'Needs the Docs API service and Pages mode.'),
+    "docsAppendHeader": ('Default header', 'Adds the typed text to the end of the header, creating one if needed.', 'Running it again adds the text again. Needs the Docs API service and Pages mode.'),
+    "docsAppendFooter": ('Default footer', 'Adds the typed text to the end of the footer, creating one if needed.', 'Running it again adds the text again. Needs the Docs API service and Pages mode.'),
+    "docsAppendSectionHeader": ('One section’s header', 'Adds the typed text to the header of the numbered section.', 'Needs the Docs API service and Pages mode.'),
+    "docsAppendSectionFooter": ('One section’s footer', 'Adds the typed text to the footer of the numbered section.', 'Needs the Docs API service and Pages mode.'),
+    "docsAppendNextPageSection": ('End of the first tab', 'Appends a section break that starts a new page.', 'Needs the Docs API service and Pages mode.'),
+    "docsAppendContinuousSection": ('End of the first tab', 'Appends a section break on the same page.', 'Needs the Docs API service and Pages mode.'),
+    "docsStyleTableHeader": ('First table, first tab', 'First row: dark purple fill, bold white text, 6 pt padding, centered vertically.', 'Needs the Docs API service.'),
+    "docsBandTableRows": ('First table, first tab', 'Purple first row, then cream and white rows, with padding.', 'Does not set header text to white: use the header button too. Needs the Docs API service.'),
+    "docsDistributeTableColumns": ('First table, first tab', 'Makes the columns equal widths.', 'Needs the Docs API service.'),
+    "docsSetTableBorderWidth": ('First table, first tab', 'Solid black borders of the typed width.', 'Needs the Docs API service.'),
+    "docsKeepTableRowsTogether": ('First table, first tab', 'Rows do not split across pages.', 'Needs the Docs API service and Pages mode.'),
+    "docsAllowTableRowsToSplit": ('First table, first tab', 'Rows may split across pages.', 'Needs the Docs API service and Pages mode.'),
+    "prepareDocument": ('Whole document', 'Sets 0.75 in margins, applies large-print styles at the body size, runs the safe cleanup, then bands every table yellow and white.', 'See the warning above.'),
+    "applyCustomLargePrint": ('Body', 'Sets Atkinson Hyperlegible Next, 1.2 line spacing and 8 pt paragraph spacing. Title is body size + 14 pt, Subtitle + 6, Heading 1 + 10, 2 + 7, 3 + 5, 4 and 5 + 3; headings 1 to 5 are colored. Margins are not changed.', 'Fixed-width fonts are replaced too.'),
     "setSelectedTextSize": ("Selection", "Sets the selected characters to the body size.", "Select text first."),
     "normalizeHeadingStyles": ("Headings", "Sets space before (18 pt for Heading 1, else 12), 8 pt after and "
                                "1.2 line spacing.", ""),
@@ -142,9 +164,9 @@ GOOGLE_ACTIONS = {
                                 "Text only; formatting is lost."),
     "listsToText": ("Top-level list items", "Turns list items into paragraphs with typed numbers or bullets.",
                     "Check numbering afterwards."),
-    "pageLetter1Inch": ("Margins", "All margins 72 pt (1 in). Paper size is not changed.", ""),
-    "pageLetter075Inch": ("Margins", "All margins 54 pt (0.75 in). Paper size is not changed.", ""),
-    "pageLetterHalfInch": ("Margins", "All margins 36 pt (0.5 in). Paper size is not changed.", ""),
+    "pageLetter1Inch": ('First document tab', 'Sets US Letter (8.5 x 11 in) paper with 1 in margins.', 'Needs the Docs API service and Pages mode.'),
+    "pageLetter075Inch": ('First document tab', 'Sets US Letter (8.5 x 11 in) paper with 0.75 in margins.', 'Needs the Docs API service and Pages mode.'),
+    "pageLetterHalfInch": ('First document tab', 'Sets US Letter (8.5 x 11 in) paper with 0.5 in margins.', 'Needs the Docs API service and Pages mode.'),
     "pageBreaksBeforeHeading1": ("Body", "Inserts a page break before each Heading 1 after the first element.",
                                  "Running it twice adds breaks twice."),
     "graphicsResize": ("Inline images", "Shrinks images wider than 468 pt (6.5 in), keeping proportion.", ""),
@@ -163,6 +185,24 @@ GOOGLE_ACTIONS = {
 
 # every other Apps Script function
 GOOGLE_HELPERS = {
+    'vtDocsApiDocumentBody_': 'Reads the first document tab through the Docs API.',
+    'vtDocsApiFirstTableLocation_': 'Finds where the first table starts.',
+    'vtPinFirstTableHeaderRows_': 'Pins or unpins the header row.',
+    'vtDocsApiIsPageless_': 'True for a pageless document.',
+    'vtSetPageColumns_': 'Sets 1 to 3 columns.',
+    'vtSetPagePreset_': 'Sets paper size and margins from a preset.',
+    'vtAppendHeaderFooterText_': 'Appends to the default header or footer.',
+    'vtAppendSectionHeaderFooterText_': 'Appends to one section’s header or footer.',
+    'vtInsertSectionBreak_': 'Appends a section break.',
+    'vtFirstTableData_': 'The first table with its Docs API data.',
+    'vtTableLogicalColumnCount_': 'Counts columns including merged spans.',
+    'vtTableCellStyleRequest_': 'Builds a cell style request for one row.',
+    'vtFormatFirstTableHeaderApi_': 'Styles the first table’s header row.',
+    'vtBandFirstTableRowsApi_': 'Bands the first table’s rows.',
+    'vtDistributeFirstTableColumnsEvenly_': 'Equalizes column widths.',
+    'vtSetFirstTableBorderWidth_': 'Sets border width.',
+    'vtSetFirstTableRowsPreventOverflow_': 'Controls row splitting.',
+    'vtTableCellUnsupportedContent_': 'Names content that would be lost by converting a cell to text.',
     "onHomepage": "Builds the side-panel card: inputs, five sections and their buttons.",
     "vtButton_": "Makes a button that calls the named function.",
     "vtNotify_": "Shows a notification.",
@@ -182,10 +222,10 @@ GOOGLE_HELPERS = {
     "vtMakeWhiteTextVisible_": "White text to black.",
     "vtCompatibilityReport_": "Counts document structures.",
     "vtWalk_": "Calls a function on an element and all its children.",
-    "vtApplyLargePrint_": "Margins, font, sizes, heading colors and spacing.",
+    "vtApplyLargePrint_": "Font, sizes, heading colors and spacing.",
     "vtNormalizeHeadings_": "Heading spacing.",
     "vtResetFontSizes_": "All text to the default font and size.",
-    "vtSetMargins_": "Sets all four margins in points.",
+    "vtSetMargins_": "Sets all four margins in points; paper size unchanged.",
     "vtMarkCaption_": "Formats an inserted caption.",
     "vtInsertBreaksBeforeH1_": "Page breaks before Heading 1.",
     "vtSetSelectedTextSize_": "Sizes the selected characters.",
@@ -206,7 +246,7 @@ GOOGLE_HELPERS = {
     "vtFormatFirstColumnHeaders_": "Styles first columns.",
     "vtTableIntegrityReport_": "Builds the table report.",
     "vtFirstTopLevelTable_": "Finds the first table that is not inside another element.",
-    "vtTableTextMatrix_": "A rectangular table as rows of text; refuses pictures, drawings and merges.",
+    "vtTableTextMatrix_": "A rectangular table as rows of text; refuses ragged tables and content that would be lost.",
     "vtTableToColumnText_": "Table to one paragraph per cell.",
     "vtReflowTable_": "Reflows a table to 2 or 3 columns.",
     "vtReplaceFirstTableWithParagraphs_": "Replaces a table with lines, undoing on failure.",

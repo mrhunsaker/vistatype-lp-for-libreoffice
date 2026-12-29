@@ -293,7 +293,7 @@ def google_reference():
     total = sum(len(b) for _t, b in sections)
     out = ["# Google Docs add-on: complete reference", "", NOTE, "",
            "Validated with syntax and mocked tests only; **not run in a live Google Workspace account**.", "",
-           "This reference covers only the Google Docs add-on: how it fits together, both input boxes, all %d "
+           "This reference covers only the Google Docs add-on: how it fits together, its input boxes, all %d "
            "buttons, its starter template and every function. It is written in Apps Script and shares no code "
            "with the Writer extensions." % total, "",
            "## Contents", "", "- [How it fits together](#how-it-fits-together)",
@@ -304,8 +304,18 @@ def google_reference():
 flowchart LR
   U[Google Docs side panel] --> C[Code.gs card and actions]
   C --> M[modules: formatting, cleanup, tables, graphics and lists, references, compatibility]
-  M -->|DocumentApp| D[(Current document)]"""), "",
-           "It asks for access to the current document and to show its panel; nothing else.", "",
+  M -->|DocumentApp| D[(Current document)]
+  C --> A[docs_api module]
+  A -->|Advanced Docs service| D"""), "",
+           "It asks for access to the current document and to show its panel; nothing else. Page size, columns, "
+           "headers, footers, section breaks and some table styling need the **Google Docs API** advanced "
+           "service enabled in the Apps Script project, and act on the first document tab.", "", mermaid("""
+flowchart TD
+  B[Click a Docs API button] --> S{Docs API service enabled?}
+  S -->|no| E[Message: enable the service]
+  S -->|yes| P{Needs pages, and document is pageless?}
+  P -->|yes| F[Message: switch to Pages mode]
+  P -->|no| R[Apply to the first document tab]"""), "",
            "## Side panel", "", table(["Box", "Use"], T.GOOGLE_INPUTS), "",
            "Each button shows a notification with a count or a reason. Google Docs’ own Undo applies.", "",
            mermaid("""
@@ -319,9 +329,9 @@ sequenceDiagram
   S->>D: read or change
   S-->>P: notification
   P-->>U: count or message"""), "",
-           "**Prepare document** runs three steps:", "", mermaid("""
+           "**Prepare document** runs four steps:", "", mermaid("""
 flowchart LR
-  A[Apply large-print styles] --> B[Run all safe cleanup] --> C[Band tables yellow and white]"""), "",
+  M[Set 0.75 in margins] --> A[Apply large-print styles] --> B[Run all safe cleanup] --> C[Band tables yellow and white]"""), "",
            "## Buttons", "", T.REGEX_WARNING, ""]
     for heading, buttons in sections:
         rows = []
@@ -342,8 +352,8 @@ flowchart LR
 flowchart LR
   A[build_assets.py] --> B[Template .docx] --> C[Upload to Drive] --> D[Open with Google Docs] --> E[Replace text, then Prepare document]"""), "",
             "## Differences from the Writer add-ons", "",
-            "- No toolbar or dialogs: one side panel. No page size, binding margins, page number bars or PDF page "
-            "mapping.",
+            "- No toolbar or dialogs: one side panel. Fewer page sizes, no binding margins, page number bars or PDF "
+            "page mapping.",
             "- It uses its own, paler colors, and Atkinson Hyperlegible Next only: it does **not** move "
             "fixed-width text to the Mono font or remap unknown styles.", "",
             "## Function reference", ""]

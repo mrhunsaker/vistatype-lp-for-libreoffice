@@ -228,6 +228,6 @@ Paragraph commands act at the cursor. Table commands act on the table holding th
 | Remove links and their formatting | `LinksRemove` | Removes links and their blue underline. The words stay. |
 | Insert a fill-in line | `InsertFillInLine` | Inserts a fill-in line at the cursor. |
 | Fill in to the right margin | `InsertFillInToMargin` | Draws a fill-in line to the right margin. |
-| Attach the large-print template | `TemplateAttach` | Loads styles from LargePrintTemplate.ott in your template folder. |
+| Attach the large-print template | `TemplateAttach` | Loads styles from LargePrintTemplate_LO.ott in your template folder. |
 | Attach the template and convert | `TemplateAttachAndConvert` | Attaches that template, then converts at the current large size (or 18 pt). |
 | File format check | `ReportCompatibility` | Says whether the file format can keep the formatting. |

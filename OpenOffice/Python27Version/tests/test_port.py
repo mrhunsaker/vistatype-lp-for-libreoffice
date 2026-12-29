@@ -28,7 +28,7 @@ class PortRuleTests(unittest.TestCase):
             def __iter__(self):
                 return self.value.__iter__()
 
-        compat.repair_byte_sequences(type("Uno", (), {"ByteSequence": ByteSequence}))
+        compat.repair_byte_sequences(type(str("Uno"), (), {"ByteSequence": ByteSequence}))
         self.assertEqual(list(ByteSequence(str("ab"))), [str("a"), str("b")])
 
     def test_monospace_names(self):

@@ -132,7 +132,7 @@ NOTES = {
     'LinksShowAddressesAsText': 'Web links become their address as plain text.',
     'LinksShowAddresses': 'Links show their address and stay clickable.',
     'LinksRemove': 'Removes links and their blue underline. The words stay.',
-    'TemplateAttach': 'Loads styles from LargePrintTemplate.ott in your template folder.',
+    'TemplateAttach': 'Loads styles from LargePrintTemplate_OO.ott in your template folder.',
     'TemplateAttachAndConvert': 'Attaches that template, then converts at the current large size (or 18 pt).',
     'ReportCompatibility': 'Says whether the file format can keep the formatting.',
     'InspectLargePrintSettings': 'Shows the default font, size and page size.',

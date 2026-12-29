@@ -19,7 +19,7 @@ from vistatype_lp.conversions import run_large_print_conversion  # noqa: E402
 
 
 def main():
-    target = os.path.join(ROOT, "python", "vistatype_lp", "LargePrintTemplate.ott")
+    target = os.path.join(ROOT, "python", "vistatype_lp", "LargePrintTemplate_LO.ott")
     process, profile = P.start_soffice(2190)
     try:
         P.Ctx.desktop = P.connect(2190)

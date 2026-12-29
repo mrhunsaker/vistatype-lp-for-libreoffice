@@ -6,7 +6,7 @@
 
 Validated with syntax and mocked tests only; **not run in a live Google Workspace account**.
 
-This reference covers only the Google Docs add-on: how it fits together, both input boxes, all 42 buttons, its starter template and every function. It is written in Apps Script and shares no code with the Writer extensions.
+This reference covers only the Google Docs add-on: how it fits together, its input boxes, all 62 buttons, its starter template and every function. It is written in Apps Script and shares no code with the Writer extensions.
 
 ## Contents
 
@@ -24,16 +24,33 @@ flowchart LR
   U[Google Docs side panel] --> C[Code.gs card and actions]
   C --> M[modules: formatting, cleanup, tables, graphics and lists, references, compatibility]
   M -->|DocumentApp| D[(Current document)]
+  C --> A[docs_api module]
+  A -->|Advanced Docs service| D
 ```
 
-It asks for access to the current document and to show its panel; nothing else.
+It asks for access to the current document and to show its panel; nothing else. Page size, columns, headers, footers, section breaks and some table styling need the **Google Docs API** advanced service enabled in the Apps Script project, and act on the first document tab.
+
+```mermaid
+flowchart TD
+  B[Click a Docs API button] --> S{Docs API service enabled?}
+  S -->|no| E[Message: enable the service]
+  S -->|yes| P{Needs pages, and document is pageless?}
+  P -->|yes| F[Message: switch to Pages mode]
+  P -->|no| R[Apply to the first document tab]
+```
 
 ## Side panel
 
 | Box | Use |
 |---|---|
-| Body size (14–42 pt) | The size used by Prepare document, Apply large-print styles and Set selected text size. Starts at 18. |
-| Print page number | The number used by Append $pg marker; 1 to 4 digits. |
+| Body size (14–42 pt) | Used by Prepare document, Apply large-print styles and Set selected text size. Starts at 18. |
+| Header text to append | For Append text to document header. |
+| Footer text to append | For Append text to document footer. |
+| Section number (1 = first section) | For the two section header and footer buttons. |
+| Section-specific header text | For Append text to section header. |
+| Section-specific footer text | For Append text to section footer. |
+| First-table border width (0.5–3 pt) | For Set first-table border width. |
+| Print page number | Used by Append $pg marker; 1 to 4 digits. |
 
 Each button shows a notification with a count or a reason. Google Docs’ own Undo applies.
 
@@ -50,11 +67,11 @@ sequenceDiagram
   P-->>U: count or message
 ```
 
-**Prepare document** runs three steps:
+**Prepare document** runs four steps:
 
 ```mermaid
 flowchart LR
-  A[Apply large-print styles] --> B[Run all safe cleanup] --> C[Band tables yellow and white]
+  M[Set 0.75 in margins] --> A[Apply large-print styles] --> B[Run all safe cleanup] --> C[Band tables yellow and white]
 ```
 
 ## Buttons
@@ -65,8 +82,8 @@ flowchart LR
 
 | Button | Function | Acts on | What it does | Watch for |
 |---|---|---|---|---|
-| Prepare document | `prepareDocument` | Whole document | Applies large-print styles at the body size, runs the safe cleanup, then bands every table yellow and white. | See the warning above. |
-| Apply large-print styles | `applyCustomLargePrint` | Body | Sets 0.75 in margins, Atkinson Hyperlegible Next, 1.2 line spacing and 8 pt paragraph spacing. Title is body size + 14 pt, Subtitle + 6, Heading 1 + 10, 2 + 7, 3 + 5, 4 and 5 + 3; headings 1 to 5 are colored. | Fixed-width fonts are replaced too. |
+| Prepare document | `prepareDocument` | Whole document | Sets 0.75 in margins, applies large-print styles at the body size, runs the safe cleanup, then bands every table yellow and white. | See the warning above. |
+| Apply large-print styles | `applyCustomLargePrint` | Body | Sets Atkinson Hyperlegible Next, 1.2 line spacing and 8 pt paragraph spacing. Title is body size + 14 pt, Subtitle + 6, Heading 1 + 10, 2 + 7, 3 + 5, 4 and 5 + 3; headings 1 to 5 are colored. Margins are not changed. | Fixed-width fonts are replaced too. |
 | Set selected text size | `setSelectedTextSize` | Selection | Sets the selected characters to the body size. | Select text first. |
 | Normalize heading styles | `normalizeHeadingStyles` | Headings | Sets space before (18 pt for Heading 1, else 12), 8 pt after and 1.2 line spacing. | – |
 | Reset direct font sizes | `resetDirectFontSizes` | Body | Sets all text to Atkinson Hyperlegible Next 18 pt. | Ignores the body size box and flattens heading sizes. |
@@ -105,18 +122,38 @@ flowchart LR
 | Convert first table with column labels | `tableHeaderRowsToText` | First top-level table | One line per cell, labeled with its column header. | Replaces the table. |
 | Reflow first table to 2 columns | `tableReflowTwoColumns` | First top-level table | Rearranges the cell texts into 2 columns. | Text only; formatting is lost. |
 | Reflow first table to 3 columns | `tableReflowThreeColumns` | First top-level table | Rearranges the cell texts into 3 columns. | Text only; formatting is lost. |
+| Repeat first table header row | `tableRepeatHeaderRow` | First table, first tab | Repeats the first row on each page. | Needs the Docs API service. |
+| Stop repeating first table header row | `tableUnpinHeaderRows` | First table, first tab | Stops repeating the header row. | Needs the Docs API service. |
 | Convert list items to plain text | `listsToText` | Top-level list items | Turns list items into paragraphs with typed numbers or bullets. | Check numbering afterwards. |
 
 ### Page layout and graphics
 
 | Button | Function | Acts on | What it does | Watch for |
 |---|---|---|---|---|
-| US Letter · 1 inch margins | `pageLetter1Inch` | Margins | All margins 72 pt (1 in). Paper size is not changed. | – |
-| US Letter · 0.75 inch margins | `pageLetter075Inch` | Margins | All margins 54 pt (0.75 in). Paper size is not changed. | – |
-| US Letter · 0.5 inch margins | `pageLetterHalfInch` | Margins | All margins 36 pt (0.5 in). Paper size is not changed. | – |
+| US Letter page · 1 inch margins | `pageLetter1Inch` | First document tab | Sets US Letter (8.5 x 11 in) paper with 1 in margins. | Needs the Docs API service and Pages mode. |
+| US Letter page · 0.75 inch margins | `pageLetter075Inch` | First document tab | Sets US Letter (8.5 x 11 in) paper with 0.75 in margins. | Needs the Docs API service and Pages mode. |
+| US Letter page · 0.5 inch margins | `pageLetterHalfInch` | First document tab | Sets US Letter (8.5 x 11 in) paper with 0.5 in margins. | Needs the Docs API service and Pages mode. |
 | Insert page breaks before Heading 1 | `pageBreaksBeforeHeading1` | Body | Inserts a page break before each Heading 1 after the first element. | Running it twice adds breaks twice. |
 | Resize oversized images | `graphicsResize` | Inline images | Shrinks images wider than 468 pt (6.5 in), keeping proportion. | – |
 | Insert captions from image descriptions | `graphicsShowDescriptions` | Images with alt text | Inserts each description under its image, centered italic 14 pt gray; skips ones already there. | 14 pt italic is small for large print. |
+| Set all sections to 2 page columns | `pageSetTwoColumns` | All sections, first tab | Two text columns with 18 pt space after each. | Needs the Docs API service and Pages mode. |
+| Set all sections to 3 page columns | `pageSetThreeColumns` | All sections, first tab | Three text columns with 18 pt space after each. | Needs the Docs API service and Pages mode. |
+| Restore 1 page column | `pageSetOneColumn` | All sections, first tab | Returns to one column. | Needs the Docs API service and Pages mode. |
+| US Letter landscape | `pageSetLetterLandscape` | First document tab | US Letter landscape (11 x 8.5 in) with 0.75 in margins. | Needs the Docs API service and Pages mode. |
+| iPad 11-inch portrait | `pageSetIpad11Portrait` | First document tab | 6.21 x 8.94 in page with 0.2 in margins. | Needs the Docs API service and Pages mode. |
+| iPad 11-inch landscape | `pageSetIpad11Landscape` | First document tab | 8.94 x 6.21 in page with 0.2 in margins. | Needs the Docs API service and Pages mode. |
+| Append text to document header | `docsAppendHeader` | Default header | Adds the typed text to the end of the header, creating one if needed. | Running it again adds the text again. Needs the Docs API service and Pages mode. |
+| Append text to document footer | `docsAppendFooter` | Default footer | Adds the typed text to the end of the footer, creating one if needed. | Running it again adds the text again. Needs the Docs API service and Pages mode. |
+| Append text to section header | `docsAppendSectionHeader` | One section’s header | Adds the typed text to the header of the numbered section. | Needs the Docs API service and Pages mode. |
+| Append text to section footer | `docsAppendSectionFooter` | One section’s footer | Adds the typed text to the footer of the numbered section. | Needs the Docs API service and Pages mode. |
+| Append next-page section break | `docsAppendNextPageSection` | End of the first tab | Appends a section break that starts a new page. | Needs the Docs API service and Pages mode. |
+| Append continuous section break | `docsAppendContinuousSection` | End of the first tab | Appends a section break on the same page. | Needs the Docs API service and Pages mode. |
+| Style first table header with high contrast | `docsStyleTableHeader` | First table, first tab | First row: dark purple fill, bold white text, 6 pt padding, centered vertically. | Needs the Docs API service. |
+| Band first table rows using Docs API | `docsBandTableRows` | First table, first tab | Purple first row, then cream and white rows, with padding. | Does not set header text to white: use the header button too. Needs the Docs API service. |
+| Distribute first table columns evenly | `docsDistributeTableColumns` | First table, first tab | Makes the columns equal widths. | Needs the Docs API service. |
+| Set first-table border width | `docsSetTableBorderWidth` | First table, first tab | Solid black borders of the typed width. | Needs the Docs API service. |
+| Keep first table rows intact across pages | `docsKeepTableRowsTogether` | First table, first tab | Rows do not split across pages. | Needs the Docs API service and Pages mode. |
+| Allow first table rows to split | `docsAllowTableRowsToSplit` | First table, first tab | Rows may split across pages. | Needs the Docs API service and Pages mode. |
 
 ### Contents and print-page references
 
@@ -150,7 +187,7 @@ flowchart LR
 
 ## Differences from the Writer add-ons
 
-- No toolbar or dialogs: one side panel. No page size, binding margins, page number bars or PDF page mapping.
+- No toolbar or dialogs: one side panel. Fewer page sizes, no binding margins, page number bars or PDF page mapping.
 - It uses its own, paler colors, and Atkinson Hyperlegible Next only: it does **not** move fixed-width text to the Mono font or remap unknown styles.
 
 ## Function reference
@@ -195,9 +232,9 @@ flowchart LR
 | `tableCheckIntegrity` | Action of the “Check table integrity” button. |
 | `tableToAccessibleList` | Action of the “Convert tables to accessible text” button. |
 | `tableTranspose` | Action of the “Transpose first table” button. |
-| `pageLetter1Inch` | Action of the “US Letter · 1 inch margins” button. |
-| `pageLetter075Inch` | Action of the “US Letter · 0.75 inch margins” button. |
-| `pageLetterHalfInch` | Action of the “US Letter · 0.5 inch margins” button. |
+| `pageLetter1Inch` | Action of the “US Letter page · 1 inch margins” button. |
+| `pageLetter075Inch` | Action of the “US Letter page · 0.75 inch margins” button. |
+| `pageLetterHalfInch` | Action of the “US Letter page · 0.5 inch margins” button. |
 | `pageBreaksBeforeHeading1` | Action of the “Insert page breaks before Heading 1” button. |
 | `graphicsResize` | Action of the “Resize oversized images” button. |
 | `graphicsShowDescriptions` | Action of the “Insert captions from image descriptions” button. |
@@ -207,6 +244,26 @@ flowchart LR
 | `refPagesValidate` | Action of the “Validate $pg markers” button. |
 | `tocCleanText` | Action of the “Clean table of contents” button. |
 | `reportCompatibility` | Action of the “Compatibility report” button. |
+| `tableRepeatHeaderRow` | Action of the “Repeat first table header row” button. |
+| `tableUnpinHeaderRows` | Action of the “Stop repeating first table header row” button. |
+| `pageSetOneColumn` | Action of the “Restore 1 page column” button. |
+| `pageSetTwoColumns` | Action of the “Set all sections to 2 page columns” button. |
+| `pageSetThreeColumns` | Action of the “Set all sections to 3 page columns” button. |
+| `pageSetLetterLandscape` | Action of the “US Letter landscape” button. |
+| `pageSetIpad11Portrait` | Action of the “iPad 11-inch portrait” button. |
+| `pageSetIpad11Landscape` | Action of the “iPad 11-inch landscape” button. |
+| `docsAppendHeader` | Action of the “Append text to document header” button. |
+| `docsAppendFooter` | Action of the “Append text to document footer” button. |
+| `docsAppendSectionHeader` | Action of the “Append text to section header” button. |
+| `docsAppendSectionFooter` | Action of the “Append text to section footer” button. |
+| `docsAppendNextPageSection` | Action of the “Append next-page section break” button. |
+| `docsAppendContinuousSection` | Action of the “Append continuous section break” button. |
+| `docsStyleTableHeader` | Action of the “Style first table header with high contrast” button. |
+| `docsBandTableRows` | Action of the “Band first table rows using Docs API” button. |
+| `docsDistributeTableColumns` | Action of the “Distribute first table columns evenly” button. |
+| `docsSetTableBorderWidth` | Action of the “Set first-table border width” button. |
+| `docsKeepTableRowsTogether` | Action of the “Keep first table rows intact across pages” button. |
+| `docsAllowTableRowsToSplit` | Action of the “Allow first table rows to split” button. |
 
 ### modules/cleanup.gs
 
@@ -230,15 +287,37 @@ flowchart LR
 |---|---|
 | `vtCompatibilityReport_` | Counts document structures. |
 
+### modules/docs_api.gs
+
+| Function | What it does |
+|---|---|
+| `vtDocsApiDocumentBody_` | Reads the first document tab through the Docs API. |
+| `vtDocsApiFirstTableLocation_` | Finds where the first table starts. |
+| `vtPinFirstTableHeaderRows_` | Pins or unpins the header row. |
+| `vtDocsApiIsPageless_` | True for a pageless document. |
+| `vtSetPageColumns_` | Sets 1 to 3 columns. |
+| `vtSetPagePreset_` | Sets paper size and margins from a preset. |
+| `vtAppendHeaderFooterText_` | Appends to the default header or footer. |
+| `vtAppendSectionHeaderFooterText_` | Appends to one section’s header or footer. |
+| `vtInsertSectionBreak_` | Appends a section break. |
+| `vtFirstTableData_` | The first table with its Docs API data. |
+| `vtTableLogicalColumnCount_` | Counts columns including merged spans. |
+| `vtTableCellStyleRequest_` | Builds a cell style request for one row. |
+| `vtFormatFirstTableHeaderApi_` | Styles the first table’s header row. |
+| `vtBandFirstTableRowsApi_` | Bands the first table’s rows. |
+| `vtDistributeFirstTableColumnsEvenly_` | Equalizes column widths. |
+| `vtSetFirstTableBorderWidth_` | Sets border width. |
+| `vtSetFirstTableRowsPreventOverflow_` | Controls row splitting. |
+
 ### modules/formatting.gs
 
 | Function | What it does |
 |---|---|
 | `vtWalk_` | Calls a function on an element and all its children. |
-| `vtApplyLargePrint_` | Margins, font, sizes, heading colors and spacing. |
+| `vtApplyLargePrint_` | Font, sizes, heading colors and spacing. |
 | `vtNormalizeHeadings_` | Heading spacing. |
 | `vtResetFontSizes_` | All text to the default font and size. |
-| `vtSetMargins_` | Sets all four margins in points. |
+| `vtSetMargins_` | Sets all four margins in points; paper size unchanged. |
 | `vtMarkCaption_` | Formats an inserted caption. |
 | `vtInsertBreaksBeforeH1_` | Page breaks before Heading 1. |
 | `vtSetSelectedTextSize_` | Sizes the selected characters. |
@@ -274,7 +353,8 @@ flowchart LR
 | `vtFormatFirstColumnHeaders_` | Styles first columns. |
 | `vtTableIntegrityReport_` | Builds the table report. |
 | `vtFirstTopLevelTable_` | Finds the first table that is not inside another element. |
-| `vtTableTextMatrix_` | A rectangular table as rows of text; refuses pictures, drawings and merges. |
+| `vtTableCellUnsupportedContent_` | Names content that would be lost by converting a cell to text. |
+| `vtTableTextMatrix_` | A rectangular table as rows of text; refuses ragged tables and content that would be lost. |
 | `vtTableToColumnText_` | Table to one paragraph per cell. |
 | `vtReflowTable_` | Reflows a table to 2 or 3 columns. |
 | `vtReplaceFirstTableWithParagraphs_` | Replaces a table with lines, undoing on failure. |

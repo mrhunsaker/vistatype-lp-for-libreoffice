@@ -8,6 +8,13 @@ field must point at the entry below that records the fix.
 Rules for entries: say what changed, why, how it was verified, and what is still unverified.
 LibreOffice and Apache OpenOffice implementations are maintained in their respective source trees.
 
+## 2026-12-28 — Build fix after the template rename
+
+### Fixed
+- Both extension build scripts still read `LargePrintTemplate.ott`, which no longer exists, so neither extension
+  could be built or released.
+- A Google add-on test expected the old template name in the release workflow.
+
 ## 2026-12-28 — Documentation review, Mono font and unknown styles
 
 ### Changed

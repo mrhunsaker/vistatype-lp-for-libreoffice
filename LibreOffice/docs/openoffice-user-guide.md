@@ -186,7 +186,7 @@ Paragraph commands act on the paragraph holding the cursor. Table commands act o
 
 | Command | What it does |
 |------------|--------------------|
-| Normalize Large Print Styles | Turns Body Text and unknown styles into normal text at 18 pt; fixed-width text goes to the Mono font. |
+| Normalize Large Print Styles | Imported Body Text styles become the default style, set to 18 pt in the large-print font. |
 | Set Large Print Styles 18pt | Sets the styles to 18 pt (headings larger) in the large-print font. Hand-applied formatting stays. |
 | Set Large Print Styles 20pt | Sets the styles to 20 pt (headings larger) in the large-print font. Hand-applied formatting stays. |
 | Set Large Print Styles 22pt | Sets the styles to 22 pt (headings larger) in the large-print font. Hand-applied formatting stays. |
@@ -337,7 +337,7 @@ Paragraph commands act on the paragraph holding the cursor. Table commands act o
 | Remove links and their formatting | Removes links and their blue underline. The words stay. |
 | Insert a fill-in line | Inserts a fill-in line at the cursor. |
 | Fill in to the right margin | Draws a fill-in line to the right margin. |
-| Attach the large-print template | Loads styles from LargePrintTemplate.ott in your template folder. |
+| Attach the large-print template | Loads styles from LargePrintTemplate_OO.ott in your template folder. |
 | Attach the template and convert | Attaches that template, then converts at the current large size (or 18 pt). |
 | File format check | Says whether the file format can keep the formatting. |
 

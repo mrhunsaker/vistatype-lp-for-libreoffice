@@ -1354,7 +1354,7 @@ def convert_rc_table_to_list(doc: Any, table: Any, delimiter: str = " ",
 def user_lp_template_url() -> str:
     """Where Word looks for ``LargePrintTemplate.dotx``: the user's template folder.
 
-    Writer's equivalent is ``LargePrintTemplate.ott`` in the user template
+    Writer's equivalent is ``LargePrintTemplate_LO.ott`` in the user template
     directory (``Tools > Options > Paths > Templates``, writable entry).
     """
     import uno
@@ -1362,7 +1362,7 @@ def user_lp_template_url() -> str:
     ctx = uno.getComponentContext()
     settings = ctx.ServiceManager.createInstanceWithContext("com.sun.star.util.PathSettings", ctx)
     writable = settings.getPropertyValue("Template_writable")
-    return writable.rstrip("/") + "/LargePrintTemplate.ott"
+    return writable.rstrip("/") + "/LargePrintTemplate_LO.ott"
 
 
 def default_lp_template_url() -> str:
@@ -1374,7 +1374,7 @@ def default_lp_template_url() -> str:
     if os.path.exists(uno.fileUrlToSystemPath(url)):
         return url
     return uno.systemPathToFileUrl(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                                "LargePrintTemplate.ott"))
+                                                "LargePrintTemplate_LO.ott"))
 
 
 def set_document_font(doc: Any, font_name: str = LARGE_PRINT_FONT, size: float | None = None) -> int:

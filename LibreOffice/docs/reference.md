@@ -198,7 +198,7 @@ Every command, by the dialog that holds it. The macro name is what appears under
 
 | Command | Macro | Acts on | What it does | Watch for |
 |---|---|---|---|---|
-| Normalize Large Print Styles | `NormalizeLargePrintStyles` | Whole document | Turns Body Text and unknown styles into normal text at 18 pt; fixed-width text goes to the Mono font. | – |
+| Normalize Large Print Styles | `NormalizeLargePrintStyles` | Whole document | Imported Body Text styles become the default style, set to 18 pt in the large-print font. | – |
 | Set Large Print Styles 18pt | `SetLargePrintStyles18pt` | Whole document | Sets the styles to 18 pt (headings larger) in the large-print font. Hand-applied formatting stays. | – |
 | Set Large Print Styles 20pt | `SetLargePrintStyles20pt` | Whole document | Sets the styles to 20 pt (headings larger) in the large-print font. Hand-applied formatting stays. | – |
 | Set Large Print Styles 22pt | `SetLargePrintStyles22pt` | Whole document | Sets the styles to 22 pt (headings larger) in the large-print font. Hand-applied formatting stays. | – |

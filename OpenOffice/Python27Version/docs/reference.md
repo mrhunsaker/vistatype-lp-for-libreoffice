@@ -200,7 +200,7 @@ Every command, by the dialog that holds it. The macro name is what appears under
 
 | Command | Macro | Acts on | What it does | Watch for |
 |---|---|---|---|---|
-| Normalize Large Print Styles | `NormalizeLargePrintStyles` | Whole document | Turns Body Text and unknown styles into normal text at 18 pt; fixed-width text goes to the Mono font. | – |
+| Normalize Large Print Styles | `NormalizeLargePrintStyles` | Whole document | Imported Body Text styles become the default style, set to 18 pt in the large-print font. | – |
 | Set Large Print Styles 18pt | `SetLargePrintStyles18pt` | Whole document | Sets the styles to 18 pt (headings larger) in the large-print font. Hand-applied formatting stays. | – |
 | Set Large Print Styles 20pt | `SetLargePrintStyles20pt` | Whole document | Sets the styles to 20 pt (headings larger) in the large-print font. Hand-applied formatting stays. | – |
 | Set Large Print Styles 22pt | `SetLargePrintStyles22pt` | Whole document | Sets the styles to 22 pt (headings larger) in the large-print font. Hand-applied formatting stays. | – |
@@ -416,7 +416,7 @@ Public functions of each module, with arguments. `macros.py` holds only the comm
 | Function | What it does |
 |---|---|
 | `compat_round(number, digits)` | Like Python 3: without ``digits`` the result is a whole number (int). |
-| `repair_byte_sequences(uno_module)` | OpenOffice 4.1's uno.ByteSequence.__iter__ calls str.__iter__, which Python 2 lacks. |
+| `repair_byte_sequences(uno_module)` | Repair OpenOffice 4.1's byte sequence iterator for Python 2.7. |
 
 ### conversions.py
 

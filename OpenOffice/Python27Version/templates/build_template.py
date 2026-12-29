@@ -23,7 +23,7 @@ from vistatype_lp.conversions import run_large_print_conversion  # noqa: E402
 
 
 
-TARGET = os.path.join(ROOT, "python", "vistatype_lp", "LargePrintTemplate.ott")
+TARGET = os.path.join(ROOT, "python", "vistatype_lp", "LargePrintTemplate_OO.ott")
 FOREIGN = "loext|calcext|officeooo|drawooo|tableooo|css3t|field|formx"
 
 
