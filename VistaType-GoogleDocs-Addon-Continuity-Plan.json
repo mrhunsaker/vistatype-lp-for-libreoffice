@@ -205,7 +205,8 @@
         "Added read-only settings inspection and counted fill-in-line insertion as two additional native actions.",
         "Added list indentation normalization for native Google Docs list items using the exact source-derived first-line indent tiers for the selected even 14–42 pt body size.",
         "Added ordinal cleanup for numeric st/nd/rd/th suffixes; CI exposed an over-escaped regex in the first commit, which was corrected and revalidated.",
-        "Added a documented solid-underline approximation for the Writer italic-to-dashed-underline cleanup; spaces and common punctuation remain un-underlined."
+        "Added a documented solid-underline approximation for the Writer italic-to-dashed-underline cleanup; spaces and common punctuation remain un-underlined.",
+        "Added cursor-position fill-in line insertion, a fixed 60-character to-margin fallback, and an explicitly documented solid-underline approximation for the source dashed-underline italic conversion."
       ]
     },
     {
@@ -249,7 +250,8 @@
         "Latest Google Docs CI run #52424876932 passed on commit c954bb9499601b8f44db24236e2c38313e192a36.",
         "Latest Google Docs CI run #52425156478 passed on commit 46256118759cc6b5378cb8f3c6f6d912030e0f13.",
         "Google Docs CI run #52426226680 passed on corrected commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65, including the ordinal runtime test.",
-        "Google Docs CI run #52427507180 passed on commit f5829c0d47dff97972b946f49a3f350a333d7dbf, including cursor fill-in, 60-character fallback, and italic approximation tests."
+        "Google Docs CI run #52427507180 passed on commit f5829c0d47dff97972b946f49a3f350a333d7dbf, including cursor fill-in, 60-character fallback, and italic approximation tests.",
+        "Google Docs CI run #52427507180 passed on commit f5829c0d47dff97972b946f49a3f350a333d7dbf, including the cursor insertion, fixed-width fallback, and italic approximation tests."
       ]
     }
   ],
@@ -328,7 +330,7 @@
       "Live Google Workspace import/visual validation of the generated DOCX template.",
       "Live validation of page presets, header/footer actions, heading pagination, list indentation, reference tags, fill-in lines, italic conversion, cleanup operations, and table workflows."
     ],
-    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit f5829c0d47dff97972b946f49a3f350a333d7dbf. The current implementation includes 81 Google Docs actions, with 57 implemented equivalents, 101 partial equivalents, 18 not implemented, and 15 platform-limited. Recent work added cursor/append fill-in lines, a 60-character fixed-width to-margin fallback, and a documented solid-underline approximation for italic conversion. Google Docs CI run #52427507180 passed. Continue with remaining safely portable audit entries; live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit f5829c0d47dff97972b946f49a3f350a333d7dbf. The current implementation includes 81 Google Docs actions, with 57 implemented equivalents, 101 partial equivalents, 18 not implemented, and 15 platform-limited. Google Docs CI run #52427507180 passed. Continue with remaining safely portable audit entries; live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
@@ -404,7 +406,7 @@
       "date": "2026-12-28",
       "branch": "feat/google-docs-template-parity",
       "summary": "Added a documented Google Docs approximation for italic-to-dashed-underline conversion: italic text becomes bold upright solid underline with spaces/punctuation un-underlined.",
-      "validation": "Google Docs CI run #52427507180 passed, including Apps Script syntax/manifest, mocked runtime tests, documentation asset tests, and DOCX generation. The action is documented as an approximation because Google Docs lacks dashed underline. Live Workspace validation remains outstanding."
+      "validation": "Google Docs CI run #52427507180 passed, including Apps Script syntax/manifest, mocked runtime tests, documentation asset tests, and DOCX generation. The solid underline is explicitly documented as an approximation for the unavailable dashed underline. Live Workspace validation remains outstanding."
     }
   ]
 }
