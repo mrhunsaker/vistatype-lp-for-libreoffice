@@ -17,7 +17,7 @@ function vtCleanupOrdinals_(){
  var changed=0;
  vtWalk_(vtBody_(),function(element){
   if(element.getType()!==DocumentApp.ElementType.TEXT)return;
-  var text=element.asText(),value=text.getText(),re=/[0-9]+(st|nd|rd|th)\\b/gi,match;
+  var text=element.asText(),value=text.getText(),re=/[0-9]+(st|nd|rd|th)\b/gi,match;
   while((match=re.exec(value))!==null){
    var start=match.index+match[0].length-match[1].length,alignment=null;
    try{alignment=text.getTextAlignment(start);}catch(ignore){continue;}
