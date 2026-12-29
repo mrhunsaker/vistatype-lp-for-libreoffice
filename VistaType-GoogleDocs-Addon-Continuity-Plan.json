@@ -21,8 +21,8 @@
     "working_branch": "feat/google-docs-template-parity",
     "working_branch_state": "PR #22 remains open; this branch is being extended with the next parity batch. Do not merge without user approval.",
     "pull_request_created_for_this_task": true,
-    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, cursor/append fill-in lines, fixed-width to-margin fallback, list indentation, selected-paragraph title casing, page-tag utilities, ordinal cleanup, underlined-tab conversion, tab/space-combination removal, blank-paragraph-run collapsing, and italic-to-solid-underline approximation are implemented. CI validation for the latest fill-in and italic batches is pending.",
-    "working_branch_head": "335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65",
+    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, cursor/append fill-in lines, fixed-width to-margin fallback, list indentation, selected-paragraph title casing, page-tag utilities, ordinal cleanup, underlined-tab conversion, tab/space-combination removal, blank-paragraph-run collapsing, and italic-to-solid-underline approximation are implemented. Google Docs CI run #52427507180 passed. Live Workspace validation and remaining parity gaps remain.",
+    "working_branch_head": "f5829c0d47dff97972b946f49a3f350a333d7dbf",
     "pull_request_number": 22
   },
   "existing_google_docs_files": [
@@ -204,7 +204,8 @@
         "Further high-value missing commands remain for subsequent passes.",
         "Added read-only settings inspection and counted fill-in-line insertion as two additional native actions.",
         "Added list indentation normalization for native Google Docs list items using the exact source-derived first-line indent tiers for the selected even 14–42 pt body size.",
-        "Added ordinal cleanup for numeric st/nd/rd/th suffixes; CI exposed an over-escaped regex in the first commit, which was corrected and revalidated."
+        "Added ordinal cleanup for numeric st/nd/rd/th suffixes; CI exposed an over-escaped regex in the first commit, which was corrected and revalidated.",
+        "Added a documented solid-underline approximation for the Writer italic-to-dashed-underline cleanup; spaces and common punctuation remain un-underlined."
       ]
     },
     {
@@ -247,7 +248,8 @@
         "Live Google Workspace import and visual validation remain outstanding.",
         "Latest Google Docs CI run #52424876932 passed on commit c954bb9499601b8f44db24236e2c38313e192a36.",
         "Latest Google Docs CI run #52425156478 passed on commit 46256118759cc6b5378cb8f3c6f6d912030e0f13.",
-        "Google Docs CI run #52426226680 passed on corrected commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65, including the ordinal runtime test."
+        "Google Docs CI run #52426226680 passed on corrected commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65, including the ordinal runtime test.",
+        "Google Docs CI run #52427507180 passed on commit f5829c0d47dff97972b946f49a3f350a333d7dbf, including cursor fill-in, 60-character fallback, and italic approximation tests."
       ]
     }
   ],
@@ -326,7 +328,7 @@
       "Live Google Workspace import/visual validation of the generated DOCX template.",
       "Live validation of page presets, header/footer actions, heading pagination, list indentation, reference tags, fill-in lines, italic conversion, cleanup operations, and table workflows."
     ],
-    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. The current implementation includes 81 Google Docs actions, including cursor/append fill-in lines, fixed-width to-margin fallback, and a documented solid-underline approximation for italic conversion. Run CI for the latest batch, then continue from GoogleDoc/docs/command-parity-audit.json. Live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit f5829c0d47dff97972b946f49a3f350a333d7dbf. The current implementation includes 81 Google Docs actions, with 57 implemented equivalents, 101 partial equivalents, 18 not implemented, and 15 platform-limited. Recent work added cursor/append fill-in lines, a 60-character fixed-width to-margin fallback, and a documented solid-underline approximation for italic conversion. Google Docs CI run #52427507180 passed. Continue with remaining safely portable audit entries; live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
@@ -402,7 +404,7 @@
       "date": "2026-12-28",
       "branch": "feat/google-docs-template-parity",
       "summary": "Added a documented Google Docs approximation for italic-to-dashed-underline conversion: italic text becomes bold upright solid underline with spaces/punctuation un-underlined.",
-      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+      "validation": "Google Docs CI run #52427507180 passed, including Apps Script syntax/manifest, mocked runtime tests, documentation asset tests, and DOCX generation. The action is documented as an approximation because Google Docs lacks dashed underline. Live Workspace validation remains outstanding."
     }
   ]
 }
