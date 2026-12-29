@@ -164,6 +164,15 @@ function run(name, fn) {
   process.stdout.write("PASS " + name + "\n");
 }
 
+run("fill-in-to-margin action uses the documented fixed 60-character fallback", () => {
+  activeBody = new Body(["Start"]);
+  const text = activeBody.getChild(0).editAsText();
+  activeCursor = { getElement: () => text, getOffset: () => 5 };
+  assert.equal(context.vtInsertFillInToMarginFallback_(), "60-character underlined fill-in line inserted at the cursor; fixed-width fallback because Google Docs does not expose the Writer cursor-to-margin measurement.");
+  assert.equal(text.getText(), "Start " + "_".repeat(60));
+  assert.deepEqual(text.underlineRange, { start: 6, end: 65, enabled: true });
+});
+
 run("fill-in line inserts at the current cursor without replacing surrounding text", () => {
   activeBody = new Body(["Before after"]);
   const text = activeBody.getChild(0).editAsText();

@@ -10,6 +10,7 @@
 - Added underlined-tab conversion to underlined underscores and removal of adjacent space/tab combinations in either order. Ordinary un-underlined tabs and unrelated spaces are preserved.
 - Added manual blank-paragraph-run collapsing for direct body paragraphs. It retains one blank per run, preserves tab/NBSP paragraphs and table cells, and keeps the terminal paragraph.
 - Added the standard 40-character fill-in-line insertion at the active Google Docs cursor, separate from the existing append-at-document-end action. Cursor-position and selection limitations are documented.
+- Added a 60-character fixed-width approximation for the fill-to-right-margin action. It uses the source leading-space rule but cannot measure the actual cursor-to-margin distance in Google Docs.
 - Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
 
 ## Unreleased — Google Docs starter-template formatting parity

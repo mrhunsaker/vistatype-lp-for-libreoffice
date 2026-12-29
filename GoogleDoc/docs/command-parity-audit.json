@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 79,
+    "google_docs_card_actions": 80,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -88,13 +88,14 @@
       "cleanupUnderlinedTabs",
       "cleanupTabSpaceCombinations",
       "cleanupBlankParagraphRuns",
-      "insertFillInLineAtCursor"
+      "insertFillInLineAtCursor",
+      "insertFillInToMarginFallback"
     ]
   },
   "status_counts": {
-    "partial_equivalent": 99,
+    "partial_equivalent": 100,
     "implemented_equivalent": 57,
-    "not_implemented": 20,
+    "not_implemented": 19,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -1024,9 +1025,9 @@
     {
       "source_macro": "InsertFillInToMargin",
       "family": "Fill-in lines",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No corresponding fill-in-line insertion workflow is exposed."
+      "status": "partial_equivalent",
+      "google_action": "insertFillInToMarginFallback",
+      "parity_note": "Inserts the source-default 60 underlined underscores at the active cursor with the standard leading-space rule. Google Docs Apps Script does not expose Writer's live cursor-to-right-margin measurement, so this uses the source routine's fixed-width fallback rather than dynamic wrapping measurement."
     },
     {
       "source_macro": "ListsToText",
