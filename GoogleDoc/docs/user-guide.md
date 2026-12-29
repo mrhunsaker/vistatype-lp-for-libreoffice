@@ -46,7 +46,8 @@ The preparation action:
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, and double hyphens.
 - **Normalize ordinal superscripts:** returns numeric `st`, `nd`, `rd`, and `th` suffixes to the text baseline when they are currently superscripted. It preserves the suffix characters and leaves already-baseline suffixes unchanged.
 - **Collapse repeated underscores:** reduces each run of two or more underscores to one. This shortens fill-in lines; run only when intended.
-- **Insert 40-character fill-in line:** appends 40 underlined underscores to the end of the document, adding one leading space only when the preceding text does not already end in a space. It does not insert at the current cursor or replace selected text.
+- **Insert 40-character fill-in line at cursor:** inserts 40 underlined underscores at the current cursor in paragraph/list-item text, adding one leading space only when an ordinary space does not already precede the cursor. It requires a collapsed cursor position; non-collapsed selections and non-text positions are not handled.
+- **Append 40-character fill-in line:** appends 40 underlined underscores to the end of the document, adding one leading space only when the preceding text does not already end in a space.
 - **Remove square bullet characters:** removes square-shaped bullet glyphs from text. This is separate from list conversion and can remove intentional square symbols.
 - **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
 - **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.

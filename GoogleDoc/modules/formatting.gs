@@ -137,3 +137,19 @@ function vtRemoveSelectedPageTags_(){
  }
  return removed+" selected page tag(s) removed"+(skipped?"; "+skipped+" paragraph(s) with embedded non-text content skipped":"");
 }
+
+function vtInsertFillInLineAtCursor_(){
+ var cursor=DocumentApp.getActiveDocument().getCursor();
+ if(!cursor)return "place the cursor in paragraph text first; no content changed";
+ var element=cursor.getElement(),type=element.getType(),text=null;
+ if(type===DocumentApp.ElementType.TEXT)text=element.asText();
+ else if(type===DocumentApp.ElementType.PARAGRAPH||type===DocumentApp.ElementType.LIST_ITEM)text=element.editAsText();
+ if(!text)return "place the cursor in paragraph text first; no content changed";
+ var offset=cursor.getOffset(),value=text.getText();
+ if(typeof offset!=="number"||offset<0||offset>value.length)return "cursor position is not a writable text offset; no content changed";
+ var prefix=offset>0&&value.charAt(offset-1)===" "?"":" ",start=offset+(prefix?1:0),underscores=new Array(41).join("_");
+ text.insertText(offset,prefix+underscores);
+ text.setUnderline(start,start+39,true);
+ text.setBold(start,start+39,false);
+ return "40-character underlined fill-in line inserted at the cursor";
+}

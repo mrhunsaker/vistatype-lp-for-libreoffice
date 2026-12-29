@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 78,
+    "google_docs_card_actions": 79,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -87,13 +87,14 @@
       "cleanupOrdinals",
       "cleanupUnderlinedTabs",
       "cleanupTabSpaceCombinations",
-      "cleanupBlankParagraphRuns"
+      "cleanupBlankParagraphRuns",
+      "insertFillInLineAtCursor"
     ]
   },
   "status_counts": {
     "partial_equivalent": 99,
-    "implemented_equivalent": 56,
-    "not_implemented": 21,
+    "implemented_equivalent": 57,
+    "not_implemented": 20,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -1016,9 +1017,9 @@
     {
       "source_macro": "InsertFillInLine",
       "family": "Fill-in lines",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No corresponding fill-in-line insertion workflow is exposed."
+      "status": "implemented_equivalent",
+      "google_action": "insertFillInLineAtCursor",
+      "parity_note": "Inserts the source-default 40 underlined underscores at the active Google Docs cursor, with a non-underlined leading space unless an ordinary space immediately precedes the cursor. Requires a cursor in paragraph/list-item text; a non-collapsed selection or non-text position is not handled."
     },
     {
       "source_macro": "InsertFillInToMargin",

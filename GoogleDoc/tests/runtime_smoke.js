@@ -126,6 +126,7 @@ class Body {
 }
 let activeBody;
 let activeSelection = null;
+let activeCursor = null;
 let activeHeader = null;
 let activeFooter = null;
 let activeFootnotes = [];
@@ -139,7 +140,7 @@ const context = {
     HorizontalAlignment: { CENTER: "CENTER" },
     TextAlignment: { NORMAL: "NORMAL", SUPERSCRIPT: "SUPERSCRIPT", SUBSCRIPT: "SUBSCRIPT" },
     ParagraphHeading: { NORMAL: "NORMAL" },
-    getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
+    getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getCursor: () => activeCursor, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
   Docs: { Documents: {
     get: (id, options) => { assert.equal(id, "doc-1"); activeDocsApiGetOptions = options; return activeDocsApiResource; },
@@ -162,6 +163,23 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("fill-in line inserts at the current cursor without replacing surrounding text", () => {
+  activeBody = new Body(["Before after"]);
+  const text = activeBody.getChild(0).editAsText();
+  activeCursor = { getElement: () => text, getOffset: () => 7 };
+  assert.equal(context.vtInsertFillInLineAtCursor_(), "40-character underlined fill-in line inserted at the cursor");
+  assert.equal(text.getText(), "Before " + "_".repeat(40) + "after");
+  assert.deepEqual(text.underlineRange, { start: 7, end: 46, enabled: true });
+  assert.deepEqual(text.boldRange, { start: 7, end: 46, enabled: false });
+  activeBody = new Body(["Start"]);
+  const atStart = activeBody.getChild(0).editAsText();
+  activeCursor = { getElement: () => atStart, getOffset: () => 0 };
+  context.vtInsertFillInLineAtCursor_();
+  assert.equal(atStart.getText(), " " + "_".repeat(40) + "Start");
+  activeCursor = null;
+  assert.match(context.vtInsertFillInLineAtCursor_(), /place the cursor/);
+});
 
 run("blank paragraph-run cleanup retains one blank and preserves tabs, NBSPs, and the final paragraph", () => {
   activeBody = new Body(["A", "", " ", "", "\t", "", "End"]);

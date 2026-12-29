@@ -9,6 +9,7 @@
 - Added ordinal cleanup that removes superscript formatting from numeric `st`/`nd`/`rd`/`th` suffixes while preserving the characters and all other text.
 - Added underlined-tab conversion to underlined underscores and removal of adjacent space/tab combinations in either order. Ordinary un-underlined tabs and unrelated spaces are preserved.
 - Added manual blank-paragraph-run collapsing for direct body paragraphs. It retains one blank per run, preserves tab/NBSP paragraphs and table cells, and keeps the terminal paragraph.
+- Added the standard 40-character fill-in-line insertion at the active Google Docs cursor, separate from the existing append-at-document-end action. Cursor-position and selection limitations are documented.
 - Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
 
 ## Unreleased — Google Docs starter-template formatting parity
