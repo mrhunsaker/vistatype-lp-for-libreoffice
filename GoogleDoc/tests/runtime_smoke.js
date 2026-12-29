@@ -20,6 +20,8 @@ class Text {
   setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; return this; }
   setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
   setForegroundColor(start, end, color) { this.colorRanges = this.colorRanges || []; this.colorRanges.push({ start, end, color }); return this; }
+  getUnderline(offset) { return (this.underlineMap || {})[offset] === true; }
+  insertText(offset, value) { this.value = this.value.slice(0, offset) + value + this.value.slice(offset); return this; }
   getTextAlignment(offset) { return (this.alignmentMap || {})[offset] || "NORMAL"; }
   setTextAlignment(start, end, alignment) { this.alignmentRanges = this.alignmentRanges || []; this.alignmentRanges.push({ start, end, alignment }); return this; }
   asText() { return this; }
@@ -159,6 +161,21 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("underlined-tab cleanup replaces only tabs with underline formatting", () => {
+  activeBody = new Body(["First\tSecond\tThird"]);
+  const text = activeBody.getChild(0).editAsText();
+  text.underlineMap = { 5: true, 12: false };
+  assert.equal(context.vtReplaceUnderlinedTabs_(), "1 underlined tab(s) replaced with underscores");
+  assert.equal(text.getText(), "First_Second\tThird");
+  assert.deepEqual(text.underlineRange, { start: 5, end: 5, enabled: true });
+});
+
+run("tab-space cleanup removes only adjacent space/tab combinations in either order", () => {
+  activeBody = new Body(["A \tB\t C"]);
+  assert.equal(context.vtRemoveTabSpaceCombinations_(), "2 tab/space combination(s) removed");
+  assert.equal(activeBody.getChild(0).getText(), "ABC");
+});
 
 run("ordinal cleanup returns only superscript ordinal suffixes to baseline", () => {
   activeBody = new Body(["The 1st and 2nd items; 3rd place; 4th floor"]);

@@ -29,3 +29,33 @@ function vtCleanupOrdinals_(){
  });
  return changed+" superscript ordinal suffix(es) returned to baseline";
 }
+
+function vtReplaceUnderlinedTabs_(){
+ var changed=0;
+ vtWalk_(vtBody_(),function(element){
+  if(element.getType()!==DocumentApp.ElementType.TEXT)return;
+  var text=element.asText(),value=text.getText();
+  for(var i=value.length-1;i>=0;i--){
+   if(value.charAt(i)!=="\t")continue;
+   var underlined=false;
+   try{underlined=text.getUnderline(i)===true;}catch(ignore){continue;}
+   if(!underlined)continue;
+   text.deleteText(i,i);
+   text.insertText(i,"_");
+   text.setUnderline(i,i,true);
+   changed++;
+  }
+ });
+ return changed+" underlined tab(s) replaced with underscores";
+}
+function vtRemoveTabSpaceCombinations_(){
+ var changed=0;
+ vtWalk_(vtBody_(),function(element){
+  if(element.getType()!==DocumentApp.ElementType.TEXT)return;
+  var text=element.asText(),value=text.getText(),matches=value.match(/ +\t+/g);
+  if(matches){changed+=matches.length;text.replaceText(" +\\t+","");}
+  value=text.getText();matches=value.match(/\t+ +/g);
+  if(matches){changed+=matches.length;text.replaceText("\\t+ +","");}
+ });
+ return changed+" tab/space combination(s) removed";
+}

@@ -40,6 +40,8 @@ The preparation action:
 - **Remove empty paragraphs (manual):** separately removes blank body paragraphs. This can change layout; use only on a copy and review the result.
 - **Clean repeated spaces:** normalizes repeated spaces, paragraph-edge spaces, and punctuation spacing without changing tab stops.
 - **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
+- **Replace underlined tabs with underscores:** replaces only tab characters that are underlined with an underlined underscore. Ordinary tabs remain unchanged. The operation covers body text and table cells, not headers, footnotes, or floating frames.
+- **Remove tab/space combinations:** removes adjacent ordinary spaces plus tabs, and tabs plus ordinary spaces, in either order. It does not change unrelated spaces or paragraph tab stops.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, and double hyphens.
 - **Normalize ordinal superscripts:** returns numeric `st`, `nd`, `rd`, and `th` suffixes to the text baseline when they are currently superscripted. It preserves the suffix characters and leaves already-baseline suffixes unchanged.
 - **Collapse repeated underscores:** reduces each run of two or more underscores to one. This shortens fill-in lines; run only when intended.

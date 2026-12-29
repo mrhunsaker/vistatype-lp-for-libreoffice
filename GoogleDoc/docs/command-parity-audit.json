@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 75,
+    "google_docs_card_actions": 77,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -84,13 +84,15 @@
       "refPagesRemoveTag",
       "refPagesColorTags",
       "refPagesCount",
-      "cleanupOrdinals"
+      "cleanupOrdinals",
+      "cleanupUnderlinedTabs",
+      "cleanupTabSpaceCombinations"
     ]
   },
   "status_counts": {
     "partial_equivalent": 99,
-    "implemented_equivalent": 53,
-    "not_implemented": 24,
+    "implemented_equivalent": 55,
+    "not_implemented": 22,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -544,9 +546,9 @@
     {
       "source_macro": "CleanupUnderlinedTabs",
       "family": "Text cleanup",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+      "status": "implemented_equivalent",
+      "google_action": "cleanupUnderlinedTabs",
+      "parity_note": "Replaces only tab characters whose Google Docs text run reports underline formatting with an underlined underscore. Operates on body text and table cells; headers, footnotes, frames, and floating objects are outside the current body traversal."
     },
     {
       "source_macro": "CleanupTabsAtParagraphEdges",
@@ -565,9 +567,9 @@
     {
       "source_macro": "CleanupTabSpaceCombinations",
       "family": "Text cleanup",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+      "status": "implemented_equivalent",
+      "google_action": "cleanupTabSpaceCombinations",
+      "parity_note": "Removes adjacent ordinary-space-plus-tab and tab-plus-ordinary-space sequences in body text, including table cells, matching the source replacement order. It does not normalize unrelated spaces or paragraph tab stops."
     },
     {
       "source_macro": "CleanupManualLineBreaks",
