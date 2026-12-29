@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice macro inventories each expose 191 entry points; their exported names match. The Google Docs side panel exposes 72 actions, several of which combine multiple source commands or parameterize the fixed-size variants. The source-derived inventory currently classifies 50 entries as implemented equivalents, 99 as partial equivalents, 27 as not implemented, and 15 as platform-limited. These are per-macro counts, not counts of distinct Google features. See the [complete command-by-command audit](command-parity-audit.json). “Implemented equivalent” does not imply identical Writer behavior or live Workspace validation.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice macro inventories each expose 191 entry points; their exported names match. The Google Docs side panel exposes 74 actions, several of which combine multiple source commands or parameterize the fixed-size variants. The source-derived inventory currently classifies 52 entries as implemented equivalents, 99 as partial equivalents, 25 as not implemented, and 15 as platform-limited. These are per-macro counts, not counts of distinct Google features. See the [complete command-by-command audit](command-parity-audit.json). “Implemented equivalent” does not imply identical Writer behavior or live Workspace validation.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
@@ -25,6 +25,8 @@ This matrix compares LibreOffice Writer command families with the current native
 | List materialization | Partial | Top-level body list items become visible paragraphs with the source bullet variant or sequential Arabic, Latin, or Roman numbering; exposed indentation is retained. Native list semantics, list restart rules, and advanced numbering formats are not preserved. |
 | TOC cleanup | Partial | Whitespace cleanup only; no automatic TOC regeneration or print-page alignment. |
 | Remove page tag | Implemented equivalent, scoped | Removes a leading $pg or $pg[[*ii*]] tag from selected text-only paragraphs; following text is retained. |
+| Color page tags | Implemented equivalent | Colors each literal $pg marker red (#CC0000) in body text, including tables. |
+| Count page tags | Implemented equivalent | Counts paragraphs/list items containing at least one $pg marker; multiple tags in a paragraph count once. |
 | Publisher $pg references | Partial | Append, candidate scan, and syntax validation; values outside 1–4 digits are flagged. No reliable page mapping or automatic retagging. |
 | Compatibility report | Expanded structural audit | Counts nested/ragged tables, inline images without alt descriptions, inline drawings, footnotes, unsupported elements, and header/footer sections; pagination and floating objects remain manual checks. |
 | Template attachment and compatibility repair | Deferred | No direct equivalent to LibreOffice template attachment and UNO event hooks. |

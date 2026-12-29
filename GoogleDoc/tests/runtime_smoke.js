@@ -19,6 +19,7 @@ class Text {
   appendText(value) { this.value += value; return this; }
   setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; return this; }
   setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
+  setForegroundColor(start, end, color) { this.colorRanges = this.colorRanges || []; this.colorRanges.push({ start, end, color }); return this; }
   asText() { return this; }
   getText() { return this.value; }
   setFontSize(start, end, size) { this.fontSizeRange = { start, end, size }; return this; }
@@ -155,6 +156,17 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("page-tag count reports paragraphs containing markers and red coloring marks every $pg occurrence", () => {
+  activeBody = new Body(["$pg 1 text $pg 2", "plain text", "A $pg 3 marker"]);
+  const first = activeBody.getChild(0).editAsText();
+  assert.equal(context.vtCountPageTagParagraphs_(), "2 paragraph(s) contain $pg markers");
+  assert.equal(context.vtColorPageTagsRed_(), "3 $pg tag(s) colored red");
+  assert.deepEqual(first.colorRanges, [
+    { start: 0, end: 2, color: "#CC0000" },
+    { start: 11, end: 13, color: "#CC0000" }
+  ]);
+});
 
 run("title case follows VistaType small-word rules on selected text-only paragraphs", () => {
   activeBody = new Body(["the lord of the rings", "war and peace"]);

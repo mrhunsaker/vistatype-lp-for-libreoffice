@@ -59,7 +59,7 @@ function onHomepage(e){
  var refs=CardService.newCardSection().setHeader("Contents and print-page references")
   .addWidget(CardService.newTextInput().setFieldName("pageNumber").setTitle("Print page number"))
   .addWidget(vtButton_("Append $pg marker","refPagesTagParagraph")).addWidget(vtButton_("Remove $pg tag from selected paragraph(s)","refPagesRemoveTag")).addWidget(vtButton_("Find likely page references","refPagesFindCandidates"))
-  .addWidget(vtButton_("Validate $pg markers","refPagesValidate")).addWidget(vtButton_("Clean table of contents","tocCleanText"))
+  .addWidget(vtButton_("Validate $pg markers","refPagesValidate")).addWidget(vtButton_("Color $pg tags red","refPagesColorTags")).addWidget(vtButton_("Count tagged page references","refPagesCount")).addWidget(vtButton_("Clean table of contents","tocCleanText"))
   .addWidget(vtButton_("Compatibility report","reportCompatibility"));
  card.addSection(main).addSection(cleanup).addSection(tables).addSection(layout).addSection(refs);return [card.build()];
 }
@@ -79,6 +79,8 @@ function insertCountedFillInLine(e){return vtRun_("Fill-in line",vtInsertCounted
 function normalizeListIndents(e){var size=Number(vtInput_(e,"bodySize","18"));return vtRun_("List indentation",function(){return vtSetListParagraphIndents_(size);});}
 function paragraphTitleCase(e){return vtRun_("Title case",vtApplyTitleCaseToSelection_);}
 function refPagesRemoveTag(e){return vtRun_("Page tag removal",vtRemoveSelectedPageTags_);}
+function refPagesColorTags(e){return vtRun_("Page-tag color",vtColorPageTagsRed_);}
+function refPagesCount(e){return vtRun_("Tagged page references",vtCountPageTagParagraphs_);}
 function linksShowAddresses(e){return vtRun_("Show link addresses",function(){return vtLinks_("addresses");});}
 function linksShowAddressesClickable(e){return vtRun_("Clickable link addresses",function(){return vtLinks_("clickable");});}
 function linksRemove(e){return vtRun_("Link formatting removal",function(){return vtLinks_("remove");});}

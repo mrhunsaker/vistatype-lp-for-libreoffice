@@ -118,6 +118,8 @@ flowchart TD
 - **Clean table of contents:** normalizes repeated spaces and paragraph spacing in native Google Docs table-of-contents elements. For manually typed contents, it limits cleanup to detected entries with dotted leaders or tab-separated page numbers, preserves tab leaders, and stops at the first non-entry paragraph. It does not regenerate a live table of contents.
 - **Append $pg marker:** appends a red/pink $pg N marker to the end of the document. Move it manually to the intended location.
 - **Remove $pg tag from selected paragraph(s):** removes a leading `$pg` or `$pg[[*ii*]]` marker from selected text-only paragraphs and retains the remaining paragraph text. Select the target paragraphs first.
+- **Color $pg tags red:** colors each literal `$pg` marker red in body text, including table cells. It changes only the marker characters, not the page number or surrounding text.
+- **Count tagged page references:** reports how many body paragraphs/list items contain one or more `$pg` markers. Multiple markers in one paragraph count once.
 - **Find likely page references:** lists paragraphs that resemble numeric or Roman-numeral page references. This is a candidate scan, not automatic page detection.
 - **Validate $pg markers:** counts markers and flags missing values or numbers outside the supported 1–4 digit range.
 
