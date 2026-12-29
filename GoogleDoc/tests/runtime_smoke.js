@@ -42,6 +42,7 @@ class ListItem {
   getGlyphType() { return this.options.glyphType || "BULLET"; }
   getNestingLevel() { return this.options.level || 0; }
   getListId() { return this.options.listId || "default"; }
+  setIndentFirstLine(value) { this.indentFirstLine = value; return this; }
   getType() { return types.LIST_ITEM; }
   asListItem() { return this; }
   getText() { return this.text; }
@@ -151,6 +152,20 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("list indentation applies the legacy hanging-indent tiers only to native list items", () => {
+  activeBody = new Body([]);
+  const first = activeBody.addListItem("First", 18, 0);
+  const second = activeBody.addListItem("Second", 36, 0, { level: 1 });
+  activeBody.insertParagraph(2, "Ordinary paragraph");
+  assert.equal(context.vtSetListParagraphIndents_(18), "2 native list item(s) set to -24.48 pt first-line indent for 18 pt body size");
+  assert.equal(first.getIndentFirstLine(), -24.48);
+  assert.equal(second.getIndentFirstLine(), -24.48);
+  assert.throws(() => context.vtSetListParagraphIndents_(19), /even body size from 14 through 42/);
+  assert.equal(first.getIndentFirstLine(), -24.48);
+  activeBody = new Body(["No list here"]);
+  assert.equal(context.vtSetListParagraphIndents_(18), "no native list items found; no changes made");
+});
 
 run("large-print settings inspection reports font, size, page geometry, and margins without mutation", () => {
   activeBody = new Body(["Readable sample"]);

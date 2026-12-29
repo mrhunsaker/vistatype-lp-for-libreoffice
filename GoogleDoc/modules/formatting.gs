@@ -66,3 +66,18 @@ function vtInsertCountedFillInLine_(){
  text.setBold(start,start+count-1,false);
  return "40 underlined underscores appended at the document end";
 }
+
+function vtSetListParagraphIndents_(baseFontSize){
+ var tiers={"14":-0.26,"16":-0.30,"18":-0.34,"20":-0.38,"22":-0.41,"24":-0.44,"26":-0.47,"28":-0.50,"30":-0.53,"32":-0.57,"34":-0.61,"36":-0.64,"38":-0.68,"40":-0.72,"42":-0.77};
+ var size=Number(baseFontSize),key=String(size);
+ if(!isFinite(size)||Math.floor(size)!==size||!Object.prototype.hasOwnProperty.call(tiers,key))throw new Error("Choose an even body size from 14 through 42 pt for list indentation.");
+ var indentPoints=tiers[key]*72,targets=[];
+ vtWalk_(vtBody_(),function(element){
+  if(element.getType()!==DocumentApp.ElementType.LIST_ITEM)return;
+  if(typeof element.setIndentFirstLine!=="function")throw new Error("A native list item does not expose first-line indentation; no list items were changed.");
+  targets.push(element.asListItem());
+ });
+ if(!targets.length)return "no native list items found; no changes made";
+ targets.forEach(function(item){item.setIndentFirstLine(indentPoints);});
+ return targets.length+" native list item(s) set to "+indentPoints.toFixed(2)+" pt first-line indent for "+key+" pt body size";
+}

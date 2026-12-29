@@ -3,6 +3,7 @@
 ## Unreleased — settings inspection and fill-in-line parity
 - Added a read-only large-print settings report for the most common observed text font and size, page dimensions, and margins. The report samples text-run formatting and documents the missing Writer page-style object.
 - Added the counted fill-in-line command, appending 40 underlined underscores at the document end with a single leading space only when needed. It does not replace content or insert at the current cursor.
+- Added list indentation normalization for native Google Docs list items, using the exact discrete first-line indent tiers from the LibreOffice/OpenOffice conversion source and the selected even 14–42 pt body size.
 - Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
 
 ## Unreleased — Google Docs starter-template formatting parity

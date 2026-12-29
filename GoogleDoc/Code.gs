@@ -6,7 +6,7 @@ function onHomepage(e){
   .addWidget(CardService.newTextInput().setFieldName("bodySize").setTitle("Body size (14–42 pt)").setValue("18"))
   .addWidget(vtButton_("Prepare document","prepareDocument")).addWidget(vtButton_("Apply large-print styles","applyCustomLargePrint")).addWidget(vtButton_("Set selected text size","setSelectedTextSize"))
   .addWidget(vtButton_("Normalize heading styles","normalizeHeadingStyles")).addWidget(vtButton_("Reset direct font sizes","resetDirectFontSizes"))
-  .addWidget(vtButton_("Inspect large-print settings","inspectLargePrintSettings"));
+  .addWidget(vtButton_("Inspect large-print settings","inspectLargePrintSettings")).addWidget(vtButton_("Normalize list indentation","normalizeListIndents"));
  var cleanup=CardService.newCardSection().setHeader("Text cleanup")
   .addWidget(vtButton_("Run all safe cleanup","cleanupAllText")).addWidget(vtButton_("Clean repeated spaces","cleanupSpacing")).addWidget(vtButton_("Convert tabs to spaces","cleanupTabs"))
   .addWidget(vtButton_("Normalize dashes and fractions","cleanupTypography")).addWidget(vtButton_("Collapse repeated underscores (shortens fill-in lines)","cleanupUnderscores")).addWidget(vtButton_("Insert 40-character fill-in line","insertCountedFillInLine")).addWidget(vtButton_("Remove square bullet characters","cleanupSquareBullets")).addWidget(vtButton_("Show hyperlink addresses as text","linksShowAddresses")).addWidget(vtButton_("Show hyperlink addresses as clickable links","linksShowAddressesClickable")).addWidget(vtButton_("Remove hyperlink formatting","linksRemove"))
@@ -76,6 +76,7 @@ function removeEmptyParagraphs(e){return vtRun_("Empty paragraphs removed",vtRem
 function normalizeHeadingStyles(e){return vtRun_("Heading normalization",vtNormalizeHeadings_);}function resetDirectFontSizes(e){return vtRun_("Font reset",vtResetFontSizes_);}
 function inspectLargePrintSettings(e){return vtRun_("Large-print settings",vtInspectLargePrintSettings_);}
 function insertCountedFillInLine(e){return vtRun_("Fill-in line",vtInsertCountedFillInLine_);}
+function normalizeListIndents(e){var size=Number(vtInput_(e,"bodySize","18"));return vtRun_("List indentation",function(){return vtSetListParagraphIndents_(size);});}
 function linksShowAddresses(e){return vtRun_("Show link addresses",function(){return vtLinks_("addresses");});}
 function linksShowAddressesClickable(e){return vtRun_("Clickable link addresses",function(){return vtLinks_("clickable");});}
 function linksRemove(e){return vtRun_("Link formatting removal",function(){return vtLinks_("remove");});}

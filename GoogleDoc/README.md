@@ -23,6 +23,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Hyperlinks | Show addresses as plain text or as clickable URL text; remove hyperlink formatting; white-text cleanup |
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
 | Settings and fill-in lines | Read-only report of observed font/size and page geometry; append a 40-character underlined fill-in line at document end |
+| List indentation | Apply the source-derived hanging first-line indent to native list items for the selected even body size |
 | Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
 | Paragraph and heading styles | Heading spacing, font sizing, line spacing, explicit page breaks before Heading 1, margin presets |
 | Page layout | US Letter portrait/landscape and iPad mini, iPad 11-inch, iPad Pro 11-inch, iPad Air/Pro 13-inch, and legacy 9.7–11-inch tablet presets in both orientations; true 1/2/3-column section layouts; appendable next-page/continuous section breaks; mirrored/bound margins unsupported |

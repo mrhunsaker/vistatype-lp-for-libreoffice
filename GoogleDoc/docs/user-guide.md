@@ -57,6 +57,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Normalize heading styles:** standardizes spacing around built-in heading paragraphs.
 - **Reset direct font sizes:** applies the default 18 pt font to all text runs. This is a broad operation and may remove intentional size differences.
 - **Inspect large-print settings:** reports the most common observed text font and size, page dimensions, and margins without changing the document. Font and size values are sampled from text runs; Google Docs does not expose the Writer page-style object.
+- **Normalize list indentation:** applies the VistaType negative first-line indent for the selected body size to native Google Docs list items. Choose an even body size from 14 through 42 pt. Ordinary paragraphs and imported custom paragraphs that are not native list items are left unchanged.
 
 ### Tables and lists
 - **Yellow-on-white table bands:** alternates pale-yellow and white rows.
