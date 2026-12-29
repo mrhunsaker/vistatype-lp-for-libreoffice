@@ -13,6 +13,9 @@ class Text {
   getTextAttributeIndices() { return this.value.length ? [0] : []; }
   getFontFamily() { return "Atkinson Hyperlegible Next"; }
   getFontSize() { return 18; }
+  getParent() { return this.parent || null; }
+  setText(value) { this.value = value; return this; }
+  deleteText(start, end) { this.value = this.value.slice(0, start) + this.value.slice(end + 1); return this; }
   appendText(value) { this.value += value; return this; }
   setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; return this; }
   setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
@@ -25,7 +28,7 @@ class Text {
   }
 }
 class Paragraph {
-  constructor(value) { this.text = new Text(value); this.indentStart = 0; this.indentFirstLine = 0; }
+  constructor(value) { this.text = new Text(value); this.text.parent = this; this.indentStart = 0; this.indentFirstLine = 0; }
   getType() { return types.PARAGRAPH; }
   getText() { return this.text.getText(); }
   getNumChildren() { return 1; }
@@ -152,6 +155,28 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("title case follows VistaType small-word rules on selected text-only paragraphs", () => {
+  activeBody = new Body(["the lord of the rings", "war and peace"]);
+  const first = activeBody.getChild(0), second = activeBody.getChild(1);
+  activeSelection = { getRangeElements: () => [{ getElement: () => first.editAsText() }, { getElement: () => second.editAsText() }] };
+  assert.equal(context.vtApplyTitleCaseToSelection_(), "2 selected paragraph(s) title-cased");
+  assert.equal(first.getText(), "The Lord of the Rings");
+  assert.equal(second.getText(), "War and Peace");
+  activeSelection = null;
+  assert.match(context.vtApplyTitleCaseToSelection_(), /select one or more text-only paragraphs/);
+});
+
+run("selected page-tag removal handles ordinary and braille tags without changing following text", () => {
+  activeBody = new Body(["$pg 12 body text", "$pg[[*ii*]] 8"]); 
+  const first = activeBody.getChild(0), second = activeBody.getChild(1);
+  activeSelection = { getRangeElements: () => [{ getElement: () => first.editAsText() }, { getElement: () => second.editAsText() }] };
+  assert.equal(context.vtRemoveSelectedPageTags_(), "2 selected page tag(s) removed");
+  assert.equal(first.getText(), " 12 body text");
+  assert.equal(second.getText(), " 8");
+  activeSelection = null;
+  assert.match(context.vtRemoveSelectedPageTags_(), /select one or more text-only paragraphs/);
+});
 
 run("list indentation applies the legacy hanging-indent tiers only to native list items", () => {
   activeBody = new Body([]);

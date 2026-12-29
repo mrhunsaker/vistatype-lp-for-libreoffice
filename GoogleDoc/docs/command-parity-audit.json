@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 70,
+    "google_docs_card_actions": 72,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -79,13 +79,15 @@
       "tableCleanText",
       "inspectLargePrintSettings",
       "insertCountedFillInLine",
-      "normalizeListIndents"
+      "normalizeListIndents",
+      "paragraphTitleCase",
+      "refPagesRemoveTag"
     ]
   },
   "status_counts": {
     "partial_equivalent": 99,
-    "implemented_equivalent": 48,
-    "not_implemented": 29,
+    "implemented_equivalent": 50,
+    "not_implemented": 27,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -770,9 +772,9 @@
     {
       "source_macro": "ParagraphTitleCase",
       "family": "Paragraph controls",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No corresponding Google Docs action is exposed."
+      "status": "implemented_equivalent",
+      "google_action": "paragraphTitleCase",
+      "parity_note": "Applies the source-derived title-case small-word rules to selected text-only paragraphs. Requires an explicit selection; paragraphs containing inline/non-text elements are skipped. Replacing paragraph text may flatten mixed character formatting."
     },
     {
       "source_macro": "ParagraphCompressMath",
@@ -938,9 +940,9 @@
     {
       "source_macro": "RefPagesRemoveTag",
       "family": "Print-page references",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No matching Google Docs action is currently exposed."
+      "status": "implemented_equivalent",
+      "google_action": "refPagesRemoveTag",
+      "parity_note": "Removes a leading $pg or $pg[[*ii*]] marker from selected text-only paragraphs, preserving all following text. Requires explicit paragraph selection; embedded non-text paragraphs are skipped."
     },
     {
       "source_macro": "RefPagesTagsOnOwnParagraph",

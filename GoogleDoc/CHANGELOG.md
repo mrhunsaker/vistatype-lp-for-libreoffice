@@ -4,6 +4,7 @@
 - Added a read-only large-print settings report for the most common observed text font and size, page dimensions, and margins. The report samples text-run formatting and documents the missing Writer page-style object.
 - Added the counted fill-in-line command, appending 40 underlined underscores at the document end with a single leading space only when needed. It does not replace content or insert at the current cursor.
 - Added list indentation normalization for native Google Docs list items, using the exact discrete first-line indent tiers from the LibreOffice/OpenOffice conversion source and the selected even 14–42 pt body size.
+- Added selected-paragraph title casing with the source macro's small-word rules, and selected-paragraph removal of leading `$pg` / `$pg[[*ii*]]` reference tags. Embedded non-text paragraphs are skipped; title-case replacement may flatten mixed character formatting.
 - Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
 
 ## Unreleased — Google Docs starter-template formatting parity

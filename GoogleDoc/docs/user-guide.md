@@ -58,6 +58,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Reset direct font sizes:** applies the default 18 pt font to all text runs. This is a broad operation and may remove intentional size differences.
 - **Inspect large-print settings:** reports the most common observed text font and size, page dimensions, and margins without changing the document. Font and size values are sampled from text runs; Google Docs does not expose the Writer page-style object.
 - **Normalize list indentation:** applies the VistaType negative first-line indent for the selected body size to native Google Docs list items. Choose an even body size from 14 through 42 pt. Ordinary paragraphs and imported custom paragraphs that are not native list items are left unchanged.
+- **Title case selected paragraph(s):** applies VistaType title-case rules to selected text-only paragraphs. The first and last words are capitalized; listed small words remain lowercase in the middle. Select the paragraphs first. Paragraphs with inline images or other non-text children are skipped. Replacing text can flatten mixed character formatting.
 
 ### Tables and lists
 - **Yellow-on-white table bands:** alternates pale-yellow and white rows.
@@ -116,6 +117,7 @@ flowchart TD
 ### Contents and print-page references
 - **Clean table of contents:** normalizes repeated spaces and paragraph spacing in native Google Docs table-of-contents elements. For manually typed contents, it limits cleanup to detected entries with dotted leaders or tab-separated page numbers, preserves tab leaders, and stops at the first non-entry paragraph. It does not regenerate a live table of contents.
 - **Append $pg marker:** appends a red/pink $pg N marker to the end of the document. Move it manually to the intended location.
+- **Remove $pg tag from selected paragraph(s):** removes a leading `$pg` or `$pg[[*ii*]]` marker from selected text-only paragraphs and retains the remaining paragraph text. Select the target paragraphs first.
 - **Find likely page references:** lists paragraphs that resemble numeric or Roman-numeral page references. This is a candidate scan, not automatic page detection.
 - **Validate $pg markers:** counts markers and flags missing values or numbers outside the supported 1–4 digit range.
 
