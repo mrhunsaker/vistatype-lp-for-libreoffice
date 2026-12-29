@@ -41,6 +41,7 @@ The preparation action:
 - **Clean repeated spaces:** normalizes repeated spaces, paragraph-edge spaces, and punctuation spacing without changing tab stops.
 - **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, and double hyphens.
+- **Normalize ordinal superscripts:** returns numeric `st`, `nd`, `rd`, and `th` suffixes to the text baseline when they are currently superscripted. It preserves the suffix characters and leaves already-baseline suffixes unchanged.
 - **Collapse repeated underscores:** reduces each run of two or more underscores to one. This shortens fill-in lines; run only when intended.
 - **Insert 40-character fill-in line:** appends 40 underlined underscores to the end of the document, adding one leading space only when the preceding text does not already end in a space. It does not insert at the current cursor or replace selected text.
 - **Remove square bullet characters:** removes square-shaped bullet glyphs from text. This is separate from list conversion and can remove intentional square symbols.

@@ -20,6 +20,8 @@ class Text {
   setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; return this; }
   setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
   setForegroundColor(start, end, color) { this.colorRanges = this.colorRanges || []; this.colorRanges.push({ start, end, color }); return this; }
+  getTextAlignment(offset) { return (this.alignmentMap || {})[offset] || "NORMAL"; }
+  setTextAlignment(start, end, alignment) { this.alignmentRanges = this.alignmentRanges || []; this.alignmentRanges.push({ start, end, alignment }); return this; }
   asText() { return this; }
   getText() { return this.value; }
   setFontSize(start, end, size) { this.fontSizeRange = { start, end, size }; return this; }
@@ -132,6 +134,7 @@ const context = {
   DocumentApp: {
     ElementType: types,
     HorizontalAlignment: { CENTER: "CENTER" },
+    TextAlignment: { NORMAL: "NORMAL", SUPERSCRIPT: "SUPERSCRIPT", SUBSCRIPT: "SUBSCRIPT" },
     ParagraphHeading: { NORMAL: "NORMAL" },
     getActiveDocument: () => ({ getId: () => "doc-1", getBody: () => activeBody, getSelection: () => activeSelection, getHeader: () => activeHeader, getFooter: () => activeFooter, getFootnotes: () => activeFootnotes })
   },
@@ -156,6 +159,17 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("ordinal cleanup returns only superscript ordinal suffixes to baseline", () => {
+  activeBody = new Body(["The 1st and 2nd items; 3rd place; 4th floor"]);
+  const text = activeBody.getChild(0).editAsText();
+  text.alignmentMap = { 5: "SUPERSCRIPT", 13: "SUPERSCRIPT", 25: "NORMAL", 37: "SUPERSCRIPT" };
+  assert.equal(context.vtCleanupOrdinals_(), "2 superscript ordinal suffix(es) returned to baseline");
+  assert.deepEqual(text.alignmentRanges, [
+    { start: 5, end: 6, alignment: "NORMAL" },
+    { start: 13, end: 14, alignment: "NORMAL" }
+  ]);
+});
 
 run("page-tag count reports paragraphs containing markers and red coloring marks every $pg occurrence", () => {
   activeBody = new Body(["$pg 1 text $pg 2", "plain text", "A $pg 3 marker"]);

@@ -12,3 +12,20 @@ function vtLinks_(mode){var n=0;vtWalk_(vtBody_(),function(e){if(e.getType()!==D
 function vtCleanToc_(){var b=vtBody_(),inside=false,n=0;for(var i=0;i<b.getNumChildren();i++){var e=b.getChild(i),type=e.getType();if(type===DocumentApp.ElementType.TABLE_OF_CONTENTS){vtWalk_(e,function(x){var xt=x.getType();if(xt===DocumentApp.ElementType.PARAGRAPH||xt===DocumentApp.ElementType.LIST_ITEM){x.editAsText().replaceText("[ ]{2,}"," ");x.setSpacingAfter(2);n++;}});continue;}if(type!==DocumentApp.ElementType.PARAGRAPH){if(inside)break;continue;}var p=e.asParagraph(),v=p.getText(),l=v.toLowerCase();if(/^\s*(table of contents|contents)\s*$/.test(l)){inside=true;continue;}if(!inside)continue;if(p.getHeading()!==DocumentApp.ParagraphHeading.NORMAL)break;if(!/(?:\.{2,}|…{2,}|\t+)\s*(?:[ivxlcdm]{1,8}|[0-9]{1,4})\s*$/i.test(v))break;p.editAsText().replaceText("[ ]{2,}"," ");p.setSpacingAfter(2);n++;}return n;}
 
 function vtMakeWhiteTextVisible_(){var n=0;vtWalk_(vtBody_(),function(e){if(e.getType()!==DocumentApp.ElementType.TEXT)return;var t=e.asText(),ix=t.getTextAttributeIndices();for(var i=ix.length-1;i>=0;i--){var color=t.getForegroundColor(ix[i]);if(color&&(/^#?ffffff$/i.test(color)||/^#?fff$/i.test(color))){var end=(i+1<ix.length?ix[i+1]:t.getText().length)-1;if(end>=ix[i]){t.setForegroundColor(ix[i],end,"#000000");n++;}}}});return n;}
+
+function vtCleanupOrdinals_(){
+ var changed=0;
+ vtWalk_(vtBody_(),function(element){
+  if(element.getType()!==DocumentApp.ElementType.TEXT)return;
+  var text=element.asText(),value=text.getText(),re=/[0-9]+(st|nd|rd|th)\\b/gi,match;
+  while((match=re.exec(value))!==null){
+   var start=match.index+match[0].length-match[1].length,alignment=null;
+   try{alignment=text.getTextAlignment(start);}catch(ignore){continue;}
+   if(alignment===DocumentApp.TextAlignment.SUPERSCRIPT){
+    text.setTextAlignment(start,start+match[1].length-1,DocumentApp.TextAlignment.NORMAL);
+    changed++;
+   }
+  }
+ });
+ return changed+" superscript ordinal suffix(es) returned to baseline";
+}

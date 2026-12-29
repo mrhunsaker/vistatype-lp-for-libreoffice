@@ -6,6 +6,7 @@
 - Added list indentation normalization for native Google Docs list items, using the exact discrete first-line indent tiers from the LibreOffice/OpenOffice conversion source and the selected even 14–42 pt body size.
 - Added selected-paragraph title casing with the source macro's small-word rules, and selected-paragraph removal of leading `$pg` / `$pg[[*ii*]]` reference tags. Embedded non-text paragraphs are skipped; title-case replacement may flatten mixed character formatting.
 - Added page-reference utilities to color each `$pg` marker red and count paragraphs containing tagged references, including multiple tags in one paragraph.
+- Added ordinal cleanup that removes superscript formatting from numeric `st`/`nd`/`rd`/`th` suffixes while preserving the characters and all other text.
 - Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
 
 ## Unreleased — Google Docs starter-template formatting parity

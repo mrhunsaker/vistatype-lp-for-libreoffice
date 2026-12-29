@@ -23,6 +23,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | Hyperlinks | Show addresses as plain text or as clickable URL text; remove hyperlink formatting; white-text cleanup |
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
 | Settings and fill-in lines | Read-only report of observed font/size and page geometry; append a 40-character underlined fill-in line at document end |
+| Ordinal cleanup | Return superscript ordinal suffixes to baseline while retaining their text |
 | List indentation | Apply the source-derived hanging first-line indent to native list items for the selected even body size |
 | Paragraph and page-tag utilities | Apply source title-case rules to selected text-only paragraphs; remove leading $pg tags; color and count page tags |
 | Table integrity | Non-destructive report of ragged rows, empty cells, nested tables, and empty rows/tables |
