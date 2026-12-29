@@ -4,7 +4,7 @@
 
 Validated with syntax and mocked tests only; **not run in a live Google Workspace account**.
 
-This reference covers only the Google Docs add-on: how it fits together, its input boxes, all 62 buttons, its starter template and every function. It is written in Apps Script and shares no code with the Writer extensions.
+This reference covers only the Google Docs add-on: how it fits together, its input boxes, all 81 buttons, its starter template and every function. It is written in Apps Script and shares no code with the Writer extensions.
 
 ## Contents
 
@@ -41,13 +41,14 @@ flowchart TD
 
 | Box | Use |
 |---|---|
-| Body size (14–42 pt) | Used by Prepare document, Apply large-print styles and Set selected text size. Starts at 18. |
+| Body size (14–42 pt) | Used by Prepare document, Apply large-print styles and Set selected text size. Also used by Normalize list indentation. Starts at 18. |
+| Tablet page preset | Choose a tablet size and orientation for Apply tablet page preset. |
 | Header text to append | For Append text to document header. |
 | Footer text to append | For Append text to document footer. |
 | Section number (1 = first section) | For the two section header and footer buttons. |
 | Section-specific header text | For Append text to section header. |
 | Section-specific footer text | For Append text to section footer. |
-| First-table border width (0.5–3 pt) | For Set first-table border width. |
+| First-table border width (0.5–3 pt) | For Set first-table border width and Set all table border widths. |
 | Print page number | Used by Append $pg marker; 1 to 4 digits. |
 
 Each button shows a notification with a count or a reason. Google Docs’ own Undo applies.
@@ -85,6 +86,9 @@ flowchart LR
 | Set selected text size | `setSelectedTextSize` | Selection | Sets the selected characters to the body size. | Select text first. |
 | Normalize heading styles | `normalizeHeadingStyles` | Headings | Sets space before (18 pt for Heading 1, else 12), 8 pt after and 1.2 line spacing. | – |
 | Reset direct font sizes | `resetDirectFontSizes` | Body | Sets all text to Atkinson Hyperlegible Next 18 pt. | Ignores the body size box and flattens heading sizes. |
+| Inspect large-print settings | `inspectLargePrintSettings` | Reads body and page settings | Reports sampled font and size, page dimensions and margins. | Text formatting is sampled by run. |
+| Normalize list indentation | `normalizeListIndents` | Native list items | Sets first-line indentation for the chosen body-size tier. | Requires an even body size from 14 to 42 pt. |
+| Title case selected paragraph(s) | `paragraphTitleCase` | Selected paragraphs | Changes text-only paragraphs to title case. | Skips paragraphs with embedded non-text content; replaces the text. |
 
 ### Text cleanup
 
@@ -94,13 +98,21 @@ flowchart LR
 | Clean repeated spaces | `cleanupSpacing` | Body | Collapses repeated spaces, trims paragraph ends, removes spaces before punctuation and zero-width spaces, makes non-breaking spaces normal. | See the warning above. |
 | Convert tabs to spaces | `cleanupTabs` | Body | Each run of tabs becomes one space. | Breaks tab-aligned text. |
 | Normalize dashes and fractions | `cleanupTypography` | Body | 1/2, 1/4 and 3/4 to single fraction characters, three periods to an ellipsis, two hyphens to an em dash. | See the warning above. |
+| Normalize ordinal superscripts | `cleanupOrdinals` | Body | Returns superscript ordinal suffixes such as st and nd to the baseline. | – |
+| Convert italics to bold solid underline (approximation) | `cleanupItalicsApprox` | Body | Changes italic runs to bold, upright, solid-underlined text. | Google Docs cannot apply the Writer dashed underline. |
+| Replace underlined tabs with underscores | `cleanupUnderlinedTabs` | Body | Replaces each underlined tab with an underlined underscore. | Changes tab-aligned text. |
+| Remove tab/space combinations | `cleanupTabSpaceCombinations` | Body | Removes adjacent runs of spaces and tabs. | Can change layout and join text. |
 | Collapse repeated underscores (shortens fill-in lines) | `cleanupUnderscores` | Body | Runs of underscores become one. | Shortens fill-in lines. |
+| Insert 40-character fill-in line at cursor | `insertFillInLineAtCursor` | Text cursor position | Inserts 40 underlined underscores. | Place the cursor in paragraph text first. |
+| Fill to right margin (60-character fallback) | `insertFillInToMarginFallback` | Text cursor position | Inserts 60 underlined underscores. | Fixed-width fallback; does not measure the remaining space. |
+| Append 40-character fill-in line | `insertCountedFillInLine` | End of document | Appends 40 underlined underscores. | – |
 | Remove square bullet characters | `cleanupSquareBullets` | Body | Deletes square bullet characters. | – |
 | Show hyperlink addresses as text | `linksShowAddresses` | Body links | Replaces link text with the address, as plain text. | Link text is lost. |
 | Show hyperlink addresses as clickable links | `linksShowAddressesClickable` | Body links | Replaces link text with the address and keeps it clickable. | Link text is lost. |
 | Remove hyperlink formatting | `linksRemove` | Body links | Removes links and keeps the words. | – |
 | Make white text visible | `cleanupWhiteText` | Body | Pure white text becomes black. | Also affects white text on dark cells. |
 | Remove empty paragraphs (manual) | `removeEmptyParagraphs` | Body | Removes empty top-level paragraphs. | Removes intentional spacing. |
+| Collapse blank paragraph runs | `cleanupBlankParagraphRuns` | Top-level paragraphs | Collapses consecutive blank paragraphs, preserving the final paragraph. | May remove intentional spacing. |
 
 ### Tables and lists
 
@@ -109,7 +121,10 @@ flowchart LR
 | Yellow-on-white table bands | `tableColorYellowOnWhite` | Every table | Rows alternate light yellow and white, starting yellow. | – |
 | Grayscale table bands | `tableColorGrayScale` | Every table | Darker gray first row, then gray and white. | – |
 | High-contrast table bands | `tableColorYellowOnBlack` | Every table | Black rows with yellow text alternate with yellow rows with black text. | – |
+| Clear table cell backgrounds (white fill) | `tableColorRemove` | Every table | Sets cell backgrounds to white. | Existing background colors are lost. |
 | Fill empty table cells | `tableFillEmptyCells` | Every table | Puts a space in empty cells. | The cell still looks empty. |
+| Remove blank lines before tables | `tableRemoveBlankLinesBefore` | Top-level tables | Removes blank paragraphs immediately before each table. | May remove intentional spacing. |
+| Clean simple table text | `tableCleanText` | Simple top-level tables | Normalizes whitespace in cells of rectangular text-only tables. | Changed cells lose formatting; complex tables and links are skipped. |
 | Format table headers | `tableHeaderSetup` | Every table | First row: purple background, bold white 16 pt text. | 16 pt may be below your body size. |
 | Format first-column row headers | `tableFirstColumnHeaders` | Every table | First column: green background, bold white 16 pt text. | 16 pt may be below your body size. |
 | Check table integrity | `tableCheckIntegrity` | Reads only | Counts ragged rows, empty cells, nested and empty tables. | – |
@@ -138,10 +153,11 @@ flowchart LR
 | Set all sections to 3 page columns | `pageSetThreeColumns` | All sections, first tab | Three text columns with 18 pt space after each. | Needs the Docs API service and Pages mode. |
 | Restore 1 page column | `pageSetOneColumn` | All sections, first tab | Returns to one column. | Needs the Docs API service and Pages mode. |
 | US Letter landscape | `pageSetLetterLandscape` | First document tab | US Letter landscape (11 x 8.5 in) with 0.75 in margins. | Needs the Docs API service and Pages mode. |
-| iPad 11-inch portrait | `pageSetIpad11Portrait` | First document tab | 6.21 x 8.94 in page with 0.2 in margins. | Needs the Docs API service and Pages mode. |
-| iPad 11-inch landscape | `pageSetIpad11Landscape` | First document tab | 8.94 x 6.21 in page with 0.2 in margins. | Needs the Docs API service and Pages mode. |
+| Apply tablet page preset | `pageSetTabletPreset` | First document tab | Applies the selected tablet size and orientation with 0.2 in margins. | Needs the Docs API service and Pages mode. |
 | Append text to document header | `docsAppendHeader` | Default header | Adds the typed text to the end of the header, creating one if needed. | Running it again adds the text again. Needs the Docs API service and Pages mode. |
 | Append text to document footer | `docsAppendFooter` | Default footer | Adds the typed text to the end of the footer, creating one if needed. | Running it again adds the text again. Needs the Docs API service and Pages mode. |
+| Remove all headers and footers | `docsRemoveHeadersFooters` | First document tab | Deletes all headers and footers. | Their contents are deleted. Needs the Docs API service. |
+| Keep headings with next and keep heading lines together | `docsProtectHeadingPagination` | Titles and headings in the first tab | Keeps each heading with the next paragraph and keeps its lines together. | Needs the Docs API service. |
 | Append text to section header | `docsAppendSectionHeader` | One section’s header | Adds the typed text to the header of the numbered section. | Needs the Docs API service and Pages mode. |
 | Append text to section footer | `docsAppendSectionFooter` | One section’s footer | Adds the typed text to the footer of the numbered section. | Needs the Docs API service and Pages mode. |
 | Append next-page section break | `docsAppendNextPageSection` | End of the first tab | Appends a section break that starts a new page. | Needs the Docs API service and Pages mode. |
@@ -150,6 +166,7 @@ flowchart LR
 | Band first table rows using Docs API | `docsBandTableRows` | First table, first tab | Purple first row, then cream and white rows, with padding. | Does not set header text to white: use the header button too. Needs the Docs API service. |
 | Distribute first table columns evenly | `docsDistributeTableColumns` | First table, first tab | Makes the columns equal widths. | Needs the Docs API service. |
 | Set first-table border width | `docsSetTableBorderWidth` | First table, first tab | Solid black borders of the typed width. | Needs the Docs API service. |
+| Set all table border widths | `docsSetAllTableBorderWidths` | Top-level tables, first tab | Solid black borders of the typed width. | Needs the Docs API service. |
 | Keep first table rows intact across pages | `docsKeepTableRowsTogether` | First table, first tab | Rows do not split across pages. | Needs the Docs API service and Pages mode. |
 | Allow first table rows to split | `docsAllowTableRowsToSplit` | First table, first tab | Rows may split across pages. | Needs the Docs API service and Pages mode. |
 
@@ -158,8 +175,11 @@ flowchart LR
 | Button | Function | Acts on | What it does | Watch for |
 |---|---|---|---|---|
 | Append $pg marker | `refPagesTagParagraph` | End of document | Appends a centered “$pg N” line in bold red on pink. | Move it to where the print page begins. |
+| Remove $pg tag from selected paragraph(s) | `refPagesRemoveTag` | Selected paragraphs | Removes a leading $pg tag from text-only paragraphs. | Select paragraphs first. |
 | Find likely page references | `refPagesFindCandidates` | Reads only | Lists up to 8 lines that look like page references. | – |
 | Validate $pg markers | `refPagesValidate` | Reads only | Counts $pg markers and those without a 1 to 4 digit number. | – |
+| Color $pg tags red | `refPagesColorTags` | Body | Colors each $pg tag red. | – |
+| Count tagged page references | `refPagesCount` | Reads only | Counts paragraphs and list items containing $pg. | – |
 | Clean table of contents | `tocCleanText` | Contents | Tidies spacing in a native contents table, or in typed lines after a “Contents” line. | – |
 | Compatibility report | `reportCompatibility` | Reads only | Counts paragraphs, lists, tables, images, drawings, footnotes and unsupported items. | – |
 
@@ -207,11 +227,25 @@ flowchart LR
 | `cleanupSpacing` | Action of the “Clean repeated spaces” button. |
 | `cleanupTabs` | Action of the “Convert tabs to spaces” button. |
 | `cleanupTypography` | Action of the “Normalize dashes and fractions” button. |
+| `cleanupOrdinals` | Action of the “Normalize ordinal superscripts” button. |
+| `cleanupItalicsApprox` | Action of the “Convert italics to bold solid underline (approximation)” button. |
+| `cleanupUnderlinedTabs` | Action of the “Replace underlined tabs with underscores” button. |
+| `cleanupTabSpaceCombinations` | Action of the “Remove tab/space combinations” button. |
 | `cleanupUnderscores` | Action of the “Collapse repeated underscores (shortens fill-in lines)” button. |
 | `cleanupSquareBullets` | Action of the “Remove square bullet characters” button. |
 | `removeEmptyParagraphs` | Action of the “Remove empty paragraphs (manual)” button. |
+| `cleanupBlankParagraphRuns` | Action of the “Collapse blank paragraph runs” button. |
 | `normalizeHeadingStyles` | Action of the “Normalize heading styles” button. |
 | `resetDirectFontSizes` | Action of the “Reset direct font sizes” button. |
+| `inspectLargePrintSettings` | Action of the “Inspect large-print settings” button. |
+| `insertCountedFillInLine` | Action of the “Append 40-character fill-in line” button. |
+| `insertFillInLineAtCursor` | Action of the “Insert 40-character fill-in line at cursor” button. |
+| `insertFillInToMarginFallback` | Action of the “Fill to right margin (60-character fallback)” button. |
+| `normalizeListIndents` | Action of the “Normalize list indentation” button. |
+| `paragraphTitleCase` | Action of the “Title case selected paragraph(s)” button. |
+| `refPagesRemoveTag` | Action of the “Remove $pg tag from selected paragraph(s)” button. |
+| `refPagesColorTags` | Action of the “Color $pg tags red” button. |
+| `refPagesCount` | Action of the “Count tagged page references” button. |
 | `linksShowAddresses` | Action of the “Show hyperlink addresses as text” button. |
 | `linksShowAddressesClickable` | Action of the “Show hyperlink addresses as clickable links” button. |
 | `linksRemove` | Action of the “Remove hyperlink formatting” button. |
@@ -224,7 +258,10 @@ flowchart LR
 | `tableColorYellowOnWhite` | Action of the “Yellow-on-white table bands” button. |
 | `tableColorGrayScale` | Action of the “Grayscale table bands” button. |
 | `tableColorYellowOnBlack` | Action of the “High-contrast table bands” button. |
+| `tableColorRemove` | Action of the “Clear table cell backgrounds (white fill)” button. |
 | `tableFillEmptyCells` | Action of the “Fill empty table cells” button. |
+| `tableRemoveBlankLinesBefore` | Action of the “Remove blank lines before tables” button. |
+| `tableCleanText` | Action of the “Clean simple table text” button. |
 | `tableHeaderSetup` | Action of the “Format table headers” button. |
 | `tableFirstColumnHeaders` | Action of the “Format first-column row headers” button. |
 | `tableCheckIntegrity` | Action of the “Check table integrity” button. |
@@ -248,10 +285,13 @@ flowchart LR
 | `pageSetTwoColumns` | Action of the “Set all sections to 2 page columns” button. |
 | `pageSetThreeColumns` | Action of the “Set all sections to 3 page columns” button. |
 | `pageSetLetterLandscape` | Action of the “US Letter landscape” button. |
-| `pageSetIpad11Portrait` | Action of the “iPad 11-inch portrait” button. |
-| `pageSetIpad11Landscape` | Action of the “iPad 11-inch landscape” button. |
+| `pageSetIpad11Portrait` | Applies the iPad 11-inch portrait preset. |
+| `pageSetIpad11Landscape` | Applies the iPad 11-inch landscape preset. |
+| `pageSetTabletPreset` | Action of the “Apply tablet page preset” button. |
 | `docsAppendHeader` | Action of the “Append text to document header” button. |
 | `docsAppendFooter` | Action of the “Append text to document footer” button. |
+| `docsRemoveHeadersFooters` | Action of the “Remove all headers and footers” button. |
+| `docsProtectHeadingPagination` | Action of the “Keep headings with next and keep heading lines together” button. |
 | `docsAppendSectionHeader` | Action of the “Append text to section header” button. |
 | `docsAppendSectionFooter` | Action of the “Append text to section footer” button. |
 | `docsAppendNextPageSection` | Action of the “Append next-page section break” button. |
@@ -260,6 +300,7 @@ flowchart LR
 | `docsBandTableRows` | Action of the “Band first table rows using Docs API” button. |
 | `docsDistributeTableColumns` | Action of the “Distribute first table columns evenly” button. |
 | `docsSetTableBorderWidth` | Action of the “Set first-table border width” button. |
+| `docsSetAllTableBorderWidths` | Action of the “Set all table border widths” button. |
 | `docsKeepTableRowsTogether` | Action of the “Keep first table rows intact across pages” button. |
 | `docsAllowTableRowsToSplit` | Action of the “Allow first table rows to split” button. |
 
@@ -278,6 +319,11 @@ flowchart LR
 | `vtLinks_` | Shows link addresses or removes links, by mode. |
 | `vtCleanToc_` | Tidies contents lines. |
 | `vtMakeWhiteTextVisible_` | White text to black. |
+| `vtCleanupOrdinals_` | Returns superscript ordinal suffixes to the baseline. |
+| `vtReplaceUnderlinedTabs_` | Replaces underlined tabs with underscores. |
+| `vtRemoveTabSpaceCombinations_` | Removes adjacent runs of tabs and spaces. |
+| `vtCollapseBlankParagraphRuns_` | Collapses consecutive top-level blank paragraphs. |
+| `vtConvertItalicsToSolidUnderline_` | Changes italic text to bold and solid underline. |
 
 ### modules/compatibility.gs
 
@@ -296,6 +342,9 @@ flowchart LR
 | `vtSetPageColumns_` | Sets 1 to 3 columns. |
 | `vtSetPagePreset_` | Sets paper size and margins from a preset. |
 | `vtAppendHeaderFooterText_` | Appends to the default header or footer. |
+| `vtProtectHeadingPagination_` | Keeps title and heading paragraphs together with the following content. |
+| `scan` | Finds title and heading paragraphs in the body and tables. |
+| `vtDeleteAllHeadersFooters_` | Deletes headers and footers from the first document tab. |
 | `vtAppendSectionHeaderFooterText_` | Appends to one section’s header or footer. |
 | `vtInsertSectionBreak_` | Appends a section break. |
 | `vtFirstTableData_` | The first table with its Docs API data. |
@@ -305,6 +354,7 @@ flowchart LR
 | `vtBandFirstTableRowsApi_` | Bands the first table’s rows. |
 | `vtDistributeFirstTableColumnsEvenly_` | Equalizes column widths. |
 | `vtSetFirstTableBorderWidth_` | Sets border width. |
+| `vtSetAllTableBorderWidths_` | Sets borders on top-level tables in the first document tab. |
 | `vtSetFirstTableRowsPreventOverflow_` | Controls row splitting. |
 
 ### modules/formatting.gs
@@ -319,6 +369,20 @@ flowchart LR
 | `vtMarkCaption_` | Formats an inserted caption. |
 | `vtInsertBreaksBeforeH1_` | Page breaks before Heading 1. |
 | `vtSetSelectedTextSize_` | Sizes the selected characters. |
+| `vtInspectLargePrintSettings_` | Reports sampled font and size, page dimensions and margins. |
+| `mostCommon` | Finds the most frequent sampled value. |
+| `metric` | Reads a page metric when available. |
+| `inches` | Formats a page metric in inches. |
+| `vtInsertCountedFillInLine_` | Appends a 40-character fill-in line. |
+| `vtSetListParagraphIndents_` | Sets native list first-line indents for a body-size tier. |
+| `vtSelectedParagraphs_` | Finds paragraphs in the current selection. |
+| `vtIsPlainTextParagraph_` | Checks whether a paragraph contains only text. |
+| `vtTitleCaseText_` | Converts text to title case. |
+| `vtApplyTitleCaseToSelection_` | Title-cases selected text-only paragraphs. |
+| `vtRemoveSelectedPageTags_` | Removes leading page tags from selected text-only paragraphs. |
+| `vtInsertFillInAtCursor_` | Inserts a counted fill-in line at the cursor. |
+| `vtInsertFillInLineAtCursor_` | Inserts a 40-character fill-in line at the cursor. |
+| `vtInsertFillInToMarginFallback_` | Inserts a 60-character fill-in line at the cursor. |
 
 ### modules/graphics_lists.gs
 
@@ -337,6 +401,8 @@ flowchart LR
 | `vtAppendPageMarker_` | Appends a $pg line. |
 | `vtFindPageCandidates_` | Finds likely page reference lines. |
 | `vtValidatePageTags_` | Checks $pg markers. |
+| `vtColorPageTagsRed_` | Colors $pg tags red. |
+| `vtCountPageTagParagraphs_` | Counts paragraphs and list items containing $pg. |
 
 ### modules/tables.gs
 
@@ -344,6 +410,8 @@ flowchart LR
 |---|---|
 | `vtTables_` | All tables in the document. |
 | `vtBandTables_` | Colors rows by scheme. |
+| `vtCleanSimpleTableText_` | Normalizes whitespace in simple table cells. |
+| `vtRemoveBlankLinesBeforeTables_` | Removes blank paragraphs before top-level tables. |
 | `vtFillEmptyCells_` | Puts a space in empty cells. |
 | `vtFormatTableHeaders_` | Styles first rows. |
 | `vtTablesToAccessibleText_` | Tables to labeled lines. |
