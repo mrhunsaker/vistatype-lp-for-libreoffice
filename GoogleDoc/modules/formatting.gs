@@ -22,3 +22,47 @@ function vtSetSelectedTextSize_(size){
  }
  return characters?characters+" selected characters set to "+size+" pt":"selection contains no text; no content changed";
 }
+
+function vtInspectLargePrintSettings_(){
+ var body=vtBody_(),fonts={},sizes={},spans=0;
+ vtWalk_(body,function(element){
+  if(element.getType()!==DocumentApp.ElementType.TEXT)return;
+  var text=element.asText(),indices=[];
+  try{indices=text.getTextAttributeIndices();}catch(ignore){indices=[0];}
+  if(!indices||!indices.length)indices=[0];
+  for(var i=0;i<indices.length;i++){
+   var index=indices[i],font=null,size=null;
+   try{font=text.getFontFamily(index);}catch(ignoreFont){}
+   try{size=text.getFontSize(index);}catch(ignoreSize){}
+   if(font){fonts[font]=(fonts[font]||0)+1;}
+   if(typeof size==="number"&&isFinite(size)){var key=String(size);sizes[key]=(sizes[key]||0)+1;}
+   spans++;
+  }
+ });
+ function mostCommon(values){
+  var keys=Object.keys(values).sort(function(a,b){return values[b]-values[a];});
+  return keys.length?keys[0]:"unavailable";
+ }
+ function metric(name){
+  try{var getter=body[name];if(typeof getter==="function"){var value=Number(getter.call(body));return isFinite(value)?value:null;}}catch(ignore){}
+  return null;
+ }
+ function inches(value){return value===null?"unavailable":(value/72).toFixed(2);}
+ var width=metric("getPageWidth"),height=metric("getPageHeight");
+ var top=metric("getMarginTop"),bottom=metric("getMarginBottom"),left=metric("getMarginLeft"),right=metric("getMarginRight");
+ var size=mostCommon(sizes);
+ return "Observed text spans: "+spans+"; most common font: "+mostCommon(fonts)+"; most common size: "+(size==="unavailable"?size:size+" pt")+
+  "; page: "+inches(width)+" × "+inches(height)+" in; margins T/B/L/R: "+[top,bottom,left,right].map(inches).join("/")+
+  " in. Run-level formatting is sampled; Google Docs does not expose a Writer page-style name.";
+}
+function vtInsertCountedFillInLine_(){
+ var body=vtBody_(),count=40,last=body.getNumChildren()?body.getChild(body.getNumChildren()-1):null,paragraph=null;
+ if(last&&(last.getType()===DocumentApp.ElementType.PARAGRAPH||last.getType()===DocumentApp.ElementType.LIST_ITEM))paragraph=last;
+ else paragraph=body.appendParagraph("");
+ var text=paragraph.editAsText(),current=text.getText(),prefix=current&&current.charAt(current.length-1)===" "?"":" ";
+ var start=current.length+(prefix?1:0),underscores=new Array(count+1).join("_");
+ text.appendText(prefix+underscores);
+ text.setUnderline(start,start+count-1,true);
+ text.setBold(start,start+count-1,false);
+ return "40 underlined underscores appended at the document end";
+}

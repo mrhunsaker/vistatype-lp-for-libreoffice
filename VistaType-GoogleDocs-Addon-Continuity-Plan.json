@@ -19,9 +19,9 @@
     "base_branch": "main",
     "main_commit": "1f453c4c9361fa0c98086b69219a5873cfdbe938",
     "working_branch": "feat/google-docs-template-parity",
-    "working_branch_state": "Based on current main; PR #22 is open and mergeable. Do not merge without user approval.",
+    "working_branch_state": "PR #22 remains open; this branch is being extended with the next parity batch. Do not merge without user approval.",
     "pull_request_created_for_this_task": true,
-    "implementation_status": "Template parity, tablet page presets, header/footer removal, heading pagination protection, table border/background/spacing/text cleanup actions, and source-derived command inventory implemented. Google Docs CI passed. Live Google Workspace validation and further feature parity work remain.",
+    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, read-only settings inspection, and counted fill-in-line insertion are implemented in the PR branch. Automated validation of this latest batch is pending.",
     "working_branch_head": "f1cbb386a8ea4bc33c87e60e297c36432d16cd78",
     "pull_request_number": 22
   },
@@ -46,7 +46,7 @@
   "existing_addon_audit_summary": {
     "status": "Substantial existing implementation. Extend in place; do not rebuild.",
     "known_capabilities_to_verify_in_source": [
-      "Apps Script add-on UI with approximately 59 action entry points.",
+      "Apps Script add-on UI with 69 unique action entry points.",
       "Large-print styling, font selection, 14–42 pt sizing, heading hierarchy, and paragraph spacing.",
       "Cleanup for whitespace, tabs, punctuation, fractions, underscores, and bullets.",
       "Hyperlink display/conversion/removal.",
@@ -246,11 +246,10 @@
     }
   ],
   "immediate_next_actions": [
-    "Continue from GoogleDoc/docs/command-parity-audit.json; do not repeat the completed template or command-inventory audit.",
-    "Prioritize safely portable remaining commands such as list indentation normalization, fill-in-line insertion, and further table/header workflows where Google Docs APIs support them.",
-    "For each added action, add mocked runtime/source tests, update the command parity JSON, user guide, porting matrix, README, and changelog.",
-    "Run Google Docs CI after each coherent implementation batch.",
-    "Validate the template, tablet page presets, header/footer deletion, heading pagination, and table operations in a live Google Workspace test document before distribution."
+    "Run Google Docs CI for the settings-inspection and counted fill-in-line batch.",
+    "Continue source-derived command parity, prioritizing list indentation normalization and other safe native Docs operations.",
+    "Revisit remaining partial/not-implemented audit entries without reimplementing existing actions.",
+    "Perform live Google Workspace validation of template import, page presets, headers/footers, heading pagination, and table operations."
   ],
   "related_pull_requests_last_known": [
     {
@@ -289,15 +288,17 @@
       "Added heading pagination protection for title and Heading 1–6 paragraphs.",
       "Added all-top-level-table border width setting, white-fill table background clearing, blank-paragraph removal before tables, and plain-text cleanup for simple rectangular tables.",
       "Audited all 191 LibreOffice/OpenOffice exported macro entry points against 67 Google Docs UI actions and added machine-readable parity audit.",
-      "Updated Google Docs documentation and project-root continuity JSON."
+      "Updated Google Docs documentation and project-root continuity JSON.",
+      "Added a read-only large-print settings report using observed text-run font/size and page geometry.",
+      "Added the counted 40-underscore fill-in-line action with underline formatting and trailing-space handling.",
+      "Updated the 191-command parity inventory, side-panel action count, tests, user guide, README, porting matrix, and changelog."
     ],
     "not_completed": [
-      "Implementation of all remaining not-implemented and partial parity commands.",
+      "Further safe parity work, including list indentation normalization and remaining partial/not-implemented commands.",
       "Live Google Workspace import/visual validation of the generated DOCX template.",
-      "Live validation of all tablet page-size presets and header/footer deletion against representative documents.",
-      "Live validation of heading pagination and table border/background/spacing/text cleanup actions."
+      "Live validation of page presets, header/footer actions, heading pagination, and table operations."
     ],
-    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit f1cbb386a8ea4bc33c87e60e297c36432d16cd78. The template, tablet presets, header/footer removal, heading pagination, table border/background/spacing/text cleanup actions, and 191-command inventory are implemented; Google Docs CI passed. Continue from the remaining entries in command-parity-audit.json. Do not rebuild the add-on or repeat completed audits. Do not merge PR #22 without explicit user approval."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. Template parity and initial command inventory are complete; this batch adds settings inspection and counted fill-in-line insertion. Run CI, then continue from GoogleDoc/docs/command-parity-audit.json. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
@@ -314,6 +315,12 @@
       "commit": "f6cf37829ee5c21aaa251c0f9b9d88b9a79e6870",
       "summary": "Initial template parity implementation; superseded by feat/google-docs-template-parity because main advanced with the user's continuity JSON commit.",
       "validation": "Superseded branch; PR #21 closed. Changes were transferred to the current-main-based branch."
+    },
+    {
+      "date": "2026-12-28",
+      "branch": "feat/google-docs-template-parity",
+      "summary": "Added read-only large-print settings inspection and a counted 40-character underlined fill-in-line action; updated tests, documentation, and command-parity classifications.",
+      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
     }
   ]
 }

@@ -1,5 +1,10 @@
 # Google Docs add-on changelog
 
+## Unreleased — settings inspection and fill-in-line parity
+- Added a read-only large-print settings report for the most common observed text font and size, page dimensions, and margins. The report samples text-run formatting and documents the missing Writer page-style object.
+- Added the counted fill-in-line command, appending 40 underlined underscores at the document end with a single leading space only when needed. It does not replace content or insert at the current cursor.
+- Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
+
 ## Unreleased — Google Docs starter-template formatting parity
 - Added a preflighted simple-table text cleanup action for rectangular top-level plain-text tables; irregular, nested, linked, and embedded-content tables are skipped.
 - Added a table cleanup action that removes consecutive blank paragraphs immediately before each top-level table, with mocked coverage preserving nonblank paragraphs and following content.

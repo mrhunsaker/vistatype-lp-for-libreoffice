@@ -10,6 +10,12 @@ const types = { BODY: "BODY", PARAGRAPH: "PARAGRAPH", TEXT: "TEXT", TABLE: "TABL
 class Text {
   constructor(value) { this.value = value; }
   getType() { return types.TEXT; }
+  getTextAttributeIndices() { return this.value.length ? [0] : []; }
+  getFontFamily() { return "Atkinson Hyperlegible Next"; }
+  getFontSize() { return 18; }
+  appendText(value) { this.value += value; return this; }
+  setUnderline(start, end, enabled) { this.underlineRange = { start, end, enabled }; return this; }
+  setBold(start, end, enabled) { this.boldRange = { start, end, enabled }; return this; }
   asText() { return this; }
   getText() { return this.value; }
   setFontSize(start, end, size) { this.fontSizeRange = { start, end, size }; return this; }
@@ -100,6 +106,13 @@ class Body {
     return this;
   }
   getText() { return this.children.map(p => p.getText()).join("\n"); }
+  appendParagraph(value) { const paragraph = new Paragraph(value); this.children.push(paragraph); return paragraph; }
+  getPageWidth() { return 612; }
+  getPageHeight() { return 792; }
+  getMarginTop() { return 54; }
+  getMarginBottom() { return 54; }
+  getMarginLeft() { return 54; }
+  getMarginRight() { return 54; }
 }
 let activeBody;
 let activeSelection = null;
@@ -138,6 +151,34 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("large-print settings inspection reports font, size, page geometry, and margins without mutation", () => {
+  activeBody = new Body(["Readable sample"]);
+  const before = activeBody.getText();
+  const report = context.vtInspectLargePrintSettings_();
+  assert.match(report, /Atkinson Hyperlegible Next/);
+  assert.match(report, /18 pt/);
+  assert.match(report, /8.50 × 11.00 in/);
+  assert.match(report, /0.75\/0.75\/0.75\/0.75 in/);
+  assert.equal(activeBody.getText(), before);
+});
+
+run("counted fill-in line appends 40 underlined underscores and preserves an existing trailing space", () => {
+  activeBody = new Body(["Existing content"]);
+  assert.equal(context.vtInsertCountedFillInLine_(), "40 underlined underscores appended at the document end");
+  let text = activeBody.getChild(0).editAsText();
+  assert.equal(text.getText(), "Existing content " + "_".repeat(40));
+  assert.deepEqual(text.underlineRange, { start: 17, end: 56, enabled: true });
+  assert.deepEqual(text.boldRange, { start: 17, end: 56, enabled: false });
+  activeBody = new Body(["Already "]);
+  context.vtInsertCountedFillInLine_();
+  assert.equal(activeBody.getChild(0).getText(), "Already " + "_".repeat(40));
+  activeBody = new Body([]);
+  activeBody.addTable([["Table content"]]);
+  context.vtInsertCountedFillInLine_();
+  assert.equal(activeBody.getNumChildren(), 2);
+  assert.equal(activeBody.getChild(1).getText(), " " + "_".repeat(40));
+});
 
 run("table text cleanup normalizes plain cells and skips nested/irregular content", () => {
   activeBody = new Body([]);

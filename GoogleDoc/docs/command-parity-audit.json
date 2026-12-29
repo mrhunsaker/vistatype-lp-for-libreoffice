@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 67,
+    "google_docs_card_actions": 69,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -76,13 +76,15 @@
       "docsSetAllTableBorderWidths",
       "tableColorRemove",
       "tableRemoveBlankLinesBefore",
-      "tableCleanText"
+      "tableCleanText",
+      "inspectLargePrintSettings",
+      "insertCountedFillInLine"
     ]
   },
   "status_counts": {
     "partial_equivalent": 99,
-    "implemented_equivalent": 45,
-    "not_implemented": 32,
+    "implemented_equivalent": 47,
+    "not_implemented": 30,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -403,9 +405,9 @@
     {
       "source_macro": "InspectLargePrintSettings",
       "family": "Large-print settings",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No read-only report of all effective document font and page settings is exposed yet."
+      "status": "implemented_equivalent",
+      "google_action": "inspectLargePrintSettings",
+      "parity_note": "Read-only report of the most common observed text font and size plus page dimensions and margins. It samples run-level formatting; Google Docs does not expose Writer's named page-style object."
     },
     {
       "source_macro": "SetSelectedText18pt",
@@ -515,9 +517,9 @@
     {
       "source_macro": "InsertCountedFillInLine",
       "family": "Fill-in lines",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No matching Google Docs fill-in-line action is exposed."
+      "status": "implemented_equivalent",
+      "google_action": "insertCountedFillInLine",
+      "parity_note": "Appends exactly 40 underlined underscores to the final paragraph (or a new paragraph after a table), adding one leading space only when needed. It does not insert at the current cursor or expose a custom count."
     },
     {
       "source_macro": "CleanupCollapseUnderscores",

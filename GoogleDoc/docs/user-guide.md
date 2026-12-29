@@ -42,6 +42,7 @@ The preparation action:
 - **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
 - **Normalize dashes and fractions:** normalizes common fractions, ellipses, and double hyphens.
 - **Collapse repeated underscores:** reduces each run of two or more underscores to one. This shortens fill-in lines; run only when intended.
+- **Insert 40-character fill-in line:** appends 40 underlined underscores to the end of the document, adding one leading space only when the preceding text does not already end in a space. It does not insert at the current cursor or replace selected text.
 - **Remove square bullet characters:** removes square-shaped bullet glyphs from text. This is separate from list conversion and can remove intentional square symbols.
 - **Show hyperlink addresses as text:** replaces linked text with the target URL and removes the hyperlink.
 - **Show hyperlink addresses as clickable links:** replaces linked text with the target URL and keeps that URL clickable.
@@ -55,6 +56,7 @@ Review cleanup results in context. Some replacements are intentionally conservat
 - **Set selected text size:** applies the entered 14–42 pt size only to the current text selection, including partial text runs. Select text before running it; if no text is selected, nothing changes.
 - **Normalize heading styles:** standardizes spacing around built-in heading paragraphs.
 - **Reset direct font sizes:** applies the default 18 pt font to all text runs. This is a broad operation and may remove intentional size differences.
+- **Inspect large-print settings:** reports the most common observed text font and size, page dimensions, and margins without changing the document. Font and size values are sampled from text runs; Google Docs does not expose the Writer page-style object.
 
 ### Tables and lists
 - **Yellow-on-white table bands:** alternates pale-yellow and white rows.
