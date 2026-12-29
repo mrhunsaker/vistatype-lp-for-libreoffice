@@ -21,8 +21,8 @@
     "working_branch": "feat/google-docs-template-parity",
     "working_branch_state": "PR #22 remains open; this branch is being extended with the next parity batch. Do not merge without user approval.",
     "pull_request_created_for_this_task": true,
-    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, fill-in-line insertion, list indentation, selected-paragraph title casing, page-tag removal/color/count, and ordinal baseline cleanup are implemented. CI validation for the latest page-reference and ordinal batches is pending.",
-    "working_branch_head": "46256118759cc6b5378cb8f3c6f6d912030e0f13",
+    "implementation_status": "Template parity, tablet presets, header/footer removal, heading pagination, table formatting/cleanup, command inventory, settings inspection, fill-in-line insertion, list indentation, selected-paragraph title casing, page-tag removal/color/count, and ordinal baseline cleanup are implemented. Google Docs CI run #52426226680 passed after correcting an over-escaped ordinal regex. Live Workspace validation and further parity work remain.",
+    "working_branch_head": "335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65",
     "pull_request_number": 22
   },
   "existing_google_docs_files": [
@@ -203,7 +203,8 @@
         "Added an all-top-level-table border-width action, a white-fill table background clearing action, blank-paragraph removal before top-level tables, and safe plain-text cleanup for simple rectangular top-level tables.",
         "Further high-value missing commands remain for subsequent passes.",
         "Added read-only settings inspection and counted fill-in-line insertion as two additional native actions.",
-        "Added list indentation normalization for native Google Docs list items using the exact source-derived first-line indent tiers for the selected even 14–42 pt body size."
+        "Added list indentation normalization for native Google Docs list items using the exact source-derived first-line indent tiers for the selected even 14–42 pt body size.",
+        "Added ordinal cleanup for numeric st/nd/rd/th suffixes; CI exposed an over-escaped regex in the first commit, which was corrected and revalidated."
       ]
     },
     {
@@ -245,7 +246,8 @@
         "Google Docs CI passed after the latest code batch (run #52403336415) and documentation updates (run #52403383387).",
         "Live Google Workspace import and visual validation remain outstanding.",
         "Latest Google Docs CI run #52424876932 passed on commit c954bb9499601b8f44db24236e2c38313e192a36.",
-        "Latest Google Docs CI run #52425156478 passed on commit 46256118759cc6b5378cb8f3c6f6d912030e0f13."
+        "Latest Google Docs CI run #52425156478 passed on commit 46256118759cc6b5378cb8f3c6f6d912030e0f13.",
+        "Google Docs CI run #52426226680 passed on corrected commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65, including the ordinal runtime test."
       ]
     }
   ],
@@ -312,7 +314,7 @@
       "Live Google Workspace import/visual validation of the generated DOCX template.",
       "Live validation of page presets, header/footer actions, heading pagination, list indentation, selected-paragraph operations, ordinal cleanup, page-tag color/count, and table workflows."
     ],
-    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity. The current implementation includes 75 Google Docs actions: template parity, settings inspection, fill-in-line insertion, list indentation, selected-paragraph title casing, page-tag removal/color/count, and ordinal superscript cleanup. Run CI for the latest batch, then continue from GoogleDoc/docs/command-parity-audit.json. Live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
+    "resume_instruction": "Resume from PR #22 on feat/google-docs-template-parity at commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65. The current implementation includes 75 Google Docs actions, including template parity, settings inspection, fill-in-line insertion, native-list indentation, selected-paragraph title casing, page-tag removal/color/count, and ordinal superscript cleanup. Google Docs CI run #52426226680 passed after correcting the ordinal regex. Continue with remaining safely portable audit entries. Live Workspace validation remains outstanding. Do not rebuild or repeat completed audits. Do not merge PR #22 without explicit user approval."
   },
   "implementation_log": [
     {
@@ -358,7 +360,7 @@
       "date": "2026-12-28",
       "branch": "feat/google-docs-template-parity",
       "summary": "Added cleanup for superscript numeric ordinal suffixes, retaining text while resetting only the baseline alignment; updated audit and documentation.",
-      "validation": "Pending CI for this batch; live Google Workspace validation remains outstanding."
+      "validation": "Initial CI run #52426007665 exposed an over-escaped ordinal regex; corrected in commit 335a3f5d1fe2ef4ccb99e51793a01577cbdf4b65. Google Docs CI run #52426226680 passed, including syntax, mocked runtime, documentation asset tests, and DOCX generation. Live Workspace validation remains outstanding."
     }
   ]
 }
