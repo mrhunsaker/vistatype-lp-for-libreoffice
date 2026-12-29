@@ -19,7 +19,7 @@ This directory is a separate VistaType product adapter for Google Docs, implemen
 | LibreOffice feature group | Google Docs implementation |
 |---|---|
 | Large-print conversion and style sizes | Body size 14–42 pt; heading hierarchy and VistaType colors |
-| Cleanup spaces, tabs, punctuation, dashes, fractions, underscores, square bullets | Conservative default cleanup; underlined-tab conversion, tab/space-combination removal, tab conversion, underscore collapsing, and square-bullet removal are explicit separate actions |
+| Cleanup spaces, tabs, punctuation, dashes, fractions, underscores, square bullets | Conservative default cleanup; blank-paragraph-run collapsing, underlined-tab conversion, tab/space-combination removal, tab conversion, underscore collapsing, and square-bullet removal are explicit separate actions |
 | Hyperlinks | Show addresses as plain text or as clickable URL text; remove hyperlink formatting; white-text cleanup |
 | Selected text | Apply a validated 14–42 pt size to the current selection, including partial text ranges |
 | Settings and fill-in lines | Read-only report of observed font/size and page geometry; append a 40-character underlined fill-in line at document end |

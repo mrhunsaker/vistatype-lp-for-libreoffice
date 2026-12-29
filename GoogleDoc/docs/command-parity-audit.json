@@ -6,7 +6,7 @@
   "source_inventory": {
     "libreoffice_macro_entrypoints": 191,
     "openoffice_macro_entrypoints": 191,
-    "google_docs_card_actions": 77,
+    "google_docs_card_actions": 78,
     "libreoffice_openoffice_macro_names_identical": true,
     "google_action_handlers_all_present": true,
     "google_actions": [
@@ -86,13 +86,14 @@
       "refPagesCount",
       "cleanupOrdinals",
       "cleanupUnderlinedTabs",
-      "cleanupTabSpaceCombinations"
+      "cleanupTabSpaceCombinations",
+      "cleanupBlankParagraphRuns"
     ]
   },
   "status_counts": {
     "partial_equivalent": 99,
-    "implemented_equivalent": 55,
-    "not_implemented": 22,
+    "implemented_equivalent": 56,
+    "not_implemented": 21,
     "platform_limited": 15
   },
   "status_definitions": {
@@ -686,9 +687,9 @@
     {
       "source_macro": "CleanupBlankParagraphRuns",
       "family": "Text cleanup",
-      "status": "not_implemented",
-      "google_action": null,
-      "parity_note": "No equivalent action is currently exposed; some operations require Writer-specific formatting or structural behavior."
+      "status": "implemented_equivalent",
+      "google_action": "cleanupBlankParagraphRuns",
+      "parity_note": "Collapses consecutive whitespace-only direct body paragraphs to one, retaining the terminal paragraph; tab and NBSP paragraphs count as content. Table-cell paragraphs are not modified, matching the source scope."
     },
     {
       "source_macro": "CleanupParagraphAfterImages",

@@ -1,6 +1,6 @@
 # Google Docs porting matrix
 
-This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice macro inventories each expose 191 entry points; their exported names match. The Google Docs side panel exposes 77 actions, several of which combine multiple source commands or parameterize the fixed-size variants. The source-derived inventory currently classifies 55 entries as implemented equivalents, 99 as partial equivalents, 22 as not implemented, and 15 as platform-limited. These are per-macro counts, not counts of distinct Google features. See the [complete command-by-command audit](command-parity-audit.json). “Implemented equivalent” does not imply identical Writer behavior or live Workspace validation.
+This matrix compares LibreOffice Writer command families with the current native Google Docs adapter. The LibreOffice and OpenOffice macro inventories each expose 191 entry points; their exported names match. The Google Docs side panel exposes 78 actions, several of which combine multiple source commands or parameterize the fixed-size variants. The source-derived inventory currently classifies 56 entries as implemented equivalents, 99 as partial equivalents, 21 as not implemented, and 15 as platform-limited. These are per-macro counts, not counts of distinct Google features. See the [complete command-by-command audit](command-parity-audit.json). “Implemented equivalent” does not imply identical Writer behavior or live Workspace validation.
 
 | LibreOffice command family | Google Docs status | Current behavior / boundary |
 |---|---|---|
@@ -13,6 +13,7 @@ This matrix compares LibreOffice Writer command families with the current native
 | Ordinal superscripts | Implemented equivalent | Removes superscript baseline offset from numeric st/nd/rd/th suffixes while retaining the suffix text. |
 | Underlined tabs | Implemented equivalent, scoped | Replaces only underlined tab characters with underlined underscores in body and table text. |
 | Tab/space combinations | Implemented equivalent, scoped | Removes ordinary-space-plus-tab and tab-plus-ordinary-space sequences in body and table text, without normalizing unrelated spaces or tab stops. |
+| Blank paragraph runs | Implemented equivalent, scoped | Collapses consecutive space-only body paragraphs to one; preserves tabs, NBSPs, table-cell paragraphs, and the terminal paragraph. |
 | Spaces, tabs, zero-width and nonbreaking spaces | Partial | Default cleanup normalizes repeated spaces, zero-width spaces, nonbreaking spaces, and paragraph edges while preserving tab stops and blank paragraphs. Separate commands explicitly convert tabs to spaces, collapse repeated underscores, and remove square bullet glyphs. |
 | Empty paragraphs | Optional / destructive | A separate manual command removes blank body paragraphs; the default preparation pipeline leaves them intact. |
 | Punctuation, dashes, fractions, bullets | Partial | Handles common punctuation spacing, 1/2, 1/4, 3/4, ellipses, double hyphens; not publisher-specific normalization. |

@@ -116,6 +116,7 @@ class Body {
   }
   getText() { return this.children.map(p => p.getText()).join("\n"); }
   appendParagraph(value) { const paragraph = new Paragraph(value); this.children.push(paragraph); return paragraph; }
+  removeChild(element) { const index = this.children.indexOf(element); if (index >= 0) this.children.splice(index, 1); return this; }
   getPageWidth() { return 612; }
   getPageHeight() { return 792; }
   getMarginTop() { return 54; }
@@ -161,6 +162,15 @@ function run(name, fn) {
   fn();
   process.stdout.write("PASS " + name + "\n");
 }
+
+run("blank paragraph-run cleanup retains one blank and preserves tabs, NBSPs, and the final paragraph", () => {
+  activeBody = new Body(["A", "", " ", "", "\t", "", "End"]);
+  assert.equal(context.vtCollapseBlankParagraphRuns_(), "2 redundant blank paragraph(s) removed; table cells and tab/NBSP paragraphs are preserved");
+  assert.deepEqual(activeBody.children.map(p => p.getText()), ["A", "", "\t", "", "End"]);
+  activeBody = new Body(["A", "", "", ""]);
+  assert.equal(context.vtCollapseBlankParagraphRuns_(), "1 redundant blank paragraph(s) removed; table cells and tab/NBSP paragraphs are preserved");
+  assert.equal(activeBody.getNumChildren(), 3);
+});
 
 run("underlined-tab cleanup replaces only tabs with underline formatting", () => {
   activeBody = new Body(["First\tSecond\tThird"]);

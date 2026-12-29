@@ -59,3 +59,14 @@ function vtRemoveTabSpaceCombinations_(){
  });
  return changed+" tab/space combination(s) removed";
 }
+
+function vtCollapseBlankParagraphRuns_(){
+ var body=vtBody_(),remove=[],previousBlank=false,last=body.getNumChildren()-1;
+ for(var i=0;i<body.getNumChildren();i++){
+  var element=body.getChild(i),blank=element.getType()===DocumentApp.ElementType.PARAGRAPH&&/^ *$/.test(element.asParagraph().getText());
+  if(blank&&previousBlank&&i!==last)remove.push(element);
+  previousBlank=blank;
+ }
+ for(var j=remove.length-1;j>=0;j--)body.removeChild(remove[j]);
+ return remove.length+" redundant blank paragraph(s) removed; table cells and tab/NBSP paragraphs are preserved";
+}

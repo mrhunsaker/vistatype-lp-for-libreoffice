@@ -8,6 +8,7 @@
 - Added page-reference utilities to color each `$pg` marker red and count paragraphs containing tagged references, including multiple tags in one paragraph.
 - Added ordinal cleanup that removes superscript formatting from numeric `st`/`nd`/`rd`/`th` suffixes while preserving the characters and all other text.
 - Added underlined-tab conversion to underlined underscores and removal of adjacent space/tab combinations in either order. Ordinary un-underlined tabs and unrelated spaces are preserved.
+- Added manual blank-paragraph-run collapsing for direct body paragraphs. It retains one blank per run, preserves tab/NBSP paragraphs and table cells, and keeps the terminal paragraph.
 - Added mocked runtime and source-integrity coverage and updated the 191-command parity inventory and user documentation.
 
 ## Unreleased — Google Docs starter-template formatting parity

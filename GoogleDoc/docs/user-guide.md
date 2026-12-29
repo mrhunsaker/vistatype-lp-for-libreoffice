@@ -38,6 +38,7 @@ The preparation action:
 ### Text cleanup
 - **Run all safe cleanup:** removes repeated spaces, leading/trailing spaces, zero-width spaces, and nonbreaking spaces; normalizes punctuation spacing; changes common fractions, ellipses, and double hyphens. It preserves blank paragraphs and tab stops because they may carry intentional layout information.
 - **Remove empty paragraphs (manual):** separately removes blank body paragraphs. This can change layout; use only on a copy and review the result.
+- **Collapse blank paragraph runs:** reduces each run of two or more consecutive space-only body paragraphs to one. It preserves tabs, nonbreaking spaces, table-cell paragraphs, and the required terminal paragraph.
 - **Clean repeated spaces:** normalizes repeated spaces, paragraph-edge spaces, and punctuation spacing without changing tab stops.
 - **Convert tabs to spaces:** explicitly replaces tab runs with a single space. This can damage manually aligned contents and tabular text; inspect the result.
 - **Replace underlined tabs with underscores:** replaces only tab characters that are underlined with an underlined underscore. Ordinary tabs remain unchanged. The operation covers body text and table cells, not headers, footnotes, or floating frames.
